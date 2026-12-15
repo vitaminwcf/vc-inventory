@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>维C元器件库</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#18223a;font:15px "Microsoft YaHei",sans-serif}
+main,nav{width:min(1060px,92%);margin:auto}
+header{background:white;border-bottom:1px solid #e3e7ee}
+nav,.row,.controls,form footer{display:flex;align-items:center;gap:12px}
+nav{height:74px;font-weight:bold;font-size:18px}
+.logo,button.primary{background:#335bec;color:white}
+.logo{padding:9px;border-radius:12px;font:bold italic 20px Arial}
+small{color:#68758b;font-size:13px;font-weight:400}
+nav small{margin-left:auto}
+.row,footer{justify-content:space-between}
+.row{margin:44px 0 22px}
+h1{font-size:28px;margin:0 0 5px}
+section,dialog{background:white;border:1px solid #e3e7ee;border-radius:18px;box-shadow:0 5px 20px #16295706}
+.controls{padding:20px;flex-wrap:wrap}
+input,select,button{font:inherit;border:1px solid #dbe1eb;background:white;padding:10px 14px;border-radius:9px;color:inherit;min-width:0}
+button,select{cursor:pointer}
+button:hover{filter:brightness(.94)}
+button.primary{border-color:transparent;font-weight:bold}
+.search{flex:1;min-width:160px;position:relative}
+.search input{width:100%;padding-left:40px;background:#f7f9fc}
+.search:before{content:"";position:absolute;top:12px;left:15px;width:11px;height:11px;border:2px solid #738299;border-radius:50%}
+.search:after{content:"";position:absolute;top:26px;left:26px;width:8px;height:2px;background:#738299;transform:rotate(45deg)}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:19px;border-top:1px solid #edf0f5}
+th{font-size:13px;font-weight:500;color:#697790;background:#f8f9fc;padding-block:13px}
+td:first-child{font-weight:bold}
+td small{display:block;margin-top:4px}
+.icon{float:left;margin-right:14px;background:#eff3ff;width:43px;height:43px;border-radius:11px;display:grid;place-items:center}
+.icon:before{content:"";width:27px;height:13px;border-radius:2px;background:linear-gradient(90deg,#a5b0c1 18%,var(--body,#26344b) 18% 82%,#a5b0c1 82%);transform:rotate(-32deg);box-shadow:0 2px 2px #0002}
+.tag{background:#edf2ff;color:#345bc5;padding:5px 9px;border-radius:6px;font-size:13px}
+.edit{color:#335bec;background:transparent;border:0;padding:6px}
+dialog{width:min(420px,94%);color:inherit;padding:24px}
+dialog::backdrop{background:#18223a66}
+form{display:grid;gap:16px}
+form input,form select{width:100%;margin-top:6px}
+h2{margin:0}
+[hidden]{display:none}
+#empty{text-align:center;padding:30px;color:#68758b}
+@media(max-width:680px){
+.controls{padding:12px;gap:8px}.search{flex-basis:100%}
+select{flex:1}th,td{padding:12px 6px;font-size:13px}
+.icon{display:none}th:nth-child(3),td:nth-child(3){display:none}
+td:first-child,th:first-child{padding-left:12px}
+.tag{padding:4px}h1{font-size:23px}.row{margin:26px 0 16px}
+}
+</style>
+<header><nav><span class="logo">VC</span>维C元器件库<small id="state">本机存储</small></nav></header>
+<main>
+<div class="row"><div><h1>器件清单</h1><small id="count" aria-live="polite"></small></div><button class="primary" id="add">＋ 新增器件</button></div>
+<section>
+<div class="controls">
+<label class="search"><input type="search" aria-label="搜索型号、封装或规格" id="query"></label>
+<select id="group" aria-label="选择库"><option value="">全部库</option><option>1号库</option><option>2号库</option></select>
+<select id="kind" aria-label="选择类型"><option value="">全部类型</option><option>电阻</option><option>电容</option><option>电感</option><option>芯片</option><option>其他</option></select>
+</div>
+<table><thead><tr><th>器件 / 型号</th><th>封装</th><th>规格</th><th>位置</th><th>数量</th><th>操作</th></tr></thead><tbody></tbody></table>
+<div id="empty" hidden>没有匹配的器件</div>
+</section>
+<dialog><form>
+<h2>新增器件</h2>
+<label>类型<select name="type"></select></label>
+<label>阻值或型号<input name="model" required pattern=".*\S.*"></label>
+<label>封装<input name="pkg" required pattern=".*\S.*"></label>
+<label>规格<input name="spec"></label>
+<label>位置<select name="location"></select></label>
+<label>数量（留空显示 /）<input name="qty" type="number" min="0" max="999999999"></label>
+<footer><button type="button" id="cancel">取消</button><button class="primary">保存</button></footer>
+</form></dialog>
+</main>
+<script>
+const get = selector => document.querySelector(selector);
+const form = get("form");
+const dialog = get("dialog");
+const filters = [get("#group"),get("#kind")];
+for (const [index,name] of ["location","type"].entries()) {
+  for (const option of Array.from(filters[index].options).slice(1)) {
+    form.elements[name].add(option.cloneNode(true));
+  }
+}
+const key = "vc-inventory-v1";
+let parts = ["2.2kΩ","10Ω","39kΩ","13kΩ"].map((model,i) => ({
+  type:"电阻", model, pkg:i<2?"0402":"0603", spec:i<2?"±1% · 62.5mW":"±1% · 100mW", location:"2号库", qty:""
+}));
+try {
+  const saved = localStorage.getItem(key);
+  if (saved) parts = JSON.parse(saved);
+} catch {
+  get("#state").textContent = "临时存储";
+}
+let editing;
+function openEditor(part){
+  editing = part;
+  form.reset();
+  get("h2").textContent = part ? "编辑器件" : "新增器件";
+  const data = part || {location:filters[0].value || "1号库",type:filters[1].value || "电阻"};
+  for (const [name,value] of Object.entries(data)) form.elements[name].value = value;
+  dialog.showModal();
+  form.elements[part?"qty":"model"].focus();
+}
+function render(){
+  const words = get("#query").value.toLowerCase().trim().split(/\s+/);
+  const rows = get("tbody");
+  rows.replaceChildren();
+  for (const part of parts){
+    if (filters[0].value && filters[0].value !== part.location) continue;
+    if (filters[1].value && filters[1].value !== part.type) continue;
+    const text = Object.values(part).join(" ").toLowerCase();
+    if (!words.every(word => text.includes(word))) continue;
+    const row = rows.insertRow();
+    const title = row.insertCell();
+    const icon = document.createElement("span");
+    icon.className = "icon";
+    icon.style.setProperty("--body",({电容:"#cba16a",电感:"#42796b",芯片:"#141a23"})[part.type] || "#26344b");
+    const type = document.createElement("small");
+    type.textContent = part.type;
+    title.append(icon,part.model,type);
+    row.insertCell().textContent = part.pkg;
+    row.insertCell().textContent = part.spec || "/";
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = part.location;
+    row.insertCell().append(tag);
+    row.insertCell().textContent = part.qty || "/";
+    const edit = document.createElement("button");
+    edit.textContent = "编辑";
+    edit.className = "edit";
+    edit.onclick = () => openEditor(part);
+    row.insertCell().append(edit);
+  }
+  get("#count").textContent = "显示 " + rows.rows.length + " / " + parts.length + " 种器件";
+  get("#empty").hidden = rows.rows.length > 0;
+}
+form.onsubmit = event => {
+  event.preventDefault();
+  const part = Object.fromEntries(new FormData(form));
+  if (editing) Object.assign(editing,part);
+  else parts.unshift(part);
+  try {
+    localStorage.setItem(key,JSON.stringify(parts));
+    get("#state").textContent = "已保存到本机";
+  } catch {
+    get("#state").textContent = "保存失败，仅本次有效";
+  }
+  dialog.close();
+  if (!editing) for (const input of [...filters,get("#query")]) input.value = "";
+  render();
+};
+get("#cancel").onclick = () => dialog.close();
+get("#add").onclick = () => openEditor();
+get(".controls").oninput = render;
+render();
+</script>
+</html>
