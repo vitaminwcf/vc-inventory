@@ -7,179 +7,209 @@
 <meta name="description" content="我的电力电子学习手记。从器件导通到波形分析，用例题和交互实验理解电能变换。">
 <style>
 *{box-sizing:border-box}
-:root{--blue:#165ffe;--ink:#14161b;--muted:#686e79;--line:#e6e8ed}
-body{margin:0;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-a,button{color:inherit;text-decoration:none;cursor:pointer}
+:root{--paper:#f6f5f2;--ink:#1c1b19;--muted:#66635d;--rust:#a54012;--rule:#dedcd6;scroll-padding-top:76px}
+body{margin:0;color:var(--ink);background:white;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
 button,input{font:inherit}
 button{background:none;border:0;padding:0}
-button:hover,a:hover{color:var(--blue)}
-button:focus-visible,a:focus-visible{outline:3px solid #589bff;outline-offset:4px}
-.wrap{width:min(1160px,88%);margin:auto}
-header{position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(18px);z-index:3;border-bottom:1px solid #1111}
-nav,.brand,.actions,.line,.links,footer .wrap{display:flex;align-items:center}
+a:hover,button:hover{color:var(--rust)}
+:focus-visible{outline:3px solid #ca581e;outline-offset:4px}
+[hidden]{display:none!important}
+.skip{position:fixed;top:-100px;background:white;z-index:5;padding:10px}
+.skip:focus{top:0}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{text-wrap:balance;line-height:1.3}
+.wrap{width:min(1160px,86%);margin:auto}
+header{position:sticky;top:0;background:#f6f5f2f5;backdrop-filter:blur(16px);z-index:3}
+nav,.brand,.actions,.links,.line,footer .wrap,.control{display:flex;align-items:center}
 nav,.line,footer .wrap{justify-content:space-between}
-nav{height:72px}
-.brand{font:bold 22px Arial;letter-spacing:-1px;gap:10px}
-.mark{display:flex;align-items:center;gap:3px;transform:skew(-17deg)}
-.mark i{height:15px;width:4px;border-radius:3px;background:var(--blue)}
-.mark i:nth-child(2){height:30px}.mark i:nth-child(3){height:22px}
-.links{gap:38px;font-size:14px;font-weight:500}
-.links a.active{color:var(--blue)}
-.find{width:36px;height:36px;position:relative}
-.find:before,.find:after{content:"";position:absolute;background:currentColor}
-.find:before{width:14px;height:14px;border:2px solid;border-radius:50%;left:7px;top:7px;background:none}
-.find:after{width:9px;height:2px;transform:rotate(45deg);left:21px;top:24px}
-h1,h2,h3,p{margin:0}
-section{scroll-margin-top:80px}
-.hero{position:relative;overflow:hidden;background:linear-gradient(112deg,#f6f8fc 0%,#f5f9ff 50%,#edf4ff 100%)}
-.hero .wrap{position:relative;pointer-events:none;padding:clamp(96px,9vw,146px) 0}
-.hero canvas{position:absolute;width:68%;height:100%;right:-4%;top:0}
-.eyebrow{font:600 12px/1.5 Arial;letter-spacing:2.6px;color:#1c63ef}
-h1{font-size:clamp(50px,5.4vw,78px);letter-spacing:-.065em;line-height:1.22;margin:20px 0 18px}
-.hero p{font-size:clamp(16px,1.35vw,20px);color:#505967}
-.actions{gap:28px;margin-top:36px;pointer-events:auto;width:fit-content;font-size:15px}
-.primary{background:var(--blue);color:white;padding:12px 23px;border-radius:30px}
-.primary:hover{background:#044fd8;color:white}
-.secondary{color:#125be2}
-.secondary span{margin-left:5px;font-size:20px}
-.notes{padding:72px 0 86px}
-h2{font-size:clamp(29px,3vw,40px);letter-spacing:-.04em;line-height:1.3}
-.line{gap:12px;margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.card{overflow:hidden;text-align:left;border-radius:24px;background:var(--paper);display:flex;flex-direction:column;transition:transform .25s;position:relative}
-.card:hover{transform:translateY(-4px);color:var(--ink)}
-.card .copy{padding:26px 28px 0}
-.card small{color:var(--tone);font-weight:600;letter-spacing:1px}
-.card h3{font-size:clamp(19px,1.6vw,24px);letter-spacing:-.04em;line-height:1.45;margin:10px 0}
-.card p{font-size:14px;color:#555f70}
-.card canvas{width:100%;height:145px;margin-top:auto}
-.card b{position:absolute;top:23px;right:24px;color:var(--tone);font:21px Arial}
-.lab{background:#101522;color:white;padding:76px 0}
-.lab .eyebrow{color:#87baff;margin-bottom:14px}
-.lab p{color:#b8c3da;margin:14px 0 26px}
-#plot{width:100%;height:265px;display:block}
-.control{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin:20px 0}
-input[type=range]{flex:1;min-width:120px;accent-color:#77afff;cursor:pointer}
-output{font:600 22px Arial;color:#8dc1ff;display:inline-block;min-width:64px}
-.lab button{color:#8dc1ff}
-.lab .detail{font-size:14px;margin:0}
-#about{padding:80px 0}
-#about p{color:#5d6571;margin-top:20px;max-width:680px;font-size:17px}
-footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}
-dialog{width:min(700px,94%);max-height:88dvh;border:none;border-radius:26px;padding:0;color:inherit;box-shadow:0 18px 90px #0f203029}
-dialog::backdrop{background:#0b142a55;backdrop-filter:blur(8px)}
-dialog .line{position:sticky;top:0;background:white;padding:18px 6%;margin:0;border-bottom:1px solid var(--line);color:var(--blue);font-size:14px}
-.close{border-radius:50%;background:#f2f3f6;color:#333;width:34px;height:34px;font-size:23px;line-height:1}
-article{padding:5% 6% 7%;line-height:1.9}
-article h2{font-size:29px;margin-bottom:20px}
-article h3{margin:26px 0 8px}
-article p{color:#444d5b}
-.formula{background:#eff5ff;color:#154fb9;padding:16px;border-radius:13px;margin:18px 0;overflow-wrap:anywhere;font:500 19px/1.8 Georgia,serif}
-article a{display:inline-block;margin-top:20px;color:var(--blue)}
-#search{width:100%;padding:12px;border:1px solid #ccd3de;border-radius:12px;margin-bottom:12px}
-.result{display:block;width:100%;text-align:left;border-bottom:1px solid var(--line);padding:14px 0}
-@media(max-width:950px){
-.grid{grid-template-columns:repeat(2,1fr)}
-.links{gap:20px}.hero canvas{width:60%}
+nav{height:76px;border-bottom:1px solid #26211317}
+.brand{gap:12px;letter-spacing:-.035em;font:bold 23px Arial}
+.mark{display:flex;gap:3px;transform:skew(-24deg);align-items:center;margin-left:5px}
+.mark i{height:22px;width:5px;background:var(--ink)}
+.mark i:nth-child(2){height:30px;background:#c0541c}
+.links{gap:42px;font-size:14px}
+.links a{padding:10px 0;position:relative}
+.links a.active:after{content:"";position:absolute;bottom:3px;left:44%;width:5px;height:5px;background:#bd4e13;border-radius:50%}
+.find,.close{width:44px;height:44px;position:relative}
+.find:before,.find:after{content:"";position:absolute;left:12px;top:11px}
+.find:before{width:15px;height:15px;border:2px solid;border-radius:50%}
+.find:after{width:9px;height:2px;transform:rotate(45deg);left:27px;top:29px;background:currentColor}
+.hero{background:var(--paper);overflow:hidden}
+.cover{min-height:clamp(475px,40vw,600px);display:grid;grid-template-columns:46% 54%;align-items:center}
+.intro{position:relative;z-index:1;padding:56px 0}
+.byline,.eyebrow{color:var(--rust);font:500 15px/1.5 Georgia,serif;letter-spacing:.025em}
+.byline{display:flex;align-items:center;gap:12px;font-style:italic;font-size:19px}
+.byline:before{content:"";width:34px;height:1px;background:currentColor}
+h1{font-size:clamp(56px,6.6vw,96px);font-weight:700;letter-spacing:-.04em}
+.intro h1{margin:15px 0 17px}
+.intro p{color:#58544e;font-size:clamp(16px,1.35vw,20px);letter-spacing:.02em}
+.actions{gap:30px;margin-top:38px;font-size:15px}
+.primary{background:var(--ink);color:white;padding:13px 24px;border-radius:40px;display:flex;gap:22px;align-items:center}
+.primary:hover{background:var(--rust);color:white}
+.secondary,.caption{display:flex;align-items:center;gap:8px}
+.secondary:before{content:"∿";font:28px Georgia;color:var(--rust)}
+figure{position:relative}
+figure img{display:block;width:108%;margin-left:-4%;height:auto;mix-blend-mode:multiply;mask-image:linear-gradient(to right,transparent,#000 20% 82%,transparent),linear-gradient(to bottom,transparent,#000 5% 95%,transparent);mask-composite:intersect}
+.caption{justify-content:center;font-size:13px;color:#635e56;margin-top:6px}
+.caption em{font:italic 15px Georgia}
+.caption:hover{color:var(--rust)}
+@media(prefers-reduced-motion:no-preference){
+figure img{animation:arrive 1s cubic-bezier(.18,.78,.2,1)}
+@keyframes arrive{from{opacity:.25;transform:translateY(16px) rotate(-4deg)}}
+.entry:hover .arrow{transform:translate(3px,-3px)}
+.arrow{transition:transform .2s}
+}
+.notes,#about{display:grid;grid-template-columns:29% 1fr;padding:88px 0 104px}
+h2{font-size:clamp(30px,3vw,42px);letter-spacing:-.035em}
+.summary{display:block;margin-top:12px;font-size:14px;color:var(--muted)}
+.grid{border-top:1px solid var(--ink)}
+.entry{display:grid;grid-template-columns:60px 1fr auto 24px;align-items:center;gap:18px;padding:26px 0;border-bottom:1px solid var(--rule)}
+.entry strong{display:block;font-size:22px;letter-spacing:-.025em}
+.entry p,.result p{color:var(--muted);font-size:14px}
+.entry small{font:italic 19px Georgia;color:var(--rust)}
+.count{font-size:14px;color:var(--muted)}
+.arrow{font:22px Arial}
+.lab{background:#1c1b1a;color:#fff;padding:86px 0}
+.lab .eyebrow{color:#ffa571;margin-bottom:14px;font-size:19px;font-style:italic}
+.lab p{color:#d4d0ca;margin:14px 0 28px}
+#plot{display:block;width:100%;height:260px}
+.control{gap:22px;flex-wrap:wrap;margin:26px 0}
+input[type=range]{flex:1;height:32px;min-width:120px;accent-color:#e77537;cursor:pointer}
+output{color:#ffad79;font:600 22px Arial;font-variant-numeric:tabular-nums;display:inline-block;min-width:66px}
+.lab a{color:#ffad79}
+.lab .detail{font-size:14px}
+#about p{font-size:18px;max-width:680px;color:#49453f;margin-bottom:16px}
+footer{border-top:1px solid var(--rule);padding:22px 0;color:var(--muted);font-size:14px}
+#reader{max-width:740px;width:88%;margin:auto;min-height:75vh;padding:60px 0 96px;overflow-wrap:anywhere}
+#reader h1{font-size:clamp(32px,4vw,50px);margin:20px 0 36px}
+#reader h2{font-size:24px;margin:42px 0 14px}
+#reader p{font-size:18px;line-height:1.96;margin:12px 0;color:#373531}
+#reader .back,#reader .next,#reader p+a{display:block;color:var(--rust);padding:8px 0}
+.next{margin-top:48px;border-top:1px solid var(--rule)}
+.formula,.exercise{margin:24px 0;background:var(--paper);border-left:3px solid #bc561f;padding:20px 24px}
+.formula{color:#733310;font:21px/1.85 Georgia,serif}
+.exercise input{display:block;width:100%;margin:12px 0}
+.exercise output{color:var(--rust)}
+#reader .exercise p{font-size:14px;margin:8px 0 0}
+.result{display:block;border-bottom:1px solid var(--rule);padding:20px 0}
+.result strong{font-size:19px}
+#reader .result p{font-size:15px;margin:4px 0 0;color:var(--muted)}
+.result small{color:var(--rust)}
+dialog{border:none;border-radius:18px;width:min(640px,94%);max-height:82dvh;padding:0 26px 24px;color:inherit;overscroll-behavior:contain}
+dialog::backdrop{background:#18100860;backdrop-filter:blur(8px)}
+body:has(dialog[open]){overflow:hidden}
+.line{position:sticky;top:0;padding:12px 0;background:white}
+.close{font-size:26px}
+#search{width:100%;padding:14px;border:1px solid #a29e98;border-radius:10px}
+#results{padding-top:12px}
+@media(max-width:920px){
+.wrap{width:90%}.links{gap:22px}
+.cover{grid-template-columns:50% 50%;min-height:410px}
+.entry{grid-template-columns:32px 1fr auto 20px}
+.notes,#about{grid-template-columns:28% 1fr;padding:60px 0}
+.actions{gap:18px}
 }
 @media(max-width:730px){
-nav{height:62px}.brand{font-size:18px;gap:6px}.mark{zoom:.8}
-.links{gap:16px;font-size:13px}.links a:first-child,.links a:last-child{display:none}
-.hero .wrap{padding:56px 0 248px}
-.hero canvas{width:115%;height:254px;top:auto;bottom:0;right:-5%}
-h1{font-size:clamp(36px,10vw,56px);margin:14px 0}
-.hero p{font-size:15px}.actions{margin-top:22px;gap:22px}
-.notes{padding:42px 0}.notes .line{align-items:start;flex-direction:column;margin-bottom:20px}
-.grid{grid-template-columns:1fr;gap:18px}
-.card h3{font-size:22px}.lab,#about{padding:52px 0}
-.control{gap:10px}.control label{width:100%}
-#plot{height:220px}
+nav{height:64px}.brand{font-size:18px;gap:8px}.mark{zoom:.76}
+.links{gap:16px;font-size:14px}.links a:first-child,.links a:last-child{display:none}
+.cover,.notes,#about{display:block}
+.cover{text-align:center;padding-bottom:32px}
+.intro{padding:38px 0 12px}.intro p{font-size:15px}
+.byline,.actions{justify-content:center}.byline:before{display:none}
+.intro h1{font-size:clamp(50px,13vw,66px);margin:6px 0 10px}
+.actions{margin-top:22px;font-size:14px;gap:24px}
+.primary{padding:11px 20px;gap:14px}
+figure{max-width:450px;margin:10px auto 0}
+.caption{margin-top:0}
+.notes,#about,.lab{padding:48px 0}
+.notes>div:first-child{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.summary{font-size:13px;margin:0}
+.entry{padding:19px 0;gap:9px;grid-template-columns:28px 1fr 20px}
+.entry strong{font-size:19px}.count{display:none}.entry p{font-size:13px}
+.control{gap:12px}.control label{width:100%}
+#plot{height:205px}
+#reader{padding:26px 0 60px}
+#reader p,#about p{font-size:16px}
+#about h2{margin-bottom:20px}
+.formula,.exercise{padding:14px;font-size:18px}
 }
-.summary,.result small{color:#626d7e;font-size:14px}
-.result p,.exercise p{font-size:14px;color:#596579;margin-top:4px}
-.exercise{background:#eff5ff;border-radius:18px;padding:18px 22px;margin-bottom:12px}
-.exercise input{display:block;width:100%;margin:14px 0;accent-color:#165ffe}
-.exercise output{color:#154fb9;font-size:19px}
-.back,.next{color:var(--blue);font-size:15px;text-align:left}
-.back{margin-bottom:12px}
-.next{display:block;border-top:1px solid var(--line);margin-top:26px;padding-top:18px;width:100%}
-article{overflow-wrap:anywhere}
-body:has(dialog[open]){overflow:hidden}
-@media(max-width:730px){.eyebrow{font-size:10px;letter-spacing:1.6px}.hero p{max-width:23em}.notes .line{gap:4px}}
-</style>
-</head>
+</style></head>
 <body id="home">
-<header><nav class="wrap">
+<a class="skip" href="#main">跳至正文</a><header><nav class="wrap">
 <a href="#home" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Volt Notes</a>
 <div class="links"><a href="#home">首页</a><a href="#notes">学习笔记</a><a href="#lab">波形实验</a><a href="#about">关于我</a></div>
 <button class="find" aria-label="搜索笔记"></button>
 </nav></header>
-<main>
+<main id="main"><div id="landing">
 <section class="hero">
-<canvas id="art" aria-hidden="true"></canvas>
-<div class="wrap"><div class="eyebrow">VITAMINWCF　/　POWER ELECTRONICS</div>
+<div class="wrap cover">
+<div class="intro"><div class="byline">By VitaminWcf</div>
 <h1>伏光手记</h1>
-<p>我是维C，从器件到系统，写下我的电力电子笔记。</p>
-<div class="actions"><a class="primary" href="#notes">阅读笔记</a><a class="secondary" href="#lab">探索波形<span>↗</span></a></div>
+<p>从一颗元件到一套电路，我的电力电子笔记。</p>
+<div class="actions"><a class="primary" href="#notes">浏览笔记 <span aria-hidden="true">↓</span></a><a class="secondary" href="#lab">波形实验</a></div>
+</div>
+<figure><a href="#note-inductor"><img src="coil.jpg" alt="阅读电感、阻抗与谐振" width="1536" height="1024" fetchpriority="high"></a>
+<figcaption><a class="caption" href="#note-inductor">环形电感 <em>Toroidal inductor</em> ↗</a></figcaption></figure>
 </div></section>
 <section class="wrap notes" id="notes">
-<div class="line"><h2>知识分区</h2><span class="summary"></span></div>
+<div class="heading"><h2>学习笔记</h2><span class="summary"></span></div>
 <div class="grid"></div>
 </section>
 <section class="lab" id="lab"><div class="wrap">
-<div class="eyebrow">WAVEFORM LAB</div>
+<div class="eyebrow">Waveform lab</div>
 <h2>触发越晚，输出会怎样？</h2>
 <p>单相桥式全控整流 · 纯电阻负载 · 交流输入有效值 100 V</p>
 <canvas id="plot" aria-label="一个周期内的输入正弦电压与整流输出电压"></canvas>
 <div class="control"><label for="alpha">触发角 α　<output id="angle" for="alpha"></output></label>
-<input type="range" id="alpha" min="0" max="180" value="60">
+<input type="range" name="alpha" id="alpha" min="0" max="180" value="60">
 <span>平均电压　<output id="volts" for="alpha"></output></span></div>
-<p class="detail">灰色虚线为输入，蓝线为输出。每半周期从 α 开始导通，到电源过零时关断。忽略器件压降和换相重叠。</p>
-<button id="derive">查看平均电压推导 →</button>
+<p class="detail">灰色虚线为输入，橙线为输出。每半周期从 α 开始导通，到电源过零时关断。忽略器件压降和换相重叠。</p>
+<a href="#note-rectifier">查看平均电压推导 →</a>
 </div></section>
-<section class="wrap" id="about"><h2>你好，我是维C。</h2>
+<section class="wrap" id="about"><h2>我是维C。</h2><div>
 <p>我喜欢从一道没想通的题开始。比如，为什么同一条电流波形，算发热时要取有效值，算器件通流时又要看平均值？我把这些问题画成波形，写下推导，再用具体的数值验算。</p>
-<p>除了电力电子，我也在学习 FPGA 和嵌入式开发。</p>
+<p>除了电力电子，我也在学习 FPGA 和嵌入式开发。</p></div>
 </section>
-</main>
-<footer><div class="wrap">© VitaminWcf<a href="#home">回到顶部 ↑</a></div></footer>
-<dialog aria-labelledby="dialogTitle"><div class="line"><strong id="dialogTitle"></strong><button class="close" aria-label="关闭">×</button></div><article></article></dialog>
+</div><article id="reader" hidden></article></main>
+<footer><div class="wrap">© VitaminWcf<a href="#about">关于我</a><a href="#home">回到顶部 ↑</a></div></footer>
+<dialog aria-labelledby="dialogTitle"><div class="line"><strong id="dialogTitle">搜索笔记</strong><button class="close" aria-label="关闭">×</button></div><input type="search" name="q" id="search" autocomplete="off" aria-label="搜索笔记" placeholder="搜索标题或公式，如「谐振」…"><div id="results"></div></dialog>
 <script>
 const $ = selector => document.querySelector(selector);
 const pi = Math.PI;
 const notes = [
-  ["整流","触发角如何改变输出电压？","从导通区间推导单相全控桥的平均电压。","#eaf3ff","#1964da",
+  ["整流","触发角如何改变输出电压？","从导通区间推导单相全控桥的平均电压。",
   `<p>把交流电压的每次过零当成起点。触发角 α 越大，晶闸管等待的时间越长。对纯电阻负载，电流跟随电压，过零时自然关断。</p>
   <h3>先找导通区间</h3><p>设 θ = ωt，变压器二次侧电压有效值为 U₂。正半周内，0 到 α 之间输出为零，α 到 π 之间输出为 √2 U₂ sin θ。负半周由另一对晶闸管接替，负载上的电压方向相同。</p>
   <h3>用面积求平均值</h3><p>两段输出完全相同，取半个电源周期积分就够了。分母要用整个半周期 π，等待触发的时间也要算进去。</p>
   <div class="formula">U<sub>d</sub> = (1/π) ∫<sub>α</sub><sup>π</sup> √2 U₂ sin θ dθ<br>= (√2 U₂ / π)(1 + cos α)</div>
   <p>代入 U₂ = 100 V、α = 60°，得到 U<sub>d</sub> ≈ 67.52 V。把触发角推到 90°，仍有 45.02 V。大电感、连续电流条件下的公式在这里不适用。</p>
   <a href="#lab">拖动触发角验证 →</a>`],
-  ["基础","平均值与有效值，怎么选？","同一段电流，用电荷量和发热量分别计算。","#f1efff","#7056cc",
+  ["基础","平均值与有效值，怎么选？","同一段电流，用电荷量和发热量分别计算。",
   `<p>先看题目要求的物理量。求一个周期内通过的净电荷量，关心电流的带符号面积。求电阻发热，电流方向反过来依然产生热量。</p>
   <div class="formula">I<sub>av</sub> = (1/T) ∫₀ᵀ i(t) dt<br>I<sub>rms</sub> = √[(1/T) ∫₀ᵀ i²(t) dt]</div>
   <h3>例题 · 10 A 的矩形脉冲</h3><p>每周期前四分之一流过 10 A，其余时间为零。平均值为 10 × ¼ = 2.5 A，有效值为 √(10² × ¼) = 5 A。</p>
   <h3>代回功率检验</h3><p>若电阻为 2 Ω，平均功率 P = 5² × 2 = 50 W。也可以先算导通时的瞬时功率 200 W，再乘占空比 ¼，结果相同。</p>
   <p>对于完整周期的正弦电压，平均值为零，有效值为峰值的 1/√2。所以题中的 U₂ 若是正弦有效值，写瞬时值时要乘 √2。</p>`],
-  ["基础","谐波从哪里来？","把一条非正弦波拆成基波和高次谐波。","#e7f7f4","#008979",
+  ["基础","谐波从哪里来？","把一条非正弦波拆成基波和高次谐波。",
   `<p>一个周期信号可以分解成直流分量和一系列正弦分量。频率为基波整数倍的高次分量称为高次谐波。50 Hz 基波的三次谐波是 150 Hz。</p>
   <h3>从方波看叠加</h3><p>取幅值为 ±A、占空比 50%、关于原点奇对称的双极性方波，令 θ = ωt。它的展开式为</p>
   <div class="formula">u = (4A/π)(sin θ + sin 3θ / 3 + sin 5θ / 5 + …)</div>
-  <p>只保留第一项得到正弦波。加上三次、五次谐波，波形逐渐出现平顶和陡边。卡片上画的是前三项相加的结果。</p>
+  <p>只保留第一项得到正弦波。加上三次、五次谐波，波形逐渐出现平顶和陡边。第三项的频率为基波的五倍，幅值为基波的五分之一。</p>
   <h3>电路里的例子</h3><p>整流桥后接大滤波电容时，电源往往只在交流电压接近峰值时给电容充电。输入电流形成窄脉冲，即使电源电压接近正弦，电流也会含有谐波。</p>`],
-  ["整流","每只晶闸管为什么除以 3？","三相全控桥中，区分导通占比和波形系数。","#fff3e8","#cf6825",
+  ["整流","每只晶闸管为什么除以 3？","三相全控桥中，区分导通占比和波形系数。",
   `<p>假设三相对称、负载电流平直为 I<sub>d</sub>，忽略换相重叠。三相桥式全控整流中，每隔 60° 有一次换相，每只晶闸管在 360° 中导通 120°。</p>
   <h3>先求单管实际电流</h3>
   <div class="formula">I<sub>VT(AV)</sub> = I<sub>d</sub> × 120°/360° = I<sub>d</sub>/3<br>I<sub>VT</sub> = √(I<sub>d</sub>²/3) = I<sub>d</sub>/√3</div>
   <p>若 I<sub>d</sub> = 30 A，则单管平均电流为 10 A，有效值约 17.32 A。</p>
   <h3>1.57 又是什么？</h3><p>正弦半波按整个周期计算，有效值为峰值的 1/2，平均值为峰值的 1/π，两者之比为 π/2 ≈ 1.57。教材中按标准正弦半波额定值做等效发热换算时会用到它。求实际矩形波的平均值时，直接用实际导通占比。</p>`],
-  ["逆变","SPWM 怎样合成正弦波？","观察载波与调制波交点，理解脉宽变化。","#edf1ff","#435fd0",
+  ["逆变","SPWM 怎样合成正弦波？","观察载波与调制波交点，理解脉宽变化。",
   `<p>以理想双极性全桥为例，把低频正弦调制波与高频三角载波比较。正弦值较高时输出 +U<sub>dc</sub>，较低时输出 −U<sub>dc</sub>。两条曲线相交的位置决定开关时刻。</p>
   <h3>看一个开关周期</h3><p>令 D 为输出正电平的时间占比，负电平占比就是 1 − D。对这段电压取平均值。</p>
   <div class="formula">ū = D U<sub>dc</sub> − (1 − D) U<sub>dc</sub><br>= (2D − 1) U<sub>dc</sub></div>
   <p>若直流母线为 100 V，D = 0.75，则该周期平均输出为 50 V。D 降为 0.25 时，平均输出变为 −50 V。</p>
   <h3>同步调制</h3><p>让载波与调制波保持固定的整数频率比并同步相位，每个基波周期就能重复相同的脉冲排列。异步调制时，载波与调制波的相对位置可以逐周期变化。</p>`],
-  ["直流变换","Buck 为什么能降压？","从电感伏秒平衡推导占空比与输出的关系。","#f7eff9","#a04eb2",
+  ["直流变换","Buck 为什么能降压？","从电感伏秒平衡推导占空比与输出的关系。",
   `<p>理想 Buck 变换器工作在连续导电模式，稳态时电感电流每个周期回到起点。根据 u<sub>L</sub> = L di/dt，电感两端电压在一个周期内的积分为零。</p>
   <h3>把周期分成两段</h3><p>忽略输出电压纹波。开关导通 DT 时，电感承受 U<sub>in</sub> − U<sub>o</sub>，电流上升。关断 (1 − D)T 时，电感通过续流支路传递能量，电感电压为 −U<sub>o</sub>。</p>
   <div class="formula">(U<sub>in</sub> − U<sub>o</sub>)DT − U<sub>o</sub>(1 − D)T = 0<br>U<sub>o</sub> = D U<sub>in</sub></div>
@@ -200,55 +230,6 @@ function curve(ctx, points, color, width=1){
   ctx.strokeStyle=color;
   ctx.lineWidth=width;
   ctx.stroke();
-}
-function ribbon(){
-  const {ctx,w,h} = surface($("#art"));
-  const ink=ctx.createLinearGradient(0,0,w,0);
-  ["#427aff00","#a6ccff44","#488bff","#124df6","#5168ff","#459dff","#61c8ff"].forEach((c,i)=>ink.addColorStop(i/6,c));
-  for(let i=0;i<116;i++){
-    const t=i/115;
-    const points=[];
-    for(let x=0;x<=w+2;x+=2){
-      const u=x/w;
-      const phase=2*pi*(1.55*u-.12)+t*1.94;
-      const height=.31*Math.exp(-7*(u-.62)**2);
-      const y=.51+height*Math.sin(phase)+.085*Math.sin(phase*1.75-3*t)+.19*(t-.5)*Math.cos(7*u);
-      points.push([x,h*y]);
-    }
-    ctx.globalAlpha=.42+.38*Math.cos(t*pi)**2;
-    curve(ctx,points,ink,.85);
-  }
-}
-function thumbnail(canvas,index){
-  const {ctx,w,h}=surface(canvas);
-  const ink=canvas.closest(".card").style.getPropertyValue("--tone");
-  ctx.globalAlpha=.12;
-  for(let x=0;x<w;x+=24) curve(ctx,[[x,22],[x,h]],ink,.7);
-  for(let y=26;y<h;y+=24) curve(ctx,[[0,y],[w,y]],ink,.7);
-  ctx.globalAlpha=1;
-  const pulse = t => (t+2*pi)%(2*pi)<2*pi/3?1:0;
-  const wave = [
-    t=>t%pi<pi/4?0:Math.abs(Math.sin(t)),
-    t=>Math.sin(t),
-    t=>.92*(Math.sin(t)+Math.sin(3*t)/3+Math.sin(5*t)/5),
-    t=>pulse(t),
-    t=>Math.sin(t)>.99*2/pi*Math.asin(Math.sin(12*t)) ? .92 : -.92,
-    t=>1-2*Math.abs(t/pi%2-1)
-  ][index];
-  function draw(fn,alpha,width){
-    const points=[];
-    for(let x=0;x<=w;x+=.5){
-      const t=4*pi*x/w;
-      points.push([x,h*.58-44*fn(t)]);
-    }
-    ctx.globalAlpha=alpha;
-    curve(ctx,points,ink,width);
-  }
-  if(index===1) draw(()=>Math.SQRT1_2,.45,1.2);
-  else if(index===3) draw(t=>pulse(t+2*pi/3),.35,1.6);
-  else if(index===5) draw(()=>0,.4,1);
-  else draw(Math.sin,.32,1.5);
-  draw(wave,1,index===4?1.45:2.4);
 }
 function average(degrees){
   return Math.SQRT2*100/pi*(1+Math.cos(degrees*pi/180));
@@ -279,19 +260,12 @@ function plot(){
       const angle=a+(pi-a)*i/200;
       points.push([x(start+angle),y(Math.sin(angle))]);
     }
-    curve(ctx,points,"#69b5ff",3);
-    ctx.fillStyle="#529eff26";
+    curve(ctx,points,"#ff9455",3);
+    ctx.fillStyle="#fe822630";
     ctx.fill();
   }
 }
 const modal=$("dialog"), article=$("article");
-function show(title,html){
-  $("#dialogTitle").textContent=title;
-  article.innerHTML=html;
-  if(!modal.open) modal.showModal();
-  modal.scrollTop=0;
-  $(".close").focus();
-}
 const lessonText = `器件基础|电阻上的 472、3R3 和 01C|识别标码，再检查功率与精度。
 读懂标记
 四环电阻前两环是有效数字，第三环是倍率，末环是容差。五环多一位有效数字。例如黄、紫、红、金依次表示 4、7、×100、±5%，即 4.7 kΩ ±5%。
@@ -461,12 +435,12 @@ LCC-LCC 的近似恒流
 反馈怎样跨过气隙？
 接收端测量电压、电流，向发射端反馈需求。负载调制通过改变副边等效阻抗，让原边检测到对应变化。发射端可据此调整移相角或工作频率，调节时还要考虑失谐、开关损耗与通信抗干扰。`;
 const sections = [
-  ["器件基础","电阻、电容、电感与功率器件","#eaf3ff","#1964da",1],
-  ["线材与接口","线规、压降、触点与连接器","#e7f7f4","#008979",2],
-  ["焊接工艺","工具、润湿、定位与焊后检查","#fff3e8","#b85a20",3],
-  ["整流与逆变","有效值、谐波、晶闸管与 SPWM","#f1efff","#7056cc",0],
-  ["开关电源与储能","DC/DC 变换与超级电容管理","#edf1ff","#435fd0",5],
-  ["无线电能传输","磁耦合、谐振补偿与闭环控制","#f7eff9","#9344aa",4]
+  ["器件基础","电阻、电容、电感与功率器件"],
+  ["线材与接口","线规、压降、触点与连接器"],
+  ["焊接工艺","工具、润湿、定位与焊后检查"],
+  ["整流与逆变","有效值、谐波、晶闸管与 SPWM"],
+  ["开关电源与储能","DC/DC 变换与超级电容管理"],
+  ["无线电能传输","磁耦合、谐振补偿与闭环控制"]
 ];
 const chapters = [];
 function addNote(group,title,intro,body){
@@ -474,7 +448,7 @@ function addNote(group,title,intro,body){
 }
 for(const [title,group] of [["平均值","整流与逆变"],["谐波","整流与逆变"],["触发角","整流与逆变"],["每只","整流与逆变"],["SPWM","整流与逆变"],["Buck","开关电源与储能"]]){
   const entry=notes.find(note=>note[1].startsWith(title));
-  addNote(group,entry[1],entry[2],entry[5]);
+  addNote(group,entry[1],entry[2],entry[3]);
 }
 for(const line of lessonText.trim().split("\n")){
   if(line.includes("|")){
@@ -504,7 +478,7 @@ function exercise(group){
   const [label,min,max,step,start,hint,calculate]=exercises[group];
   const panel=document.createElement("div");
   panel.className="exercise";
-  panel.innerHTML='<label for="param">'+label+'　<b></b></label><input id="param" type="range"><output for="param"></output><p>'+hint+'</p>';
+  panel.innerHTML='<label for="param">'+label+'　<b></b></label><input name="param" id="param" type="range"><output for="param"></output><p>'+hint+'</p>';
   const slider=panel.querySelector("input");
   Object.assign(slider,{min,max,step,value:start});
   slider.oninput=()=>{
@@ -514,86 +488,109 @@ function exercise(group){
   slider.oninput();
   article.append(panel);
 }
-function contents(group){
-  show("知识分区","<h2>"+group+"</h2>");
-  exercise(group);
-  chapters.filter(note=>note.group===group).forEach(note=>row(article,note,false));
+const topicIds=["devices","wiring","soldering","ac","dc","wireless"];
+const noteIds=[
+  "rms","harmonics","rectifier","thyristor","spwm","buck",
+  "resistor","divider","rc","inductor","mosfet","awg","litz","connector","contact",
+  "tools","flux","solder","boost","fsbb","ldo","energy","cc-cv",
+  "coupling","impedance","compensation","lcc","feedback"
+];
+chapters.forEach((note,i)=>note.id="note-"+noteIds[i]);
+const topics=sections.map(([group,intro],index)=>({
+  id:"topic-"+topicIds[index],group,intro,notes:chapters.filter(note=>note.group===group)
+}));
+function listLink(note,includeGroup=false){
+  const link=document.createElement("a");
+  link.className="result";
+  link.href="#"+note.id;
+  link.innerHTML=(includeGroup?"<small>"+note.group+" · </small>":"")+"<strong>"+note.title+"</strong><p>"+note.intro+"</p>";
+  return link;
 }
-function row(list,note,withGroup){
-  const button=document.createElement("button");
-  button.className="result";
-  button.innerHTML=(withGroup?'<small>'+note.group+' · </small>':'')+'<strong>'+note.title+'</strong><p>'+note.intro+'</p>';
-  button.onclick=()=>readNote(note);
-  list.append(button);
+function directory(){
+  $(".summary").textContent=topics.length+" 个主题 · "+chapters.length+" 篇笔记";
+  topics.forEach((topic,index)=>{
+    const link=document.createElement("a");
+    link.className="entry";
+    link.href="#"+topic.id;
+    link.innerHTML='<small>'+String(index+1).padStart(2,"0")+'</small><div><strong>'+topic.group+'</strong><p>'+topic.intro+'</p></div><span class="count">'+topic.notes.length+' 篇</span><span class="arrow" aria-hidden="true">↗</span>';
+    $(".grid").append(link);
+  });
+}
+function readTopic(topic){
+  article.innerHTML='<a class="back" href="#notes">← 全部主题</a><h1>'+topic.group+'</h1>';
+  exercise(topic.group);
+  for(const note of topic.notes) article.append(listLink(note));
 }
 function readNote(note){
-  const siblings=chapters.filter(item=>item.group===note.group);
-  const next=siblings[siblings.indexOf(note)+1];
-  show(note.group,'<button class="back">← 分区目录</button><h2>'+note.title+'</h2>'+note.body+'<button class="next"></button>');
-  $(".back").onclick=()=>contents(note.group);
-  $(".next").textContent=next?"下一篇 · "+next.title+" →":"返回"+note.group+"目录";
-  $(".next").onclick=()=>next?readNote(next):contents(note.group);
+  const topic=topics.find(item=>item.group===note.group);
+  const next=topic.notes[topic.notes.indexOf(note)+1];
+  article.innerHTML='<a class="back" href="#'+topic.id+'">← '+topic.group+'</a><h1>'+note.title+'</h1>'+
+    note.body.replaceAll("h3>","h2>")+'<a class="next" href="#'+(next||topic).id+'">'+
+    (next?"下一篇 · "+next.title+" →":"返回"+topic.group+"目录")+'</a>';
 }
+const search=$("#search");
+function searchNotes(){
+  const words=search.value.toLowerCase().trim().split(/\s+/);
+  const list=$("#results");
+  list.replaceChildren();
+  for(const note of chapters){
+    const text=(note.group+note.title+note.intro+note.body.replace(/<[^>]+>/g,"")).toLowerCase();
+    if(words.every(word=>text.includes(word))) list.append(listLink(note,true));
+  }
+  if(!list.children.length) list.textContent="没有匹配的笔记，试试“整流”或“谐振”。";
+}
+$(".find").onclick=()=>{
+  search.value="";
+  searchNotes();
+  modal.showModal();
+  modal.scrollTop=0;
+  search.focus();
+};
+search.oninput=searchNotes;
 $(".close").onclick=()=>modal.close();
 modal.onclick=event=>{
-  if(event.target.closest("a")) modal.close();
+  if(event.target.closest("a") || event.target===modal) modal.close();
 };
-$("#derive").onclick=()=>readNote(chapters.find(note=>note.title.startsWith("触发角")));
-$(".find").onclick=()=>{
-  show("搜索全部笔记",'<input type="search" id="search" placeholder="搜索标题、公式或关键词" aria-label="关键词"><div id="results"></div>');
-  const input=$("#search");
-  input.oninput=()=>{
-    const list=$("#results");
-    list.replaceChildren();
-    const words=input.value.trim().toLowerCase().split(/\s+/);
-    for(const note of chapters){
-      const text=(note.group+note.title+note.intro+note.body.replace(/<[^>]+>/g,"")).toLowerCase();
-      if(words.every(word=>text.includes(word))) row(list,note,true);
+function highlight(){
+  let active="#notes";
+  if(article.hidden){
+    active="#home";
+    for(const id of ["#notes","#lab","#about"]){
+      if($(id).getBoundingClientRect().top<120) active=id;
     }
-    if(!list.children.length) list.textContent="没有匹配的笔记，试试“整流”或“谐振”。";
-  };
-  input.oninput();
-  input.focus();
-};
-function buildDirectory(){
-  $(".summary").textContent=sections.length+" 个主题 · "+chapters.length+" 篇笔记";
-  for(const [group,intro,paper,tone,index] of sections){
-    const card=document.createElement("button");
-    const count=chapters.filter(note=>note.group===group).length;
-    card.className="card";
-    card.style.setProperty("--paper",paper);
-    card.style.setProperty("--tone",tone);
-    card.innerHTML='<div class="copy"><small>'+count+' 篇笔记</small><b aria-hidden="true">↗</b><h3>'+group+'</h3><p>'+intro+'</p></div><canvas aria-hidden="true"></canvas>';
-    card.onclick=()=>contents(group);
-    $(".grid").append(card);
-    const canvas=card.querySelector("canvas");
-    canvas.dataset.index=index;
-    thumbnail(canvas,index);
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-2) active="#about";
   }
+  document.querySelectorAll(".links a").forEach(link=>link.classList.toggle("active",link.hash===active));
 }
-function activeLink(){
-  let current="#home";
-  for(const id of ["#notes","#lab","#about"]){
-    if($(id).getBoundingClientRect().top<=120) current=id;
-  }
-  if(innerHeight+scrollY>=document.documentElement.scrollHeight-2) current="#about";
-  document.querySelectorAll(".links a").forEach(link=>link.classList.toggle("active",link.hash===current));
-}
-buildDirectory();
-$("#alpha").oninput=plot;
-ribbon();
-plot();
-activeLink();
-addEventListener("scroll",activeLink,{passive:true});
-let frame;
-addEventListener("resize",()=>{
-  cancelAnimationFrame(frame);
-  frame=requestAnimationFrame(()=>{
-    ribbon();
+const homeTitle=document.title;
+function route(){
+  const id=location.hash.slice(1);
+  if(id==="main") return;
+  const note=chapters.find(item=>item.id===id);
+  const topic=topics.find(item=>item.id===id);
+  article.hidden=!(note||topic);
+  $("#landing").hidden=!article.hidden;
+  document.title=homeTitle;
+  if(note || topic){
+    document.title=(note?.title||topic.group)+" · 伏光手记";
+    if(note) readNote(note);
+    else readTopic(topic);
+    scrollTo(0,0);
+    article.querySelector(".back").focus({preventScroll:true});
+  }else{
+    article.replaceChildren();
     plot();
-    document.querySelectorAll(".card canvas").forEach(canvas=>thumbnail(canvas,Number(canvas.dataset.index)));
-  });
-});
+    if(["notes","lab","about"].includes(id)) document.getElementById(id).scrollIntoView();
+    else scrollTo(0,0);
+  }
+  highlight();
+}
+directory();
+$("#alpha").oninput=plot;
+addEventListener("hashchange",route);
+addEventListener("scroll",highlight,{passive:true});
+addEventListener("resize",()=>{if(article.hidden) plot()});
+route();
 </script>
 </body>
 </html>
