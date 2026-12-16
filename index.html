@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="64x64" href="./vc-icon.png">
 <title>伏光手记 · Volt Notes | VitaminWcf</title>
 <meta name="description" content="我的电力电子学习手记。从器件导通到波形分析，用例题和交互实验理解电能变换。">
 <style>
@@ -24,10 +25,8 @@ header{position:sticky;top:0;background:#f6f5f2f5;backdrop-filter:blur(16px);z-i
 nav,.brand,.actions,.links,.line,footer .wrap,.control{display:flex;align-items:center}
 nav,.line,footer .wrap{justify-content:space-between}
 nav{height:76px;border-bottom:1px solid #26211317}
-.brand{gap:12px;letter-spacing:-.035em;font:bold 23px Arial}
-.mark{display:flex;gap:3px;transform:skew(-24deg);align-items:center;margin-left:5px}
-.mark i{height:22px;width:5px;background:var(--ink)}
-.mark i:nth-child(2){height:30px;background:#c0541c}
+.brand{gap:10px;white-space:nowrap;letter-spacing:-.035em;font:bold 23px Arial}
+.mark{display:block;width:54px;height:44px;object-fit:contain}
 .links{gap:42px;font-size:14px}
 .links a{padding:10px 0;position:relative}
 .links a.active:after{content:"";position:absolute;bottom:3px;left:44%;width:5px;height:5px;background:#bd4e13;border-radius:50%}
@@ -111,7 +110,7 @@ body:has(dialog[open]){overflow:hidden}
 .actions{gap:18px}
 }
 @media(max-width:730px){
-nav{height:64px}.brand{font-size:18px;gap:8px}.mark{zoom:.76}
+nav{height:64px}.brand{font-size:18px;gap:8px}.mark{width:42px;height:36px}
 .links{gap:16px;font-size:14px}.links a:first-child,.links a:last-child{display:none}
 .cover,.notes,#about{display:block}
 .cover{text-align:center;padding-bottom:32px}
@@ -134,10 +133,15 @@ figure{max-width:450px;margin:10px auto 0}
 #about h2{margin-bottom:20px}
 .formula,.exercise{padding:14px;font-size:18px}
 }
+@media(max-width:380px){
+  nav .links{gap:12px;font-size:13px}
+  .brand{gap:5px;font-size:16px}
+  .mark{width:34px}
+}
 </style></head>
 <body id="home">
 <a class="skip" href="#main">跳至正文</a><header><nav class="wrap">
-<a href="#home" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Volt Notes</a>
+<a href="#home" class="brand"><img class="mark" src="./vc-heart.png" alt="" width="54" height="44">Volt Notes</a>
 <div class="links"><a href="#home">首页</a><a href="#notes">学习笔记</a><a href="#lab">波形实验</a><a href="#about">关于我</a></div>
 <button class="find" aria-label="搜索笔记"></button>
 </nav></header>
