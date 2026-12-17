@@ -138,11 +138,16 @@ figure{max-width:450px;margin:10px auto 0}
   .brand{gap:5px;font-size:16px}
   .mark{width:34px}
 }
+@media(max-width:540px){
+  .brand{font-size:0;gap:0}
+  .mark{width:40px}
+  nav .links{gap:clamp(9px,3.4vw,17px);font-size:clamp(12px,3.5vw,14px)}
+}
 </style></head>
 <body id="home">
 <a class="skip" href="#main">跳至正文</a><header><nav class="wrap">
-<a href="#home" class="brand"><img class="mark" src="./vc-heart.png?v=6a379ea" alt="" width="54" height="44">Volt Notes</a>
-<div class="links"><a href="#home">首页</a><a href="#notes">学习笔记</a><a href="#lab">波形实验</a><a href="#about">关于我</a></div>
+<a href="#home" class="brand" aria-label="Volt Notes 首页"><img class="mark" src="./vc-heart.png?v=6a379ea" alt="" width="54" height="44">Volt Notes</a>
+<div class="links"><a href="#home">首页</a><a href="#notes">学习笔记</a><a href="#lab">波形实验</a><a href="./serial.html">串口助手</a><a href="#about">关于我</a></div>
 <button class="find" aria-label="搜索笔记"></button>
 </nav></header>
 <main id="main"><div id="landing">
