@@ -57,6 +57,7 @@ function prepareSend() {
 
 function changeState(next, label) {
   state = next;
+  window.voltScope?.connection(next);
   byId("main").dataset.state = next;
   byId("status").textContent = label;
   byId("settings").disabled = next !== "idle";
@@ -161,7 +162,7 @@ function refresh() {
   byId("rx").textContent = received;
   byId("tx").textContent = sent;
   byId("export").disabled = byId("clear").disabled = !records.length;
-  if (paused) return;
+  if (paused || screenBox.hidden) return;
   byId("empty").hidden = records.length > 0;
   let start = records.length;
   let size = 0;
@@ -225,7 +226,10 @@ async function listen(current) {
       while (!current.closing) {
         const {value, done} = await reader.read();
         if (done) return;
-        if (value?.length && !current.closing) remember("RX", value);
+        if (value?.length && !current.closing) {
+          remember("RX", value);
+          window.voltScope?.receive(value);
+        }
       }
     } catch (error) {
       if (current.closing) return;
