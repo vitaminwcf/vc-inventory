@@ -6,112 +6,103 @@
 <meta name="description" content="伏光手记在线串口助手。在浏览器中调试本机串口，收发文本与十六进制数据，查看时间戳，导出通信日志。">
 <link rel="icon" type="image/png" sizes="64x64" href="./vc-icon.png?v=3350c54">
 <title>串口助手 · 伏光手记</title>
+<script>
+(() => {
+  const root=document.documentElement;
+  const getMode=()=>{try{return localStorage.getItem("volt-mode")==="dark"}catch{return false}};
+  function apply(dark){
+    root.dataset.theme=dark?"dark":"light";
+    document.querySelector(".theme")?.setAttribute("aria-pressed",String(dark));
+  }
+  apply(getMode());
+  document.addEventListener("DOMContentLoaded",()=>{
+    apply(getMode());
+    document.querySelector(".theme").onclick=()=>{
+      apply(root.dataset.theme!=="dark");
+      try{localStorage.setItem("volt-mode",root.dataset.theme)}catch{}
+    };
+  });
+  window.addEventListener("storage",e=>{if(e.key==="volt-mode")apply(getMode())});
+})();
+</script>
+<link href="./volt.css?v=1" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-:root{
-  --ink:#1c1b19;--muted:#665f58;--rust:#a54012;--rule:#dedcd6;
-  --paper:#f6f5f2;--panel:#1b1b1c;--rx:#90e5ce;--tx:#ffb078;
-  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
-}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-a,button{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
-button,input,select,textarea{font:inherit;color:inherit;min-width:0}
-button{background:none;border:0;padding:0}
-button:disabled{cursor:not-allowed;opacity:.53}
-a:hover,button:enabled:hover{color:var(--rust)}
-:focus-visible{outline:3px solid #d4672d;outline-offset:3px}
-[hidden]{display:none!important}
-h1,h2,p{margin:0}
-h1{font-size:clamp(30px,3vw,40px);line-height:1.25;letter-spacing:-.04em}
+:root{--rx:#72f1cf;--tx:#8fc3ff;--alert:#a13a14;--action:#006b5c;--action-text:#fff}
+[data-theme=dark]{--alert:#ffaf87;--action:var(--mint);--action-text:#092321}
+.heading,.group,.status,.bar,.tools,.counts,.sendbar,.options,.help-title{display:flex;align-items:center}
+.heading,.bar,.sendbar,.help-title{justify-content:space-between}
+h1{font-size:clamp(30px,3vw,40px)}
 h2{font-size:17px;letter-spacing:-.02em}
-.wrap{width:min(1160px,86%);margin:auto}
-nav,.brand,.links,.heading,.status,.bar,.tools,.counts,.options,.sendbar,.group,footer,.help-title{display:flex;align-items:center}
-nav,.heading,.bar,.sendbar,footer,.help-title{justify-content:space-between}
-nav{height:76px;border-bottom:1px solid #26211317}
-.brand{gap:10px;white-space:nowrap;letter-spacing:-.035em;font:bold 23px Arial}
-.mark{display:block;width:54px;height:44px;object-fit:contain}
-.links{gap:clamp(20px,3vw,42px);font-size:14px}
-.links a{padding:10px 0;position:relative}
-.links [aria-current]:after{content:"";position:absolute;bottom:3px;left:44%;width:5px;height:5px;background:#bd4e13;border-radius:50%}
-#help{height:44px;width:44px;display:grid;place-items:center}
-#help span{border:1.7px solid;border-radius:50%;width:22px;height:22px;font:600 15px/19px Arial}
-.skip{position:absolute;left:5%;top:-100px;background:white;padding:8px}
-.skip:focus{top:8px;z-index:2}
-.heading{margin:36px 0 26px;gap:16px}
+.heading{margin:32px 0 24px;gap:16px}
 .group,.status,.options,.tools,.counts{gap:18px}
 .status{font-size:14px;color:var(--muted);gap:8px}
-.status:before{content:"";width:8px;height:8px;background:#97948f;border-radius:50%}
-[data-state=connected] .status{color:#186652}
-[data-state=connected] .status:before{background:#18986f;box-shadow:0 0 0 4px #18986f15}
-[data-state=opening] .status:before,[data-state=closing] .status:before{background:#c25c23}
-.primary{background:var(--ink);color:white;border-radius:30px;padding:11px 24px;font-weight:550;white-space:nowrap}
-.primary:enabled:hover{color:white;background:#8c3914}
-[data-state=connected] #link{background:white;border:1px solid var(--rule);color:var(--rust)}
-#settings{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:18px;margin:0 0 24px;padding:0;border:0;min-width:0}
-#settings label{display:grid;gap:6px;min-width:0;font-size:13px;color:var(--muted)}
-select,#speed{background:white;border:1px solid #d9d6cf;border-radius:9px;padding:8px 12px;height:42px;color:var(--ink);font-size:15px;width:100%}
+.status:before{content:"";width:8px;height:8px;background:#8493a6;border-radius:50%}
+[data-state=connected] .status{color:var(--accent)}
+[data-state=connected] .status:before{background:#10b28b;box-shadow:0 0 0 4px #12c3a026}
+[data-state=opening] .status:before,[data-state=closing] .status:before{background:#da8737}
+.primary{background:var(--action);color:var(--action-text)}
+.primary:enabled:hover{background:#04574e;color:white}
+[data-state=connected] #link{background:var(--panel);border:1px solid var(--line);color:var(--alert)}
+.device{display:grid;grid-template-columns:clamp(206px,19vw,252px) minmax(0,1fr);gap:0 20px;margin-bottom:30px}
+#settings{grid-row:1/3;padding:20px;background:var(--panel);border-radius:20px;border:1px solid var(--line);min-width:0;margin:0}
+#settings h2{display:flex;align-items:center;gap:9px;margin:0 0 18px}
+#settings h2 svg{color:var(--accent)}
+#settings label{display:grid;gap:6px;min-width:0;font-size:14px;color:var(--muted);margin-top:17px}
+select,#speed{background:var(--page);border:1px solid var(--line);border-radius:10px;padding:8px 12px;height:44px;color:var(--ink);font-size:15px;width:100%}
 select{cursor:pointer}
-select:disabled,#speed:disabled{opacity:.78;cursor:default}
-#message{margin-bottom:18px;font-size:14px;color:#8e3610;border-left:3px solid #c5682d;padding:5px 12px}
+select:disabled,#speed:disabled{opacity:.8;cursor:default}
+#message{margin-bottom:18px;font-size:14px;color:var(--alert);border-left:3px solid;padding:5px 12px}
 #message:empty{display:none}
-.console{background:var(--panel);color:#f4f4f3;border-radius:16px 16px 0 0;color-scheme:dark}
-.bar{gap:12px;flex-wrap:wrap;padding:14px 23px;font-size:14px;border-bottom:1px solid #ffffff20}
-.tools{color:#deddd9;flex-wrap:wrap}
+.console{background:var(--night);color:#f4f6fb;border-radius:20px 20px 0 0;color-scheme:dark}
+.bar{gap:12px;flex-wrap:wrap;padding:12px 20px;font-size:14px;border-bottom:1px solid #ffffff20}
+.tools{color:#dce5f1;flex-wrap:wrap}
 .tools button:enabled:hover{color:var(--tx)}
 .options label,.tools label{display:inline-flex;gap:7px;align-items:center;cursor:pointer}
-input[type=checkbox]{accent-color:#c55924;width:16px;height:16px;margin:0}
-.console select,.sendbar select{width:auto;height:34px;padding:3px 8px;font-size:14px}
-.console select{border-color:#4c4c50;background:#29292b;color:#fff}
-#screen{height:clamp(245px,33vh,520px);position:relative;overflow:auto;scrollbar-color:#515155 var(--panel);overscroll-behavior:contain}
+input[type=checkbox]{accent-color:var(--mint);width:16px;height:16px;margin:0}
+.console select,.sendbar select{width:auto;height:40px;padding:3px 8px;font-size:14px}
+.console select{border-color:#425067;background:#172538;color:#fff}
+#screen{height:clamp(245px,33vh,520px);position:relative;overflow:auto;scrollbar-color:#485973 var(--night);overscroll-behavior:contain}
 #screen:focus-visible{outline-offset:-3px}
-#empty{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;color:#bbb9b6;padding:18px;gap:10px;font-size:14px}
-#empty strong{font:500 30px/1 var(--mono);color:#f5a76c}
+#empty{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;color:#a9bbd1;padding:18px;gap:10px;font-size:14px}
+#empty strong{font:500 30px/1 var(--mono);color:var(--mint)}
 #log{font:14px/1.65 var(--mono);padding:16px 22px;tab-size:4}
 .record{display:flex;align-items:baseline;gap:14px}
-.record time{color:#aaa9ae;font-size:12px}
+.record time{color:#a0b4ce;font-size:12px}
 .record b{font-size:13px}
 .record span{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.65em}
 .rx{color:var(--rx)}
 .tx{color:var(--tx)}
-.counts{color:#c9c9cc;font:13px/1.5 var(--mono);flex-wrap:wrap;gap:8px 22px}
+.counts{color:#c2cfe2;font:13px/1.5 var(--mono);flex-wrap:wrap;gap:8px 22px}
 .bottom{border-top:1px solid #ffffff18;border-bottom:none;padding-block:10px}
-.bottom button{min-height:28px}
+.bottom button{min-height:40px}
 #trim{font:12px/1.4 sans-serif}
-.composer{background:white;border:1px solid var(--rule);border-top:none;border-radius:0 0 16px 16px;padding:18px 22px}
+.composer{background:var(--panel);border:1px solid var(--line);border-top:none;border-radius:0 0 20px 20px;padding:18px 22px}
 .sendbar{gap:14px;flex-wrap:wrap}
 .options{gap:12px;color:var(--muted);font-size:14px}
-textarea{width:100%;display:block;border:none;background:#f6f5f2;resize:vertical;min-height:72px;border-radius:9px;padding:12px 15px;font:15px/1.55 var(--mono);margin:14px 0}
-textarea::placeholder{color:#716e68}
-#send{background:var(--rust);padding:10px 26px}
-#send:enabled:hover{background:#7c2e09}
+textarea{width:100%;display:block;border:none;background:var(--page);resize:vertical;min-height:72px;border-radius:9px;padding:12px 15px;font:15px/1.55 var(--mono);margin:14px 0}
+textarea::placeholder{color:var(--muted)}
+
+.tools button,.tools label{min-height:44px}
 #feedback{font-size:14px;color:var(--muted);flex:1}
-#feedback.error{color:#ac3515}
-footer{color:var(--muted);padding:20px 0 30px;font-size:13px;gap:15px}
-footer a{white-space:nowrap}
-dialog{border:0;border-radius:16px;max-width:min(92%,540px);padding:24px 30px;color:var(--ink)}
-dialog::backdrop{background:#15141366;backdrop-filter:blur(6px)}
+#feedback.error{color:var(--alert)}
+footer .wrap{font-size:13px;gap:16px}
 dialog h2{font-size:23px}
 dialog li{margin-top:12px}
 dialog ol{padding-left:21px}
-dialog button{font-size:25px;width:40px}
-@media(max-width:960px){
-  .wrap{width:92%}.links{gap:20px}
-  #settings{gap:10px}
-  .bar{padding-inline:16px}
-  .tools{gap:14px}
+@media(max-width:1000px){
+ .device{display:block}
+ #settings{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:12px;background:none;border:0;padding:0;margin-bottom:20px}
+ #settings h2{display:none}#settings label{margin:0}
 }
 @media(max-width:760px){
-  nav{height:64px}.brand{font-size:18px;gap:8px}.mark{width:42px;height:36px}
-  .links{gap:16px}.links a:first-child,.links a:last-child{display:none}
-  .heading{margin:25px 0 20px}
-  .heading .group{flex-direction:column;align-items:start;gap:6px}
+  .heading{margin:24px 0 18px}
+  .heading .group{align-items:flex-start;flex-direction:column;gap:6px}
   .status{font-size:13px}
-  .primary{padding:10px 18px}
-  #settings{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
-  #settings label:first-child{grid-column:1/-1}
+  #settings{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  #settings label:first-of-type{grid-column:1/-1}
   #settings select{padding-inline:4px;font-size:14px}
-  .bar{padding:12px 14px}
-  .bar:first-child{align-items:start;flex-direction:column}
+  .bar{padding:8px 14px}
+  .bar:first-child{align-items:start;flex-direction:column;gap:2px;padding-top:14px}
   .tools{font-size:13px;gap:12px}
   #log{padding:12px 10px;font-size:13px}
   .record{gap:8px;flex-wrap:wrap}
@@ -125,9 +116,6 @@ dialog button{font-size:25px;width:40px}
   .counts{gap:10px}
 }
 @media(max-width:540px){
-  .brand{font-size:0;gap:0}
-  .mark{width:40px}
-  .links{gap:clamp(9px,3.4vw,17px);font-size:clamp(12px,3.5vw,14px)}
   #settings{grid-template-columns:repeat(2,minmax(0,1fr))}
   .record time{display:block;flex-basis:100%;margin-bottom:-8px}
   .record{margin-bottom:5px}
@@ -142,7 +130,7 @@ dialog button{font-size:25px;width:40px}
     <div class="links">
       <a href="./">首页</a><a href="./#notes">学习笔记</a><a href="./#lab">波形实验</a><a href="#main" aria-current="page">串口助手</a><a href="./#about">关于我</a>
     </div>
-    <button id="help" aria-label="连接帮助" title="连接帮助"><span aria-hidden="true">?</span></button>
+    <div class="utilities"><button class="round" id="help" aria-label="连接帮助" title="连接帮助"><svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8c-1 .4-1 1-1 2M12 17h.01"/></svg></button><button class="round theme" aria-label="切换夜间模式" aria-pressed="false" title="切换夜间模式"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button></div>
   </nav>
 </header>
 <main class="wrap" id="main" data-state="idle">
@@ -151,7 +139,9 @@ dialog button{font-size:25px;width:40px}
     <button class="primary" id="link" disabled>连接串口</button>
   </div>
   <div id="message" role="alert"></div>
+  <div class="device">
   <fieldset id="settings" aria-label="串口参数">
+    <h2><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z"/></svg>串口参数</h2>
     <label>波特率（bps）
       <input type="number" name="baud" id="speed" min="1" max="4294967295" step="1" value="115200" required list="rates" autocomplete="off">
       <datalist id="rates">
@@ -198,13 +188,14 @@ dialog button{font-size:25px;width:40px}
     <textarea id="payload" name="payload" rows="2" spellcheck="false" autocomplete="off" placeholder="输入要发送的文本，例如 AT…" maxlength="65536"></textarea>
     <div class="sendbar">
       <span id="feedback" role="status">Ctrl + Enter 发送</span>
-      <button class="primary" id="send" disabled>发送 ↗</button>
+      <button class="primary" id="send" disabled>发送 <svg class="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 21 3l-7 18-3-8-8-3ZM11 13 21 3"/></svg></button>
     </div>
   </form>
+  </div>
 </main>
-<footer class="wrap"><span>串口数据仅在本机处理，刷新页面会清空记录。</span><a href="./">返回手记 ↗</a></footer>
+<footer><div class="wrap"><span>串口数据仅在本机处理，刷新页面会清空记录。</span><a href="./">返回手记 ↗</a></div></footer>
 <dialog id="guide" aria-labelledby="guide-title">
-  <div class="help-title"><h2 id="guide-title">连接帮助</h2><button id="close" aria-label="关闭">×</button></div>
+  <div class="help-title"><h2 id="guide-title">连接帮助</h2><button id="close" class="round" aria-label="关闭"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
   <ol>
     <li>用电脑上的 Chrome 或 Edge 打开本页。通过数据线连接开发板，关闭占用该串口的串口监视器。</li>
     <li>把波特率、数据位、校验位、停止位与设备端设为一致。点击「连接串口」，在浏览器弹窗中选中对应端口。更改参数前先断开。</li>
