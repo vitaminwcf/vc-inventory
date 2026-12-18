@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" sizes="64x64" href="./vc-icon.png?v=3350c54">
 <title>伏光手记 · Volt Notes | VitaminWcf</title>
-<meta name="description" content="我的电力电子学习手记。从器件导通到波形分析，用例题和交互实验理解电能变换。">
+<meta name="description" content="我的电力电子学习手记。从器件、线束到电能变换与无线充电。用波形、计算例题与交互实验读懂电路。">
 <script>
 (() => {
   const root=document.documentElement;
@@ -26,6 +26,7 @@
 })();
 </script>
 <link href="./volt.css?v=1" rel="stylesheet">
+<link href="./workbench.css?v=1218" rel="stylesheet">
 <style>
 .hero,.lab{background:var(--night);color:#f6faff;position:relative;overflow:hidden}
 .hero{background:radial-gradient(ellipse 36% 80% at 72% 52%,#103344 0%,#0b1b30 51%,transparent 100%),var(--night)}
@@ -203,6 +204,7 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
 </div><article id="reader" hidden></article></main>
 <footer><div class="wrap">© VitaminWcf<a href="#about">关于我</a><a href="#home">回到顶部 ↑</a></div></footer>
 <dialog aria-labelledby="dialogTitle"><div class="line"><strong id="dialogTitle">搜索笔记</strong><button class="close round" aria-label="关闭"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><input type="search" name="q" id="search" autocomplete="off" aria-label="搜索笔记" placeholder="搜索标题或公式，如「谐振」…"><div id="results"></div></dialog>
+<script src="./workbench.js?v=1218"></script>
 <script>
 const $ = selector => document.querySelector(selector);
 const pi = Math.PI;
@@ -249,7 +251,10 @@ const notes = [
   `<p>理想 Buck 变换器工作在连续导电模式，稳态时电感电流每个周期回到起点。根据 u<sub>L</sub> = L di/dt，电感两端电压在一个周期内的积分为零。</p>
   <h3>把周期分成两段</h3><p>忽略输出电压纹波。开关导通 DT 时，电感承受 U<sub>in</sub> − U<sub>o</sub>，电流上升。关断 (1 − D)T 时，电感通过续流支路传递能量，电感电压为 −U<sub>o</sub>。</p>
   <div class="formula">(U<sub>in</sub> − U<sub>o</sub>)DT − U<sub>o</sub>(1 − D)T = 0<br>U<sub>o</sub> = D U<sub>in</sub></div>
-  <p>若输入 24 V，目标输出 9 V，则理想占空比 D = 9/24 = 37.5%。开关频率为 100 kHz 时，一个周期为 10 μs，导通时间为 3.75 μs。</p>`]
+  <p>若输入 24 V，目标输出 9 V，则理想占空比 D = 9/24 = 37.5%。开关频率为 100 kHz 时，一个周期为 10 μs，导通时间为 3.75 μs。</p>
+  <h3>从纹波反推电感</h3><p>沿用上面的工况，若选 100 μH，导通时电感电流的增量就是稳态的峰峰纹波。关断时再用下降斜率验算。</p>
+  <div class="formula">ΔI<sub>L</sub> = 15 V × 3.75 μs / 100 μH = 0.5625 A<br>9 V × 6.25 μs / 100 μH = 0.5625 A</div>
+  <p>若平均电流为 2 A，峰值约 2.28 A，谷值约 1.72 A。选电感时要把峰值与饱和电流比较。非同步 Buck 在轻载下若谷值降至零，须重新判断导电模式。</p>`]
 ];
 function surface(canvas){
   const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -343,6 +348,10 @@ PN 结正向偏置降低势垒，电流迅速增加。硅二极管的 0.7 V 是�
 双极型晶体管作开关时需要持续的基极驱动，导通压降可参考饱和压降。增强型 MOSFET 通过栅源电压控制沟道，稳态栅极电流很小，切换时驱动器仍要快速搬运栅电荷。
 =导通损耗 ≈ I<sub>rms</sub>² R<sub>DS(on)</sub>　　栅驱动功率 ≈ Qg Vdrive fs
 阈值 VGS(th) 对应很小的测试电流。判断 3.3 V 能否直接驱动，应查该栅压下有保证的导通电阻及其温度曲线。若有效电流 4 A、导通电阻 20 mΩ，仅导通损耗就有 0.32 W。
+再估算一次硬开关损耗
+假设开通、关断时电压与电流的交叠可以用三角形近似。取母线 24 V、换流电流 4 A、两个交叠时段共 60 ns、频率 100 kHz。
+=P<sub>sw</sub> ≈ ½UI(t₁ + t₂)f = 0.288 W
+这一项已接近前面的导通损耗。若频率翻倍而边沿时间不变，交叠损耗也会翻倍。实际估算还需考虑寄生电容充放电和二极管反向恢复。
 wiring|awg|AWG、压降与线损|从导体截面积算到往返损耗。
 线规数字与铜截面
 AWG 标号越大，导体越细。常见 16、18、20、22 AWG 铜导体标称截面积约为 1.31、0.823、0.518、0.326 mm²。绝缘外径不能直接代入导体电阻公式。
@@ -471,16 +480,20 @@ wireless|feedback|全桥、整流与闭环调节|从发射端方波到接收端�
 理想全桥在两组对角开关之间交替，输出 ±Udc 方波。其基波有效值为 2√2 Udc/π。谐振网络在基波附近对电流响应强，对高次分量的响应较弱，因此线圈电流可近似正弦。
 接收端为何还要稳压？
 二极管桥把交流变为单向脉动电压，滤波电容在输入峰值附近充电、在两峰之间支撑负载。耦合与负载都会改变母线电压。若母线始终高于目标电压且裕量足够，可用 Buck；输入跨越目标值时需考虑升降压。
+全波整流后的纹波
+若接收端交流频率为 100 kHz，全波整流每秒有 20 万次充电机会。假设电容在两次充电之间以 1 A 恒流放电，电容为 47 μF，忽略 ESR 且充电时间很短。
+=ΔU ≈ I / (2fC) ≈ 0.106 V
+这是电容输入型整流的粗估。实际导通角、源阻抗和电容纹波电流会改变结果。判断 Buck 能否稳压要看母线谷值。
 反馈怎样跨过气隙？
 接收端测量电压、电流，向发射端反馈需求。负载调制通过改变副边等效阻抗，让原边检测到对应变化。发射端可据此调整移相角或工作频率，调节时还要考虑失谐、开关损耗与通信抗干扰。`;
 const sections = [
-  ["devices","基础器件基础","电阻、电容、电感与功率器件"],
-  ["wiring","线材与接口","线规、压降、触点与连接器"],
+  ["devices","基础器件基础","阻容感、功率器件与贴片焊接"],
+  ["wiring","线材与接口","线束压降、滑环与接口排查"],
   ["ac","AC-DC整流电路","单相与三相可控整流、有效值与谐波"],
   ["inverter","DC-AC逆变电路","单相全桥、方波输出与 SPWM 调制"],
-  ["dc","DC-DC斩波电路","降压、升压、升降压与储能应用"],
+  ["dc","DC-DC斩波电路","升降压、半桥驱动与超级电容"],
   ["ac-ac","AC-AC变流电路","交流调压、交流调功与交交变频"],
-  ["wireless","无线充电","磁耦合、谐振补偿与闭环控制"]
+  ["wireless","无线充电","互感测量、LCC-S 调谐与载波通信"]
 ];
 // Stable keys keep article links intact when topics are renamed or reordered.
 const byTopic = new Map(sections.map(([key,group,intro])=>
@@ -494,7 +507,7 @@ function addNote(key,id,title,intro,body=""){
 }
 for(const entry of notes) addNote(...entry);
 let lesson;
-for(const line of lessonText.trim().split("\n")){
+for(const line of (lessonText+"\n"+(typeof hardwareLessons==="string"?hardwareLessons:"")).trim().split("\n")){
   if(line.includes("|")){
     lesson=addNote(...line.split("|"));
     continue;
@@ -539,6 +552,10 @@ function exercise(key){
   slider.oninput();
   article.append(panel);
 }
+// Follow the calculation from measured inductance to power transfer.
+const wirelessOrder=["coupling","mutual","impedance","compensation","lcc","tuning","feedback","carrier"];
+const orderOf=note=>wirelessOrder.indexOf(note.id.slice(5));
+byTopic.get("wireless").notes.sort((a,b)=>orderOf(a)-orderOf(b));
 const topics=Array.from(byTopic.values());
 const chapters=topics.flatMap(topic=>topic.notes);
 function listLink(note,includeGroup=false){
@@ -565,29 +582,75 @@ function directory(){
     link.href="#"+topic.id;
     link.innerHTML='<span class="icon"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="'+symbols[topic.key]+'"/></svg></span>'+
       '<div class="copy"><strong>'+topic.group+'</strong><p>'+topic.intro+'</p></div><span class="meta">'+topic.notes.length+' 篇 <svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>';
-    $(".grid").append(link);
+    if(topic.key==="wireless" && typeof workbench!=="undefined"){
+      const wrap=document.createElement("div");
+      wrap.className="wireless-feature";
+      const lab=document.createElement("a");
+      lab.href="#note-tuning";
+      lab.className="feature-link";
+      lab.innerHTML=workbench.coilDrawing()+'<span>线圈耦合实验　→</span>';
+      wrap.append(link,lab);
+      $(".grid").append(wrap);
+    }else $(".grid").append(link);
   });
 }
 function readTopic(topic){
   article.innerHTML='<a class="back" href="#notes">← 全部主题</a><h1>'+topic.group+'</h1>';
   exercise(topic.key);
-  for(const note of topic.notes) article.append(listLink(note));
+  topic.notes.forEach((note,i)=>{
+    const link=listLink(note);
+    link.dataset.ordinal=String(i+1).padStart(2,"0");
+    article.append(link);
+  });
 }
+const paths={
+  "resistor":["bjt","loom"],divider:["usb-check","slip"],rc:["bootstrap","smd"],
+  inductor:["mutual","buck"],mosfet:["gate","bootstrap"],gate:["bootstrap","commutation"],
+  diodes:["boost","feedback"],smd:["usb-check","loom"],connector:["usb-check","loom"],
+  contact:["slip","loom"],litz:["mutual"],awg:["loom"],loom:["smd","contact"],
+  bridge:["commutation","feedback"],spwm:["gate"],buck:["commutation","diodes"],
+  fsbb:["commutation","bootstrap"],energy:["buffer"],"cc-cv":["buffer","feedback"],
+  bootstrap:["gate","fsbb"],commutation:["gate","buffer"],buffer:["energy","cc-cv"],
+  coupling:["bridge","litz"],mutual:["tuning","inductor"],impedance:["carrier"],
+  compensation:["tuning"],lcc:["mutual","bridge"],tuning:["mutual","lcc"],
+  feedback:["buck","cc-cv"],carrier:["impedance","slip"]
+};
 function readNote(note){
   const topic=topics.find(item=>item.group===note.group);
   const next=topic.notes[topic.notes.indexOf(note)+1];
   article.innerHTML='<a class="back" href="#'+topic.id+'">← '+topic.group+'</a><h1>'+note.title+'</h1>'+
+    '<p class="lead">'+note.intro+'</p>'+
     (note.id==="note-inductor"?'<img class="photo" src="coil.jpg" alt="铜线绕制的环形电感">':"")+
     note.body.replaceAll("h3>","h2>")+'<a class="next" href="#'+(next||topic).id+'">'+
     (next?"下一篇 · "+next.title+" →":"返回"+topic.group+"目录")+'</a>';
+  if(typeof workbench!=="undefined") workbench.mount(note,article);
+  const links=(paths[note.id.slice(5)]||[]).map(slug=>chapters.find(n=>n.id==="note-"+slug)).filter(n=>n&&n!==next);
+  if(links.length){
+    const related=document.createElement("aside");
+    related.className="related";
+    related.textContent="延伸阅读";
+    for(const n of links){
+      const a=document.createElement("a");
+      a.href="#"+n.id;
+      a.textContent=n.title;
+      related.append(a);
+    }
+    article.querySelector(".next").before(related);
+  }
 }
 const search=$("#search");
+function normalizeTerm(value){
+  return value.toLowerCase().normalize("NFKC")
+    .replace(/无线电能传输|wpt/g,"无线充电").replace(/超电(?!容)/g,"超级电容")
+    .replace(/米勒电容/g,"米勒平台").replace(/mos管/g,"mosfet")
+    .replace(/[‐‑–—-]/g,"").replace(/μ|µ/g,"u");
+}
 function searchNotes(){
-  const words=search.value.toLowerCase().replaceAll("无线电能传输","无线充电").trim().split(/\s+/);
+  const words=normalizeTerm(search.value).trim().split(/\s+/);
   const list=$("#results");
   list.replaceChildren();
   for(const note of chapters){
-    const text=(note.group+note.title+note.intro+note.body.replace(/<[^>]+>/g,"")).toLowerCase();
+    const text=normalizeTerm(note.group+note.title+note.intro+note.body.replace(/<[^>]+>/g,""));
     if(words.every(word=>text.includes(word))) list.append(listLink(note,true));
   }
   if(!list.children.length) list.textContent="没有匹配的笔记，试试“整流”或“谐振”。";
