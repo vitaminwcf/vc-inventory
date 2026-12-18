@@ -25,10 +25,11 @@
   window.addEventListener("storage",e=>{if(e.key==="volt-mode")apply(getMode())});
 })();
 </script>
-<link href="./volt.css?v=1" rel="stylesheet">
-<link href="./workbench.css?v=1218" rel="stylesheet">
+<link href="./volt.css?v=2" rel="stylesheet">
+<link href="./workbench.css?v=2" rel="stylesheet">
+<link href="./studio.css?v=1" rel="stylesheet">
 <style>
-.hero,.lab{background:var(--night);color:#f6faff;position:relative;overflow:hidden}
+.hero{background:var(--night);color:#f6faff;position:relative;overflow:hidden}
 .hero{background:radial-gradient(ellipse 36% 80% at 72% 52%,#103344 0%,#0b1b30 51%,transparent 100%),var(--night)}
 .hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#80ccef45 .9px,transparent 1px);background-position:center;background-size:22px 22px;mask-image:radial-gradient(ellipse 40% 60% at 75% 52%,#000 24%,transparent 100%)}
 .cover{position:relative;min-height:clamp(450px,39vw,545px);display:grid;grid-template-columns:46% 54%;align-items:center}
@@ -51,7 +52,7 @@
 .heading,.heading>div,.views,.entry,.icon,.meta{display:flex;align-items:center}
 .heading{justify-content:space-between;margin-bottom:25px}
 .heading>div:first-child{gap:18px;align-items:baseline}
-.heading h2,#about h2,.lab h2{font-size:clamp(29px,2.55vw,38px)}
+.heading h2{font-size:clamp(29px,2.55vw,38px)}
 .summary{color:var(--muted);font-size:14px}
 .views{background:var(--hover);border:1px solid var(--line);border-radius:13px;padding:3px}
 .views button{width:46px;height:38px;display:grid;place-items:center;border-radius:10px;color:var(--muted);position:relative}
@@ -72,21 +73,7 @@
 .list .copy{display:flex;align-items:center;gap:20px}
 .list .copy p{margin:0}
 .list .icon{width:42px;height:42px;border-radius:12px}
-.lab .wrap{display:grid;grid-template-columns:36% 1fr;gap:6%;align-items:center;padding-block:70px}
-.lab h2{margin:17px 0;max-width:10em}
-.lab p{color:#b9c9da;font-size:16px}
-.lab .detail{font-size:14px;margin:16px 0 24px}
-.lab a{color:var(--mint);display:inline-flex;align-items:center;gap:8px;min-height:44px}
-.lab a:hover{text-decoration:underline}
-.scope{min-width:0;background:#101e30;border:1px solid #293c54;border-radius:22px;padding:24px}
-#plot{display:block;width:100%;height:clamp(200px,19vw,270px);background:linear-gradient(#97e3ff0a 1px,transparent 1px),linear-gradient(90deg,#97e3ff0a 1px,transparent 1px);background-size:24px 24px}
-.control{display:grid;grid-template-columns:1fr auto;align-items:center;color:#b9c9da;gap:5px;font-size:14px;margin-top:18px}
-.control input{grid-area:2/1/auto/-1;accent-color:var(--mint)}
-.control output{color:var(--mint);font:600 17px var(--mono)}
 input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
-#about{display:grid;grid-template-columns:36% 1fr;gap:6%;padding-block:72px}
-#about .eyebrow{color:var(--accent);margin-bottom:12px}
-#about p{line-height:2;color:var(--muted);font-size:17px;margin-bottom:10px;max-width:36em}
 #reader{max-width:750px;width:88%;margin:auto;min-height:75vh;padding:44px 0 94px;overflow-wrap:anywhere}
 #reader h1{font-size:clamp(30px,3.5vw,46px);margin:24px 0 36px}
 #reader h2{font-size:24px;margin:42px 0 16px}
@@ -120,13 +107,10 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
 }
 @media(max-width:875px){
   .grid{grid-template-columns:1fr}.entry{padding:18px 22px}.meta{gap:18px}
-  .lab .wrap{grid-template-columns:1fr;gap:24px;padding-block:46px}
-  .lab h2{max-width:none}.lab .detail{margin:10px 0 0}
   .actions a{font-size:14px}
   .cover{min-height:380px;grid-template-columns:48% 52%}
   .intro h1{font-size:clamp(50px,7.6vw,65px)}
   .intro p{font-size:16px;text-wrap:balance}.intro .actions a{padding:0 15px;gap:7px}
-  #about{padding-block:54px;grid-template-columns:30% 1fr}
 }
 @media(max-width:690px){
   .hero{background:radial-gradient(ellipse 75% 42% at 50% 74%,#103344,#0b1b30 57%,transparent 100%),var(--night)}
@@ -143,19 +127,17 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
   .list .copy p{margin-top:4px}
   .meta{flex-direction:column-reverse;gap:4px}
   .list .entry{padding:13px 2px}.list .icon{display:none}
-  .grid{gap:11px}.entry p{margin-top:3px}.scope{padding:14px}
-  .control{font-size:13px}.control output{font-size:15px}
-  #about{display:block;padding-block:40px}#about h2{margin-bottom:18px}
-  #reader{width:90%;padding-block:24px 60px}#reader p,#about p{font-size:16px}
+  .grid{gap:11px}.entry p{margin-top:3px}
+  #reader{width:90%;padding-block:24px 60px}#reader p{font-size:16px}
   #reader h2{font-size:21px;margin-top:32px}
   .formula,.exercise{padding:16px;font-size:18px}
 }
-@media(max-width:390px){.entry{gap:9px}.entry strong{font-size:16px}.icon{width:38px;height:38px}.control output{font-size:14px}}
+@media(max-width:390px){.entry{gap:9px}.entry strong{font-size:16px}.icon{width:38px;height:38px}}
 </style></head>
 <body id="home">
 <a class="skip" href="#main">跳至正文</a><header><nav class="wrap">
 <a href="#home" class="brand" aria-label="Volt Notes 首页"><img class="mark" src="./vc-heart.png?v=6a379ea" alt="" width="54" height="44">Volt Notes</a>
-<div class="links"><a href="#home">首页</a><a href="#notes">学习笔记</a><a href="#lab">波形实验</a><a href="./serial.html">串口助手</a><a href="#about">关于我</a></div>
+<div class="links"><a href="#home">首页</a><a href="#notes">学习笔记</a><a href="./pid.html">PID</a><a href="./fsbb.html">FSBB</a><a href="./serial.html">串口助手</a></div>
 <div class="utilities"><button class="find" aria-label="搜索笔记" aria-keyshortcuts="/" title="搜索笔记 (/)"><svg class="" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><kbd aria-hidden="true">/</kbd></button><button class="round theme" aria-label="切换夜间模式" aria-pressed="false" title="切换夜间模式"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button></div>
 </nav></header>
 <main id="main"><div id="landing">
@@ -167,7 +149,7 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
 <p>从一颗元件到一套电路，我的电力电子笔记。</p>
 <div class="actions">
   <a class="primary" href="#notes">浏览笔记 <svg class="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
-  <a class="secondary" href="#lab"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c3 0 3-7 6-7s5 14 8 14 3-7 6-7"/></svg>波形实验</a>
+  <a class="secondary" href="#demos"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c3 0 3-7 6-7s5 14 8 14 3-7 6-7"/></svg>交互演示</a>
 </div>
 </div>
 <a class="coil" href="#note-inductor" aria-label="环形电感，阅读电感、阻抗与谐振">
@@ -186,25 +168,29 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
 </div>
 <div class="grid"></div>
 </section>
-<section class="lab" id="lab"><div class="wrap">
-<div><div class="eyebrow"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg> Waveform lab</div>
-<h2>触发越晚，输出会怎样？</h2>
-<p>单相桥式全控整流 · 纯电阻负载 · 交流输入有效值 100 V</p>
-<p class="detail">灰色虚线为输入，绿色实线为输出。每半周期从 α 开始导通，到电源过零时关断。忽略器件压降和换相重叠。</p>
-<a href="#note-rectifier">查看平均电压推导 <svg class="" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
-<div class="scope"><canvas id="plot" aria-label="一个周期内的输入正弦电压与整流输出电压"></canvas>
-<div class="control"><label for="alpha">触发角 α　<output id="angle" for="alpha"></output></label>
-<input type="range" name="alpha" id="alpha" min="0" max="180" value="60">
-<span>平均电压　<output id="volts" for="alpha"></output></span></div></div>
+<section id="demos" class="wrap" aria-label="交互演示">
+<div class="heading"><h2>交互演示</h2></div>
+<div class="portals">
+<a class="portal" href="./pid.html"><div><strong>PID 闭环调节</strong><small>调节增益，对比阶跃响应</small><em>开始调参　↗</em></div>
+<svg viewBox="0 0 222 134" aria-hidden="true" fill="none" stroke-linecap="round">
+<path stroke="#94cbee35" d="M8 12V122H216M8 88H216M8 22H216M60 12V122M112 12V122M164 12V122"/>
+<path stroke="#ffce83" stroke-dasharray="5 6" d="M8 54H216"/>
+<path d="M8 122C30 122 30 14 58 14S92 76 119 76S144 41 168 41S193 62 216 62" stroke="#79b4ff" stroke-width="2"/>
+<path d="M8 122C42 122 38 41 86 41S118 55 162 55L216 54" stroke="#71f1cf" stroke-width="3"/>
+<circle cx="86" cy="41" r="4.5" fill="#71f1cf"/></svg></a>
+<a class="portal" href="./fsbb.html"><div><strong>FSBB 升降压</strong><small>跟踪开关状态与电流路径</small><em>查看换流　↗</em></div>
+<svg viewBox="0 0 222 134" aria-hidden="true" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#7192b1" d="M10 10H44V29M44 47V88L34 103M44 106V124H178V106M178 88V47M178 29V10H212"/>
+<path stroke="#71f1cf" d="M10 10H44V67H71c0-23 20-23 20 0c0-23 20-23 20 0c0-23 20-23 20 0c0-23 20-23 20 0H178V10H212"/>
+<path stroke="#80bfff" d="M10 124H44M178 124H212M178 88L168 103"/>
+<g fill="#71f1cf"><circle cx="44" cy="67" r="4"/><circle cx="178" cy="67" r="4"/><circle cx="44" cy="29" r="4"/><circle cx="44" cy="47" r="4"/><circle cx="178" cy="29" r="4"/><circle cx="178" cy="47" r="4"/></g>
+<path stroke="#71f1cf" d="M90 30h42l-8 -6m8 6-8 6"/></svg></a>
 </div></section>
-<section class="wrap" id="about"><div><div class="eyebrow">VitaminWcf</div><h2>我是维C。</h2></div><div>
-<p>我喜欢从一道没想通的题开始。比如，为什么同一条电流波形，算发热时要取有效值，算器件通流时又要看平均值？我把这些问题画成波形，写下推导，再用具体的数值验算。</p>
-<p>除了电力电子，我也在学习 FPGA 和嵌入式开发。</p></div>
-</section>
 </div><article id="reader" hidden></article></main>
-<footer><div class="wrap">© VitaminWcf<a href="#about">关于我</a><a href="#home">回到顶部 ↑</a></div></footer>
+<footer><div class="wrap">© VitaminWcf<a href="#home">回到顶部 ↑</a></div></footer>
 <dialog aria-labelledby="dialogTitle"><div class="line"><strong id="dialogTitle">搜索笔记</strong><button class="close round" aria-label="关闭"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><input type="search" name="q" id="search" autocomplete="off" aria-label="搜索笔记" placeholder="搜索标题或公式，如「谐振」…"><div id="results"></div></dialog>
-<script src="./workbench.js?v=1218"></script>
+<script src="./circuits.js?v=1"></script>
+<script src="./workbench.js?v=2"></script>
 <script>
 const $ = selector => document.querySelector(selector);
 const pi = Math.PI;
@@ -227,7 +213,7 @@ const notes = [
   <h3>用面积求平均值</h3><p>两段输出完全相同，取半个电源周期积分就够了。分母要用整个半周期 π，等待触发的时间也要算进去。</p>
   <div class="formula">U<sub>d</sub> = (1/π) ∫<sub>α</sub><sup>π</sup> √2 U₂ sin θ dθ<br>= (√2 U₂ / π)(1 + cos α)</div>
   <p>代入 U₂ = 100 V、α = 60°，得到 U<sub>d</sub> ≈ 67.52 V。把触发角推到 90°，仍有 45.02 V。大电感、连续电流条件下的公式在这里不适用。</p>
-  <a href="#lab">拖动触发角验证 →</a>`],
+  <a href="#topic-ac">返回整流电路，计算平均电压 →</a>`],
   ["ac","thyristor","每只晶闸管为什么除以 3？","三相全控桥中，区分导通占比和波形系数。",
   `<p>假设三相对称、负载电流平直为 I<sub>d</sub>，忽略换相重叠。三相桥式全控整流中，每隔 60° 有一次换相，每只晶闸管在 360° 中导通 120°。</p>
   <h3>先求单管实际电流</h3>
@@ -256,55 +242,8 @@ const notes = [
   <div class="formula">ΔI<sub>L</sub> = 15 V × 3.75 μs / 100 μH = 0.5625 A<br>9 V × 6.25 μs / 100 μH = 0.5625 A</div>
   <p>若平均电流为 2 A，峰值约 2.28 A，谷值约 1.72 A。选电感时要把峰值与饱和电流比较。非同步 Buck 在轻载下若谷值降至零，须重新判断导电模式。</p>`]
 ];
-function surface(canvas){
-  const w = canvas.clientWidth, h = canvas.clientHeight;
-  const scale = Math.min(devicePixelRatio || 1, 2);
-  canvas.width = w*scale;
-  canvas.height = h*scale;
-  const ctx = canvas.getContext("2d");
-  ctx.scale(scale,scale);
-  return {ctx,w,h};
-}
-function curve(ctx, points, color, width=1){
-  ctx.beginPath();
-  for(const [x,y] of points) ctx.lineTo(x,y);
-  ctx.strokeStyle=color;
-  ctx.lineWidth=width;
-  ctx.stroke();
-}
 function average(degrees){
   return Math.SQRT2*100/pi*(1+Math.cos(degrees*pi/180));
-}
-function plot(){
-  const degrees=Number($("#alpha").value);
-  const a=degrees*pi/180;
-  $("#angle").textContent=degrees+"°";
-  $("#volts").textContent=average(degrees).toFixed(2)+" V";
-  const {ctx,w,h}=surface($("#plot"));
-  const x=t=>24+(w-48)*t/(2*pi);
-  const y=v=>(h-24)*(.5-.43*v);
-  ctx.fillStyle="#b8c3da";
-  ctx.font="13px Arial";
-  ctx.textAlign="center";
-  ["0","π/2","π","3π/2","2π"].forEach((label,i)=>{
-    const px=x(i*pi/2);
-    curve(ctx,[[px,0],[px,h-24]],"#ffffff22");
-    ctx.fillText(label,px,h-4);
-  });
-  curve(ctx,[[x(0),y(0)],[x(2*pi),y(0)]],"#ffffff50");
-  ctx.setLineDash([5,5]);
-  curve(ctx,Array.from({length:401},(_,i)=>[x(i*pi/200),y(Math.sin(i*pi/200))]),"#9eaac5",1.7);
-  ctx.setLineDash([]);
-  for(const start of [0,pi]){
-    const points=[[x(start),y(0)],[x(start+a),y(0)]];
-    for(let i=0;i<=200;i++){
-      const angle=a+(pi-a)*i/200;
-      points.push([x(start+angle),y(Math.sin(angle))]);
-    }
-    curve(ctx,points,"#71f1cf",3);
-    ctx.fillStyle="#43e6bf24";
-    ctx.fill();
-  }
 }
 const modal=$("dialog"), article=$("article");
 const lessonText = `devices|resistor|电阻上的 472、3R3 和 01C|识别标码，再检查功率与精度。
@@ -597,6 +536,7 @@ function directory(){
 function readTopic(topic){
   article.innerHTML='<a class="back" href="#notes">← 全部主题</a><h1>'+topic.group+'</h1>';
   exercise(topic.key);
+  if(topic.key==="dc" && typeof circuits!=="undefined")circuits.gallery(article);
   topic.notes.forEach((note,i)=>{
     const link=listLink(note);
     link.dataset.ordinal=String(i+1).padStart(2,"0");
@@ -624,6 +564,7 @@ function readNote(note){
     note.body.replaceAll("h3>","h2>")+'<a class="next" href="#'+(next||topic).id+'">'+
     (next?"下一篇 · "+next.title+" →":"返回"+topic.group+"目录")+'</a>';
   if(typeof workbench!=="undefined") workbench.mount(note,article);
+  if(typeof circuits!=="undefined")circuits.mount(article,note.id);
   const links=(paths[note.id.slice(5)]||[]).map(slug=>chapters.find(n=>n.id==="note-"+slug)).filter(n=>n&&n!==next);
   if(links.length){
     const related=document.createElement("aside");
@@ -649,6 +590,15 @@ function searchNotes(){
   const words=normalizeTerm(search.value).trim().split(/\s+/);
   const list=$("#results");
   list.replaceChildren();
+  for(const [slug,title,terms] of [["pid","PID 闭环调节","控制器 比例 积分 微分 调参 阶跃响应"],["fsbb","FSBB 四开关升降压","dc-dc buck boost 电感电流 拓扑 开关信号"]]){
+    if(words.every(w=>normalizeTerm(title+" 交互演示 "+terms).includes(w))){
+      const a=document.createElement("a");
+      a.className="result";
+      a.href="./"+slug+".html";
+      a.innerHTML="<small>交互演示</small><strong>"+title+" ↗</strong>";
+      list.append(a);
+    }
+  }
   for(const note of chapters){
     const text=normalizeTerm(note.group+note.title+note.intro+note.body.replace(/<[^>]+>/g,""));
     if(words.every(word=>text.includes(word))) list.append(listLink(note,true));
@@ -671,10 +621,10 @@ function highlight(){
   let active="#notes";
   if(article.hidden){
     active="#home";
-    for(const id of ["#notes","#lab","#about"]){
+    for(const id of ["#notes","#demos"]){
       if($(id).getBoundingClientRect().top<120) active=id;
     }
-    if(innerHeight+scrollY>=document.documentElement.scrollHeight-2) active="#about";
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-2) active="#demos";
   }
   document.querySelectorAll(".links a").forEach(link=>link.classList.toggle("active",link.hash===active));
 }
@@ -696,8 +646,7 @@ function route(){
     article.querySelector(".back").focus({preventScroll:true});
   }else{
     article.replaceChildren();
-    plot();
-    if(["notes","lab","about"].includes(id)) document.getElementById(id).scrollIntoView();
+    if(["notes","demos"].includes(id)) document.getElementById(id).scrollIntoView();
     else scrollTo(0,0);
   }
   highlight();
@@ -718,10 +667,10 @@ addEventListener("keydown",e=>{
   }
 });
 directory();
-$("#alpha").oninput=plot;
+
 addEventListener("hashchange",route);
 addEventListener("scroll",highlight,{passive:true});
-addEventListener("resize",()=>{if(article.hidden) plot()});
+
 route();
 // Oblique projection of the winding and field lines. Units are in a 660 × 500 plane.
 function drawCoil(ctx) {

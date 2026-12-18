@@ -151,28 +151,6 @@ const workbench = (() => {
     };
     slider.oninput();
   }
-  function bridge(panel) {
-    panel.className="instrument bridge";
-    panel.innerHTML='<div class="modes"><button type="button">降压</button><button type="button">升压</button></div>'+
-      '<svg viewBox="0 0 440 203" aria-label="左桥臂 Q1、Q2 与右桥臂 Q4、Q3 的中点之间连接电感" role="img">'+
-      '<g stroke="#84a7c4" fill="none" stroke-width="2"><path d="M24 30H105V174H335V30H416 M105 102H170 q10 -30 20 0 q10 -30 20 0 q10 -30 20 0 q10 -30 20 0 q10 -30 20 0 H335"/>'+
-      '<path d="M194 62h52l-9 -6m9 6-9 6" stroke="#71f1cf"/></g>'+
-      '<g fill="#d2e4f0" font-size="16" text-anchor="middle"><text x="39" y="20">输入</text><text x="401" y="20">输出</text><text x="133" y="94">A</text><text x="307" y="94">B</text><text x="220" y="49">电流</text><text x="220" y="196">GND</text>'+
-      [105,335].map(x=>'<circle cx="'+x+'" cy="102" r="4"/>').join("")+'</g>'+
-      [[105,65,1],[105,138,2],[335,138,3],[335,65,4]].map(([x,y,n])=>'<g class="fet" transform="translate('+x+' '+y+')"><rect x="-35" y="-17" width="70" height="34" rx="8"/><text y="6" text-anchor="middle">Q'+n+'</text></g>').join("")+'</svg>'+
-      '<figcaption aria-live="polite"></figcaption>';
-    const modes=panel.querySelectorAll("button"), switches=panel.querySelectorAll(".fet");
-    function show(boost) {
-      const states=boost?["on","off","pwm","pwm"]:["pwm","pwm","off","on"];
-      switches.forEach((el,i)=>el.setAttribute("class","fet "+states[i]));
-      modes.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===boost)));
-      panel.querySelector("figcaption").textContent=boost?
-        "12 V → 24 V　Q1 常通，Q2 关断。Q3 与 Q4 互补切换，理想情况下 Q3 占空比为 50%。":
-        "24 V → 12 V　Q4 常通，Q3 关断。Q1 与 Q2 互补切换，理想情况下 Q1 占空比为 50%。";
-    }
-    modes.forEach((b,i)=>b.onclick=()=>show(i));
-    show(0);
-  }
   function reserve(panel){
     panel.className="instrument reserve";
     panel.innerHTML='<div class="dial"><label for="limit">电容侧电流上限 <output for="limit"></output></label>'+
@@ -207,7 +185,7 @@ const workbench = (() => {
       source.textContent=label+" ↗";
       article.querySelector(".next").before(source);
     }
-    const render={"note-commutation":bridge,"note-tuning":coupling,"note-buffer":reserve}[note.id];
+    const render={"note-tuning":coupling,"note-buffer":reserve}[note.id];
     if(render){
       const panel=document.createElement("figure");
       render(panel);

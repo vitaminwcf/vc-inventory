@@ -34,23 +34,14 @@
 .instrument svg{width:100%;height:auto}
 .instrument figcaption{grid-column:1/-1;color:#bdcfdc;line-height:1.75;font-size:14px;border-top:1px solid #bdecff24;padding-top:16px}
 .dial{min-width:0}
-.dial label,.modes{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dial label{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .dial output,.meters b{font:600 clamp(18px,2.6vw,23px)/1.5 var(--mono);font-variant-numeric:tabular-nums;color:var(--mint)}
 .dial label{font-size:15px}
 .dial input{accent-color:var(--mint)}
 .meters{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px;color:#bbd1e3}
 .meters b{display:block;letter-spacing:-.045em;color:white}
 .reserve .meters{margin-bottom:20px}
-.modes{justify-content:center;gap:4px}
-.modes button{border-radius:50px;min-height:44px;padding:0 22px;color:#daeaf4;background:#ffffff10}
-.modes button[aria-pressed=true]{color:#082822;background:var(--mint)}
-.modes button:focus-visible,.instrument input:focus-visible{outline-color:var(--mint)}
-.bridge svg{max-width:485px;margin:18px auto}
-.fet rect{fill:#20334b;stroke:#61809a}
-.fet.on rect{fill:#71f1cf}
-.fet.pwm rect{fill:#80c8ff}
-.fet text{fill:#092333;font:600 18px var(--mono)}
-.fet.off text{fill:#c0d0e4}
+.instrument input:focus-visible{outline-color:var(--mint)}
 @media(min-width:691px) and (max-width:980px){
   .grid:not(.list) .wireless-feature{grid-template-columns:1.15fr 1fr;gap:10px;padding-inline:20px}
 }

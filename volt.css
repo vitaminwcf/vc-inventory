@@ -63,7 +63,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;white-space:nowr
   .utilities{gap:0}
 }
 @media(max-width:735px){
-  .links a:first-child,.links a:last-child{display:none}
+  .links a:first-child{display:none}
   .links{gap:16px}
 }
 @media(max-width:560px){
@@ -76,3 +76,6 @@ footer a{display:inline-flex;align-items:center;min-height:44px;white-space:nowr
 }
 @media(max-width:355px){.links{gap:6px}.wrap{width:94%}.brand{min-width:36px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+@media(max-width:560px){.links{gap:clamp(7px,2.5vw,14px);font-size:clamp(12px,3.35vw,14px)}.utilities .round,.utilities .find{width:38px}}
+@media(max-width:360px){.links{gap:6px}.utilities .round,.utilities .find{width:33px}.brand{min-width:32px}.mark{width:32px}}
