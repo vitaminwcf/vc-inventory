@@ -16,8 +16,6 @@
 .choice{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--hover)}
 .choice button{flex:1;white-space:nowrap;font-size:14px;min-height:39px;color:var(--muted);border-radius:11px;padding:0 5px}
 .choice [aria-pressed=true]{color:var(--accent);font-weight:600;background:var(--panel);box-shadow:0 2px 6px #081e3310}
-.gallery .choice{flex-wrap:wrap}
-.gallery .drawing{margin-top:12px}
 .gallery a:hover{color:white}
 .portals{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:0 0 clamp(46px,6vw,84px)}
 .portal{display:flex;align-items:center;justify-content:space-between;gap:12px;overflow:hidden;padding:clamp(22px,2.5vw,34px);min-height:182px}
@@ -123,3 +121,32 @@
 #explanation{font-size:13px;color:#c1d3e5;margin-top:6px;line-height:1.65}
 @media(max-width:680px){#explanation{min-height:3.3em}}
 @media(max-width:360px){.settings .choice button{padding:0 3px;font-size:12px}}
+
+/* DC-DC reading view */
+#reader .gallery .choice{display:grid;grid-template-columns:1fr 1fr 1.4fr 1fr 1fr 1fr;gap:4px}
+#reader .gallery .choice a{display:grid;place-items:center;padding:9px 3px;border-radius:11px;min-height:42px;color:var(--muted);font-size:15px;white-space:nowrap}
+#reader .gallery .choice a:hover{color:var(--accent);text-decoration:none}
+#reader .gallery .choice [aria-current]{background:var(--panel);color:var(--accent);box-shadow:0 2px 6px #081e3310;font-weight:650}
+.gallery .drawing{margin:12px 0 16px}
+.drawing-head{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.phase-select{display:flex;gap:4px;padding:3px;background:#06152990;border-radius:12px}
+.phase-select button{min-height:36px;padding:0 14px;color:#b8cce3;font-size:14px;border-radius:9px}
+.phase-select button[aria-pressed=true]{background:#254550;color:#88f9d8}
+.phase-select button:hover{color:white}
+.gallery .exercise{margin:0 0 32px;padding:18px 22px}
+.gallery .exercise output{display:block}
+.gallery .exercise label{font-size:15px}
+#reader .dc-copy h2{margin:30px 0 16px;font-size:clamp(22px,3vw,30px)}
+#reader .dc-copy h3{margin:30px 0 12px;font-size:clamp(18px,2.3vw,22px)}
+.dc-copy p a{color:var(--accent);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media(max-width:670px){
+  #reader .gallery .choice{grid-template-columns:1fr 1fr 1fr}
+  #reader .gallery .choice a{font-size:14px}
+  .gallery .exercise{padding:15px;font-size:16px}
+  .phase-select button{padding:0 10px;font-size:13px}
+}
+@media(max-width:390px){
+  #reader .gallery .choice a{font-size:13px}
+  .phase-select button{padding:0 7px}
+  .drawingTitle{font-size:15px}
+}

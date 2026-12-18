@@ -27,7 +27,7 @@
 </script>
 <link href="./volt.css?v=2" rel="stylesheet">
 <link href="./workbench.css?v=2" rel="stylesheet">
-<link href="./studio.css?v=1" rel="stylesheet">
+<link href="./studio.css?v=2" rel="stylesheet">
 <style>
 .hero{background:var(--night);color:#f6faff;position:relative;overflow:hidden}
 .hero{background:radial-gradient(ellipse 36% 80% at 72% 52%,#103344 0%,#0b1b30 51%,transparent 100%),var(--night)}
@@ -189,7 +189,7 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
 </div><article id="reader" hidden></article></main>
 <footer><div class="wrap">© VitaminWcf<a href="#home">回到顶部 ↑</a></div></footer>
 <dialog aria-labelledby="dialogTitle"><div class="line"><strong id="dialogTitle">搜索笔记</strong><button class="close round" aria-label="关闭"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><input type="search" name="q" id="search" autocomplete="off" aria-label="搜索笔记" placeholder="搜索标题或公式，如「谐振」…"><div id="results"></div></dialog>
-<script src="./circuits.js?v=1"></script>
+<script src="./circuits.js?v=2"></script>
 <script src="./workbench.js?v=2"></script>
 <script>
 const $ = selector => document.querySelector(selector);
@@ -328,15 +328,45 @@ dc|boost|Boost 怎样把 12 V 升到 24 V？|沿着一个周期追踪电感与�
 纹波与边界
 =ΔI<sub>L</sub> = Ui D/(L fs)
 取 100 μH、100 kHz、D = 0.5，峰峰纹波为 0.6 A。轻载时若电感电流提前降到零，会进入断续模式，增益随负载变化。
-dc|fsbb|反相升降压与四开关 FSBB|先辨认输出极性，再写变换比。
-单开关反相 Buck-Boost
-导通时电感从输入吸收能量，输出电容支撑负载。关断时电感通过二极管向输出放能，输出相对输入公共端呈负极性。理想稳态、连续电流下
-=Uo / Ui = −D/(1 − D)
-当 Ui = 12 V、D = 0.4 时，输出为 −8 V。D = 0.5 是理想输出幅值等于输入的分界点。
-四开关非反相结构
-FSBB 用两个半桥夹住一只电感。降压时输入侧调制，输出侧将电感接至输出；升压时输入侧将电感接至输入，输出侧调制。两端电压接近时可采用过渡调制以减少模式切换带来的扰动。
+dc|buck-boost|Buck-Boost 为什么能得到负电压？|用一只电感先储能再放能，输出电压的幅值可高于或低于输入。
+先定电压的正方向
+取公共地为零电位，Uₒ 表示负载上端相对地的电压。定义电感电压为上端减下端，电感电流从上往下流。以下假设器件理想、输出纹波很小，电感电流连续。
+S 闭合时，输入直接加在电感上，电感电压为 Uᵢ，电流上升。D 反偏，负载暂时由电容供电。
+S 断开时，电感电流仍向下流，电感上端电位被拉低。D 随之导通，电流从地经负载回到输出上端，再经过 D 和 L 回到地。电流从负载下端流入，所以上端为负。
+从伏秒平衡求变换比
+设 D 为开关导通时间占周期的比例。关断阶段电感上端通过理想二极管接到输出端，电感电压为 Uₒ。稳态下两段电压对时间的积分相抵。
+=Uᵢ D + Uₒ (1 − D) = 0<br>Uₒ / Uᵢ = −D / (1 − D)
+输入 12 V，D = 0.4 时，Uₒ = −12 × 0.4 / 0.6 = −8 V。D 增至 0.6 时，Uₒ = −18 V。跨过 0.5 改变的是升降压关系，极性始终为负。
+输入电流和输出电流为何是脉冲？
+输入只在 S 闭合时向电感送能，输出只在 S 断开时从电感取能。即使电感电流连续，开关和二极管中的电流仍各自间断。若想让两端的电流都更平滑，可以把储能电感分布在输入端和输出端，用电容在两端传能。
+dc|cuk|Cuk 为什么需要两只电感？|L₁ 和 L₂ 分别平滑输入、输出电流，C₁ 在两侧之间传递能量。
+先认清两个电容
+经典反相 Ćuk 电路中，串在 A、B 之间的 C₁ 是传能电容，和负载并联的 C₂ 是输出滤波电容。取 U<sub>C1</sub> 为 A 点对 B 点的电压，输出上端对地电压记为 Uₒ。忽略电容电压纹波，假设两只电感均连续导电。
+S 闭合时 C₁ 向输出侧放能
+A 点被拉到地电位，B 点电压约为 −U<sub>C1</sub>，二极管反偏。输入给 L₁ 储能。另一条回路从 C₁ 左极板经 S、公共地、负载和 L₂ 回到右极板，C₁ 给负载供电并使 L₂ 储能增加。
+S 断开时 C₁ 补充电荷
+二极管导通，B 点约为 0 V，A 点约为 U<sub>C1</sub>。输入电流经 L₁、C₁ 和二极管返回地，给 C₁ 充电。L₂ 中的电流仍从输出端流向 B 点，经二极管和负载形成回路。
+分别对 L₁ 和 L₂ 做伏秒平衡
+L₁ 左端接输入，右端接 A。稳态时电感平均电压为零，因此 A 点的平均电位等于输入。L₂ 两端的平均电位同样相等，输出电压就等于 B 点的平均电位。
+=Uᵢ = D × 0 + (1 − D) U<sub>C1</sub><br>Uₒ = D (−U<sub>C1</sub>) + (1 − D) × 0<br>U<sub>C1</sub> = Uᵢ / (1 − D)　　Uₒ / Uᵢ = −D / (1 − D)
+同样是 12 V 输入，D = 0.4 时，C₁ 两端的平均电压为 20 V，B 点在 −20 V 与 0 V 之间切换，平均值为 −8 V。选 C₁ 时应按它实际承受的电压和纹波电流核算，不能只看 8 V 的输出幅值。
+和 Buck-Boost 有什么区别？
+两种电路的理想电压变换比相同。Cuk 的输入电流流经 L₁，输出侧电流流经 L₂，在连续导电模式下两侧电感电流都不间断。代价是多了一只电感和一只承受交流电流的传能电容。
+dc|fsbb|FSBB 怎样在升压和降压之间切换？|两座半桥共用一只电感，输入和输出保持同极性。
+看 A、B 两点的电位
+取电感电流从 A 流向 B，电感电压为 uA − uB。Q1、Q2 分别把 A 接到输入或地，Q4、Q3 分别把 B 接到输出或地。比较 A、B 的电位，就能判断电流上升还是下降。
+降压时切换左桥臂
+Q4 常通、Q3 关断。Q1 导通时，电感电压为 Uᵢ − Uₒ。切换到 Q2 续流时，电感电压为 −Uₒ。取 D 为 Q1 的占空比，理想连续导电时由伏秒平衡得到
+=Uₒ = D Uᵢ　　24 V → 12 V 时 D = 0.5
+升压时切换右桥臂
+Q1 常通、Q2 关断。Q3 导通时 B 接地，电感电压为 Uᵢ。换到 Q4 后，输入与电感一起给输出供电，电感电压为 Uᵢ − Uₒ。这里 D 表示 Q3 的占空比。
+=Uₒ = Uᵢ / (1 − D)　　12 V → 24 V 时 D = 0.5
+输入输出接近时
+交互演示采用一组简单的过渡时序。先让 Q1 与 Q3 导通，再让 Q2 与 Q4 导通，两段电感电压分别为 Uᵢ 和 −Uₒ。取第一段的时间占比为 D，稳态时
+=Uᵢ D − Uₒ (1 − D) = 0<br>Uₒ / Uᵢ = D / (1 − D)
+当输入输出都是 12 V 时，D = 0.5。和反相 Buck-Boost 相比，输出电压的符号为正。实际控制器还可采用其他过渡时序。
 同步整流与双向传能
-开关管替代二极管可降低部分工况的导通损耗，同一桥臂上下管切换要留死区。双向传能还需要双向电流检测和相应的控制逻辑，仅凭四只开关管不能保证自动回充。
+用导通电阻较小的开关管代替二极管，可降低部分工况下的导通损耗。同一桥臂换向需要留死区。若要支持储能单元双向充放电，还需双向电流检测、控制逻辑及相应保护。
 dc|ldo|LDO 与开关稳压器怎么选？|从 5 V 转 3.3 V 的热损耗算起。
 先算压差损耗
 LDO 通过调节串联调整管维持输出，在忽略静态电流时
@@ -426,11 +456,11 @@ wireless|feedback|全桥、整流与闭环调节|从发射端方波到接收端�
 反馈怎样跨过气隙？
 接收端测量电压、电流，向发射端反馈需求。负载调制通过改变副边等效阻抗，让原边检测到对应变化。发射端可据此调整移相角或工作频率，调节时还要考虑失谐、开关损耗与通信抗干扰。`;
 const sections = [
-  ["devices","基础器件基础","阻容感、功率器件与贴片焊接"],
+  ["devices","元器件基础","阻容感、功率器件与贴片焊接"],
   ["wiring","线材与接口","线束压降、滑环与接口排查"],
   ["ac","AC-DC整流电路","单相与三相可控整流、有效值与谐波"],
   ["inverter","DC-AC逆变电路","单相全桥、方波输出与 SPWM 调制"],
-  ["dc","DC-DC斩波电路","升降压、半桥驱动与超级电容"],
+  ["dc","DC-DC斩波电路","Buck、Boost、Buck-Boost、Cuk、FSBB 与 LDO"],
   ["ac-ac","AC-AC变流电路","交流调压、交流调功与交交变频"],
   ["wireless","无线充电","互感测量、LCC-S 调谐与载波通信"]
 ];
@@ -471,12 +501,16 @@ const exercises = {
     const u2=10000*Math.max(0,1-a/pi+Math.sin(2*a)/(2*pi));
     return "输出有效值 "+Math.sqrt(u2).toFixed(2)+" V · 功率 "+(u2/20).toFixed(2)+" W";
   }],
-  "dc":["占空比（%）",10,80,1,50,"输入 12 V，理想连续导电模式。",percent=>
-    "Buck "+(12*percent/100).toFixed(2)+" V · Boost "+(12/(1-percent/100)).toFixed(2)+" V"],
+  buck:["占空比 D（%）",5,90,.5,37.5,"输入 24 V，理想连续导电，Uₒ = D Uᵢ。",p=>"输出 "+(24*p/100).toFixed(2)+" V"],
+  boost:["占空比 D（%）",5,80,1,50,"输入 12 V，理想连续导电，Uₒ = Uᵢ / (1 − D)。",p=>"输出 "+(12/(1-p/100)).toFixed(2)+" V"],
+  "buck-boost":["占空比 D（%）",5,80,1,40,"输入 12 V，理想连续导电，Uₒ = −D Uᵢ / (1 − D)。",p=>"输出 "+(-12*p/(100-p)).toFixed(2)+" V"],
+  cuk:["占空比 D（%）",5,80,1,40,"输入 12 V，两只电感连续导电。C₁ 电压取左端减右端。",p=>
+    "输出 "+(-12*p/(100-p)).toFixed(2)+" V　·　C₁ 平均电压 "+(1200/(100-p)).toFixed(2)+" V"],
+  ldo:["负载电流（mA）",0,1000,10,500,"5 V 转 3.3 V，忽略静态电流。仅估算损耗，实际工作范围取决于器件与散热。",ma=>"调整管损耗 "+(1.7*ma/1000).toFixed(3)+" W"],
   "wireless":["电感（μH）",10,200,5,100,"固定电容 100 nF，计算理想串联 LC 的谐振频率。",L=>
     "谐振频率 "+(1/(2*pi*Math.sqrt(L*1e-6*1e-7))/1000).toFixed(2)+" kHz"]
 };
-function exercise(key){
+function exercise(key,container=article){
   if(!exercises[key]) return;
   const [label,min,max,step,start,hint,calculate]=exercises[key];
   const panel=document.createElement("div");
@@ -489,7 +523,7 @@ function exercise(key){
     panel.querySelector("output").textContent=calculate(Number(slider.value));
   };
   slider.oninput();
-  article.append(panel);
+  container.append(panel);
 }
 // Follow the calculation from measured inductance to power transfer.
 const wirelessOrder=["coupling","mutual","impedance","compensation","lcc","tuning","feedback","carrier"];
@@ -533,10 +567,28 @@ function directory(){
     }else $(".grid").append(link);
   });
 }
+const dcMore={
+  buck:'<p>如果把续流二极管换成一只受控的下管，就得到同步 Buck。高侧管的源极会随开关节点一起升高，驱动电路怎样跟上它？可以继续看<a href="#note-bootstrap">高侧 NMOS 的自举供电</a>。</p>',
+  "buck-boost":'<p>用相同的 12 V 输入和 40% 占空比，切到 <a href="#note-cuk">Cuk</a> 看看中间的传能电容怎样改变电流路径。</p>',
+  cuk:'<p>核对电路和参数时，可参阅 <a href="https://www.ti.com/lit/eb/slyu036a/slyu036a.pdf#page=45">TI《Power Topologies Handbook》第 7 章 ↗</a>。</p>',
+  fsbb:'<h3>高侧常通与死区</h3><p>前面假定高侧可以一直导通。若采用<a href="#note-bootstrap">自举供电</a>，要给电容留出刷新时间。换向时上下管都关断了一小段时间，这时可以沿着<a href="#note-commutation">体二极管的续流路径</a>判断电流方向。</p>'+
+    '<h3>接入超级电容以后</h3><p>电容组电压随充放电变化，可能从高于母线降到低于母线，这正是四开关升降压能发挥作用的场景。充电时用<a href="#note-cc-cv">恒流与恒压控制</a>限制电流和端电压。放电时先求<a href="#note-energy">可用能量</a>，再把电流上限代入<a href="#note-buffer">供电时间算例</a>，看变换器会不会提前限流。</p>',
+  ldo:'<p>想把两种方案的损耗放在一起比较，可以回到 <a href="#note-buck">Buck 电路</a>，先算出相同输入、输出条件下所需的占空比。</p>'
+};
+function readCircuit(note){
+  const slug=note.id.slice(5), index=circuits.tabs.findIndex(([id])=>id===slug);
+  const next=circuits.tabs[index+1];
+  article.innerHTML='<a class="back" href="#notes">← 全部主题</a><h1>'+note.group+'</h1>'+
+    circuits.panel(slug)+'<div class="dc-copy"><h2>'+note.title+'</h2>'+note.body+(dcMore[slug]||"")+'</div>'+
+    (next?'<a class="next" href="#note-'+next[0]+'">下一个电路 · '+next[1]+' →</a>':'<a class="next" href="#notes">返回全部主题 →</a>');
+  circuits.bind(article,slug);
+  exercise(slug,article.querySelector(".gallery"));
+}
 function readTopic(topic){
+  if(topic.key==="dc" && typeof circuits!=="undefined")return readCircuit(topic.notes.find(n=>n.id==="note-buck"));
   article.innerHTML='<a class="back" href="#notes">← 全部主题</a><h1>'+topic.group+'</h1>';
   exercise(topic.key);
-  if(topic.key==="dc" && typeof circuits!=="undefined")circuits.gallery(article);
+
   topic.notes.forEach((note,i)=>{
     const link=listLink(note);
     link.dataset.ordinal=String(i+1).padStart(2,"0");
@@ -557,12 +609,15 @@ const paths={
 };
 function readNote(note){
   const topic=topics.find(item=>item.group===note.group);
-  const next=topic.notes[topic.notes.indexOf(note)+1];
-  article.innerHTML='<a class="back" href="#'+topic.id+'">← '+topic.group+'</a><h1>'+note.title+'</h1>'+
+  const dc=topic.key==="dc" && typeof circuits!=="undefined";
+  if(dc && circuits.tabs.some(([key])=>"note-"+key===note.id))return readCircuit(note);
+  const next=dc?null:topic.notes[topic.notes.indexOf(note)+1];
+  const back=dc?{id:"note-fsbb",group:"FSBB 四开关升降压"}:topic;
+  article.innerHTML='<a class="back" href="#'+back.id+'">← '+back.group+'</a><h1>'+note.title+'</h1>'+
     '<p class="lead">'+note.intro+'</p>'+
     (note.id==="note-inductor"?'<img class="photo" src="coil.jpg" alt="铜线绕制的环形电感">':"")+
-    note.body.replaceAll("h3>","h2>")+'<a class="next" href="#'+(next||topic).id+'">'+
-    (next?"下一篇 · "+next.title+" →":"返回"+topic.group+"目录")+'</a>';
+    note.body.replaceAll("h3>","h2>")+'<a class="next" href="#'+(next||back).id+'">'+
+    (next?"下一篇 · "+next.title+" →":dc?"返回 FSBB 电路 →":"返回"+topic.group+"目录")+'</a>';
   if(typeof workbench!=="undefined") workbench.mount(note,article);
   if(typeof circuits!=="undefined")circuits.mount(article,note.id);
   const links=(paths[note.id.slice(5)]||[]).map(slug=>chapters.find(n=>n.id==="note-"+slug)).filter(n=>n&&n!==next);
@@ -581,7 +636,7 @@ function readNote(note){
 }
 const search=$("#search");
 function normalizeTerm(value){
-  return value.toLowerCase().normalize("NFKC")
+  return value.toLowerCase().normalize("NFKC").replace(/ć/g,"c")
     .replace(/无线电能传输|wpt/g,"无线充电").replace(/超电(?!容)/g,"超级电容")
     .replace(/米勒电容/g,"米勒平台").replace(/mos管/g,"mosfet")
     .replace(/[‐‑–—-]/g,"").replace(/μ|µ/g,"u");
@@ -643,7 +698,7 @@ function route(){
     if(note) readNote(note);
     else readTopic(topic);
     scrollTo(0,0);
-    article.querySelector(".back").focus({preventScroll:true});
+    (article.querySelector(".gallery .choice [aria-current]")||article.querySelector(".back")).focus({preventScroll:true});
   }else{
     article.replaceChildren();
     if(["notes","demos"].includes(id)) document.getElementById(id).scrollIntoView();

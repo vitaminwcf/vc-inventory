@@ -16,28 +16,38 @@ const circuits=(()=>{
       dot(x,top)+dot(x,base)+label(x-31,mid-22,name);
   }
   const load=(x,top,base,mid)=>wire('M'+x+' '+top+'V'+(mid-34)+'m-12 0h24v68h-24zM'+x+' '+(mid+34)+'V'+base)+label(x+32,mid+7,'R');
-  function symbol(x,y,angle,type){
+  function symbol(x,y,angle,type,closed){
+    const active=type==="switch"?closed:type==="diode"&&closed===false;
     const shape={
       diode:'M-46 0H-16M-16 -17V17L16 0ZM16 -17V17M16 0H46',
-      switch:'M-46 0H-26M-26 0L20 -22M26 0H46',
+      switch:closed?'M-46 0H46':'M-46 0H-26M-26 0L20 -22M26 0H46',
       inductor:'M-50 0'+coil
     };
-    return '<g transform="translate('+x+' '+y+') rotate('+angle+')">'+wire(shape[type])+
+    return '<g class="'+(active?"conduct":"")+'" transform="translate('+x+' '+y+') rotate('+angle+')">'+wire(shape[type])+
       (type==="switch"?dot(-26,0,5)+dot(26,0,5):"")+'</g>';
   }
-  const names={buck:"Buck 降压",boost:"Boost 升压",invert:"反相 Buck-Boost",fsbb:"四开关 Buck-Boost",ldo:"LDO 线性稳压"};
+  const names={buck:"Buck 降压",boost:"Boost 升压",invert:"Buck-Boost",cuk:"Cuk",fsbb:"FSBB 四开关升降压",ldo:"LDO 线性稳压"};
   const captions={
-    buck:"S 闭合时电流从输入经 L 到达输出。S 断开后，电流从地经 D 回到 L 左端，方向保持不变。",
-    boost:"S 闭合时电感储能，C 给负载供电。S 断开时，输入和电感经 D 一起向输出供电。",
-    invert:"输出上端相对公共地为负。S 闭合时 L 储能，断开后电流从公共地经负载、D、L 返回公共地。",
     fsbb:"Q1、Q2 构成左半桥，Q4、Q3 构成右半桥。图中用理想开关表示功率管，电感电流参考方向为 A → B。",
     ldo:"固定输出 LDO 的典型接法。调整管工作在线性调节状态，输入和输出电容按芯片手册选择。"
   };
-  function diagram(key){
+  function cuk(closed){
+    const body=source(58,65,235,150)+wire('M58 235H604M58 65H82M182 65H263M277 65H362M462 65H604M263 44V86M277 44V86M202 65V104M202 196V235M338 65V104M338 196V235')+
+      ground(270,235)+dot(270,235)+dot(202,65)+dot(338,65)+dot(202,235)+dot(338,235)+
+      symbol(132,65,0,"inductor")+symbol(412,65,0,"inductor")+
+      symbol(202,150,90,"switch",closed)+symbol(338,150,90,"diode",closed)+
+      cap(508,65,235,150,"C₂")+load(604,65,235,150)+
+      label(132,28,"L₁")+label(412,28,"L₂")+label(270,28,"C₁")+
+      label(242,51,"+")+label(298,51,"−")+label(202,48,"A")+label(338,48,"B")+
+      label(171,158,"S")+label(300,158,"D")+label(555,43,"−","signal")+label(555,219,"＋")+label(555,158,"Uₒ");
+    return frame(names.cuk,body);
+  }
+  function diagram(key,closed=false){
+    if(key==="cuk")return cuk(closed);
     if(key==="fsbb")return bridge();
     const common=source(58,65,235,150)+wire('M58 235H604')+ground(292,235)+
       cap(486,65,235,150,key==="ldo"?"Cₒ":"C")+load(604,65,235,150)+
-      label(551,45,key==="invert"?"−Uₒ":"＋Uₒ","signal")+label(551,221,key==="invert"?"＋":"−");
+      label(551,45,key==="invert"?"−":"＋","signal")+label(551,158,"Uₒ")+label(551,221,key==="invert"?"＋":"−");
     if(key==="ldo")return frame(names[key],common+wire('M58 65H219M369 65H604M292 111V235')+
       '<rect x="219" y="21" width="150" height="90" rx="8"/>'+
       label(294,72,"LDO")+label(334,144,"GND")+cap(156,65,235,150,"Cᵢ")+dot(292,235));
@@ -47,7 +57,7 @@ const circuits=(()=>{
     const a=boost?50:46,b=buck?50:46,c=leg==="inductor"?50:46;
     return frame(names[key],common+
       wire('M58 65H'+(172-a)+'M'+(172+a)+' 65H'+(388-b)+'M'+(388+b)+' 65H604M292 65V'+(150-c)+'M292 '+(150+c)+'V235')+
-      symbol(172,65,0,left)+symbol(388,65,key==="invert"?180:0,right)+symbol(292,150,buck?-90:90,leg)+
+      symbol(172,65,0,left,closed)+symbol(388,65,key==="invert"?180:0,right,closed)+symbol(292,150,buck?-90:90,leg,closed)+
       dot(292,65)+dot(292,235)+label(172,28,boost?"L":"S")+label(388,28,buck?"L":"D")+label(250,158,buck?"D":boost?"S":"L"));
   }
   function bridge(state){
@@ -77,29 +87,38 @@ const circuits=(()=>{
     return '<figure class="drawing"><div class="drawingTitle">'+names[key]+'</div>'+diagram(key)+
       '<figcaption>'+captions[key]+'</figcaption>'+(key==="fsbb"?'<a href="./fsbb.html">打开 FSBB 交互演示 ↗</a>':'')+'</figure>';
   }
-  function gallery(article){
-    const block=document.createElement("section");
-    block.className="gallery";
-    block.innerHTML='<div class="choice" role="group" aria-label="选择电路">'+["Buck","Boost","反相升降压","FSBB","LDO"].map(s=>'<button type="button">'+s+'</button>').join("")+'</div><div class="diagram-slot"></div>';
-    const buttons=block.querySelectorAll("button");
-    function select(i){
-      buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
-      block.querySelector(".diagram-slot").innerHTML=figure(Object.keys(names)[i]);
-    }
-    buttons.forEach((b,i)=>b.onclick=()=>select(i));
-    select(0);
-    article.querySelector("h1").after(block);
+  const tabs=[
+    ["buck","Buck"],["boost","Boost"],["buck-boost","Buck-Boost"],
+    ["cuk","Cuk"],["fsbb","FSBB"],["ldo","LDO"]
+  ];
+  const switches={
+    buck:["输入经 S、L 向负载供电，电感电流上升。","电流从地经 D、L 续流，电感电流下降。"],
+    boost:["输入给 L 储能，C 单独给负载供电。","输入与 L 经 D 向输出供电。"],
+    invert:["输入给 L 储能，负载由电容供电。","L 中的电流向下，经公共地、负载和 D 续流，输出上端为负。"],
+    cuk:["A 点接地，B 点为负。L₁ 储能，C₁ 向 L₂ 和负载放能。","B 点接近地电位。输入经 L₁ 给 C₁ 充电，L₂ 维持负载电流。"]
+  };
+  function panel(slug){
+    const key=slug==="buck-boost"?"invert":slug;
+    const menu=tabs.map(([id,name])=>'<a href="#note-'+id+'"'+(id===slug?' aria-current="page"':'')+'>'+name+'</a>').join("");
+    const controls=switches[key]?'<div class="phase-select" role="group" aria-label="开关状态"><button type="button" aria-pressed="true">S 闭合</button><button type="button" aria-pressed="false">S 断开</button></div>':"";
+    return '<section class="gallery" aria-label="DC-DC 电路"><div class="choice" role="group" aria-label="选择电路">'+menu+
+      '</div><figure class="drawing"><div class="drawing-head"><div class="drawingTitle">'+names[key]+'</div>'+controls+
+      '</div><div class="diagram-slot">'+diagram(key,true)+'</div><figcaption aria-live="polite">'+
+      (switches[key]?"D 截止。"+switches[key][0]:captions[key])+'</figcaption>'+
+      (key==="fsbb"?'<a href="./fsbb.html">打开 FSBB 交互演示 ↗</a>':'')+'</figure></section>';
+  }
+  function bind(article,slug){
+    const key=slug==="buck-boost"?"invert":slug;
+    if(!switches[key])return;
+    const buttons=article.querySelectorAll(".phase-select button");
+    buttons.forEach((button,i)=>button.onclick=()=>{
+      buttons.forEach((el,j)=>el.setAttribute("aria-pressed",String(j===i)));
+      article.querySelector(".diagram-slot").innerHTML=diagram(key,i===0);
+      article.querySelector(".drawing figcaption").textContent=(i===0?"D 截止。":"D 导通。")+switches[key][i];
+    });
   }
   function mount(article,id){
-    const slug=id.slice(5);
-    const insert=(where,key)=>where.insertAdjacentHTML("afterend",figure(key));
-    if(slug==="fsbb"){
-      const heads=article.querySelectorAll("h2");
-      insert(heads[0],"invert");
-      insert(heads[1],"fsbb");
-    }else if(["buck","boost","ldo","commutation"].includes(slug)){
-      insert(article.querySelector(".lead"),slug==="commutation"?"fsbb":slug);
-    }
+    if(id==="note-commutation")article.querySelector(".lead").insertAdjacentHTML("afterend",figure("fsbb"));
   }
-  return {bridge,diagram,gallery,mount};
+  return {bridge,diagram,panel,bind,tabs,mount};
 })();
