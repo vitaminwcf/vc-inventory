@@ -256,13 +256,14 @@ dialog ol{padding-left:21px}
   <ol>
     <li>用电脑上的 Chrome 或 Edge 打开本页。通过数据线连接开发板，关闭占用该串口的串口监视器。</li>
     <li>把波特率、数据位、校验位、停止位与设备端设为一致。点击「连接串口」，在浏览器弹窗中选中对应端口。更改参数前先断开。</li>
-    <li>RX 表示接收，TX 表示发送。收到乱码可检查波特率或切换 GBK 与 HEX。发送 HEX 时每两位代表一个字节，例如 55 AA 01。若数据已有 0D 0A，行尾选「无」。</li>
+    <li>RX（Receive）表示接收，TX（Transmit）表示发送。收到乱码可检查波特率或切换 GBK（Guojia Biaozhun Kuozhan，国标扩展编码）与 HEX（Hexadecimal，十六进制）显示。发送 HEX 时每两位代表一个字节，例如 55 AA 01。若数据已有 0D 0A，行尾选「无」。</li>
     <li>暂停显示时仍会收取数据。屏幕显示最近的记录，可导出缓冲区中的日志。切换成 HEX 后导出能看到原始字节。离开前请先保存所需记录。</li>
-    <li>实时波形只绘制串口收到的数值，支持 1 至 8 路。FireWater 每行发一组数据，例如 <code>samples:3.30,1.25</code>，也可省略前缀。每组以换行符 LF 或 CRLF 结束。请保持各列顺序固定。</li>
+    <li>实时波形只绘制串口收到的数值，支持 1 至 8 路。FireWater 每行发一组数据，例如 <code>samples:3.30,1.25</code>，也可省略前缀。每组以换行符 LF（Line Feed）或 CRLF（Carriage Return and Line Feed） 结束。请保持各列顺序固定。</li>
     <li>JustFloat 每帧依次发送各通道的 32 位小端浮点数，再发四个字节 <code>00 00 80 7F</code>。收发记录可以切到 HEX 检查。两种协议都只解析数值帧。</li>
-    <li>横轴为采样点序号，纵轴自动缩放。点击通道开关可隐藏曲线，移动指针或按左右键可读数。暂停波形会冻结最近 4096 点供回看，后台仍在接收。CSV 导出当前缓存或暂停时的快照，含全部通道。</li>
+    <li>横轴为采样点序号，纵轴自动缩放。点击通道开关可隐藏曲线，移动指针或按左右键可读数。暂停波形会冻结最近 4096 点供回看，后台仍在接收。CSV（Comma-Separated Values，逗号分隔值）文件保存当前缓存或暂停时的快照，含全部通道。</li>
     <li>日志和波形分别清空。新连接会重置波形。未连接时可点「演示波形」试用，演示数据独立生成，不会发到设备。</li>
   </ol>
+  <p>bps（bits per second）表示每秒比特数。RTS（Request to Send）与 CTS（Clear to Send）用于硬件流控。UTF-8（Unicode Transformation Format, 8-bit）是字符编码。单独选择 CR（Carriage Return）时，发送内容末尾只追加回车。</p>
 </dialog>
 <script src="./serial.js?v=scope1"></script>
 <script src="./wave.js?v=1"></script>

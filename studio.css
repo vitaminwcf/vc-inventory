@@ -150,3 +150,41 @@
   .phase-select button{padding:0 7px}
   .drawingTitle{font-size:15px}
 }
+
+/* Principle tabs share a row above the converter tabs. */
+#reader .gallery .choice{grid-template-columns:repeat(12,minmax(0,1fr));padding:5px}
+#reader .gallery .choice a{grid-column:span 2;font-size:clamp(13px,1.8vw,15px)}
+#reader .gallery .choice a:nth-child(-n+2){grid-column:span 6;letter-spacing:.04em}
+#reader .gallery .choice a:nth-child(-n+2):not([aria-current]){background:color-mix(in srgb,var(--panel) 46%,transparent)}
+.power-tools{padding:20px 24px;margin:12px 0 32px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.power-tools label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px;font-size:15px}
+.power-tools input{grid-column:1/-1;accent-color:var(--accent)}
+.power-tools output{font:600 16px var(--mono);color:var(--accent)}
+.power-numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:15px 8px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:13px}
+.power-numbers strong{display:block;margin-top:3px;color:var(--ink);font:600 clamp(15px,2vw,18px)/1.6 var(--mono);letter-spacing:-.035em;white-space:nowrap}
+.power-detail{margin-top:12px;color:var(--muted);font-size:14px;line-height:1.8}
+.area-key{font-size:13px;color:#c9deed;display:flex;gap:16px}
+.area-key span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;background:#71f1cf;margin-right:6px}
+.area-key span+span:before{background:#ffb477}
+.balance-graph{display:block;width:100%;fill:none;stroke-linejoin:round}
+.balance-graph text{fill:#c4daef;stroke:none;font:19px var(--mono)}
+.wave-grid{stroke:#c6e5ff45;stroke-dasharray:4 5}
+.wave-axis{stroke:#ccdaeea8;stroke-width:1.5}
+.wave-line,.wave-response{stroke:#ddf5ff;stroke-width:3}
+.wave-response{stroke:#71f1cf}
+.wave-pos{fill:#71f1cf64}
+.wave-neg{fill:#ffb47773}
+#reader .dc-copy .formula{font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+#reader .dc-copy .formula sub,#reader .dc-copy .formula sup{font-size:.72em;line-height:0}
+#reader .dc-copy .book{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;margin-top:30px}
+#reader .dc-copy .book a{color:var(--accent)}
+@media(max-width:730px){
+  #reader .gallery .choice a{grid-column:span 4;font-size:14px}
+  .power-tools{padding:16px}
+  .power-numbers{grid-template-columns:1fr 1fr}
+  .balance-graph text{font-size:21px}
+}
+@media(max-width:390px){
+  #reader .gallery .choice a{font-size:13px}
+  .power-numbers strong{font-size:14px}
+}
