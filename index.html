@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" sizes="64x64" href="./vc-icon.png?v=3350c54">
-<title>伏光手记 · Volt Notes | VitaminWcf</title>
+<title>Volt Curr Notes | VitaminWcf</title>
 <meta name="description" content="我的电力电子学习手记。从器件、线束到电能变换、通信协议与无线充电。用波形、计算例题与交互实验读懂电路。">
 <script>
 (() => {
@@ -25,7 +25,7 @@
   window.addEventListener("storage",e=>{if(e.key==="volt-mode")apply(getMode())});
 })();
 </script>
-<link href="./volt.css?v=2" rel="stylesheet">
+<link href="./volt.css?v=3" rel="stylesheet">
 <link href="./workbench.css?v=2" rel="stylesheet">
 <link href="./studio.css?v=3" rel="stylesheet">
 <style>
@@ -35,7 +35,7 @@
 .cover{position:relative;min-height:clamp(450px,39vw,545px);display:grid;grid-template-columns:46% 54%;align-items:center}
 .intro{padding:54px 0 72px;z-index:1}
 .byline,.eyebrow{display:flex;gap:12px;align-items:center;font:600 12px/1.4 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--mint)}
-.intro h1{font-size:clamp(68px,6.45vw,94px);font-weight:700;margin:18px 0 12px;letter-spacing:-.045em}
+.intro h1{font:700 min(5.65vw,78px)/1.12 Arial,sans-serif;margin:18px 0 12px;letter-spacing:-.045em}
 .intro p{text-wrap:balance;font-size:clamp(17px,1.34vw,20px);color:#b6c5d6;line-height:1.85}
 .actions{gap:15px;margin-top:34px}
 .coil{display:block;position:relative;margin:12px -4% 20px 0;color:#d9eaf2;isolation:isolate}
@@ -109,7 +109,7 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
   .grid{grid-template-columns:1fr}.entry{padding:18px 22px}.meta{gap:18px}
   .actions a{font-size:14px}
   .cover{min-height:380px;grid-template-columns:48% 52%}
-  .intro h1{font-size:clamp(50px,7.6vw,65px)}
+  .intro h1{font-size:6vw}
   .intro p{font-size:16px;text-wrap:balance}.intro .actions a{padding:0 15px;gap:7px}
 }
 @media(max-width:690px){
@@ -118,7 +118,7 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
   .cover{display:block;text-align:center}.intro{padding:40px 0 0}
   .actions,.byline{justify-content:center}
   .byline{font-size:11px}
-  .intro h1{font-size:clamp(48px,12.5vw,64px);margin:10px 0}
+  .intro h1{font-size:min(12.35vw,64px);margin:10px 0}
   .intro p{font-size:clamp(14px,3.7vw,16px);max-width:none;line-height:1.7}
   .actions{margin-top:22px}.coil{margin:12px auto 18px;max-width:410px}
   .caption{right:0;bottom:5%;font-size:12px}.caption:before{display:none}
@@ -138,7 +138,7 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
 </head>
 <body id="home">
 <a class="skip" href="#main">跳至正文</a><header><nav class="wrap">
-<a href="#home" class="brand" aria-label="Volt Notes 首页"><img class="mark" src="./vc-heart.png?v=6a379ea" alt="" width="54" height="44">Volt Notes</a>
+<a href="#home" class="brand" aria-label="Volt Curr Notes 首页"><img class="mark" src="./vc-heart.png?v=6a379ea" alt="" width="54" height="44">Volt Curr Notes</a>
 <div class="links"><a href="#home">首页</a><a href="#notes">学习笔记</a><a href="./pid.html">PID</a><a href="./fsbb.html">FSBB</a><a href="./serial.html">串口助手</a></div>
 <div class="utilities"><button class="find" aria-label="搜索笔记" aria-keyshortcuts="/" title="搜索笔记 (/)"><svg class="" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><kbd aria-hidden="true">/</kbd></button><button class="round theme" aria-label="切换夜间模式" aria-pressed="false" title="切换夜间模式"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button></div>
 </nav></header>
@@ -147,7 +147,7 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
 <div class="wrap cover">
 <div class="intro">
 <div class="byline"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg> Power Electronics</div>
-<h1>伏光手记</h1>
+<h1>Volt Curr Notes</h1>
 <p>从一颗元件到一套电路，我的电力电子笔记。</p>
 <div class="actions">
   <a class="primary" href="#notes">浏览笔记 <svg class="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
@@ -801,7 +801,7 @@ function route(){
   $("#landing").hidden=!article.hidden;
   document.title=homeTitle;
   if(note || topic){
-    document.title=(note?.title||topic.group)+" · 伏光手记";
+    document.title=(note?.title||topic.group)+" · Volt Curr Notes";
     if(note) readNote(note);
     else readTopic(topic);
     scrollTo(0,0);

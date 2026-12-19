@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="伏光手记在线串口助手。在浏览器中调试本机串口，收发文本与十六进制数据，查看时间戳，导出通信日志。">
+<meta name="description" content="Volt Curr Notes 在线串口助手。在浏览器中调试本机串口，收发文本与十六进制数据，查看时间戳，导出通信日志。">
 <link rel="icon" type="image/png" sizes="64x64" href="./vc-icon.png?v=3350c54">
-<title>串口助手 · 伏光手记</title>
+<title>串口助手 · Volt Curr Notes</title>
 <script>
 (() => {
   const root=document.documentElement;
@@ -25,7 +25,7 @@
   window.addEventListener("storage",e=>{if(e.key==="volt-mode")apply(getMode())});
 })();
 </script>
-<link href="./volt.css?v=2" rel="stylesheet">
+<link href="./volt.css?v=3" rel="stylesheet">
 <style>
 :root{--rx:#72f1cf;--tx:#8fc3ff;--alert:#a13a14;--action:#006b5c;--action-text:#fff}
 [data-theme=dark]{--alert:#ffaf87;--action:var(--mint);--action-text:#092321}
@@ -157,7 +157,7 @@ dialog ol{padding-left:21px}
 <a class="skip" href="#main">跳至串口助手</a>
 <header>
   <nav class="wrap">
-    <a href="./" class="brand" aria-label="Volt Notes 首页"><img class="mark" src="./vc-heart.png?v=6a379ea" alt="" width="54" height="44">Volt Notes</a>
+    <a href="./" class="brand" aria-label="Volt Curr Notes 首页"><img class="mark" src="./vc-heart.png?v=6a379ea" alt="" width="54" height="44">Volt Curr Notes</a>
     <div class="links"><a href="./">首页</a><a href="./#notes">学习笔记</a><a href="./pid.html">PID</a><a href="./fsbb.html">FSBB</a><a href="./serial.html" aria-current="page">串口助手</a></div>
     <div class="utilities"><button class="round" id="help" aria-label="连接帮助" title="连接帮助"><svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8c-1 .4-1 1-1 2M12 17h.01"/></svg></button><button class="round theme" aria-label="切换夜间模式" aria-pressed="false" title="切换夜间模式"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button></div>
   </nav>

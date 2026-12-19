@@ -66,6 +66,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;white-space:nowr
   .links a:first-child{display:none}
   .links{gap:16px}
 }
+@media(min-width:561px) and (max-width:620px){.brand{font-size:16px;gap:4px}.links{gap:12px}.mark{width:34px}}
 @media(max-width:560px){
   .wrap{width:92%}.brand{font-size:0;gap:0;min-width:44px}
   .links{font-size:clamp(12px,3.5vw,14px);gap:clamp(8px,3.5vw,18px)}
