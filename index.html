@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" sizes="64x64" href="./vc-icon.png?v=3350c54">
 <title>伏光手记 · Volt Notes | VitaminWcf</title>
-<meta name="description" content="我的电力电子学习手记。从器件、线束到电能变换与无线充电。用波形、计算例题与交互实验读懂电路。">
+<meta name="description" content="我的电力电子学习手记。从器件、线束到电能变换、通信协议与无线充电。用波形、计算例题与交互实验读懂电路。">
 <script>
 (() => {
   const root=document.documentElement;
@@ -133,7 +133,9 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
   .formula,.exercise{padding:16px;font-size:18px}
 }
 @media(max-width:390px){.entry{gap:9px}.entry strong{font-size:16px}.icon{width:38px;height:38px}}
-</style></head>
+</style>
+<link href="./protocols.css?v=1" rel="stylesheet">
+</head>
 <body id="home">
 <a class="skip" href="#main">跳至正文</a><header><nav class="wrap">
 <a href="#home" class="brand" aria-label="Volt Notes 首页"><img class="mark" src="./vc-heart.png?v=6a379ea" alt="" width="54" height="44">Volt Notes</a>
@@ -192,6 +194,7 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
 <script src="./power.js?v=1"></script>
 <script src="./circuits.js?v=3"></script>
 <script src="./workbench.js?v=3"></script>
+<script src="./protocols.js?v=1"></script>
 <script>
 const $ = selector => document.querySelector(selector);
 const pi = Math.PI;
@@ -544,12 +547,13 @@ wireless|feedback|全桥、整流与闭环调节|从发射端方波到接收端�
 反馈怎样跨过气隙？
 接收端测量电压、电流，向发射端反馈需求。负载调制通过改变副边等效阻抗，让原边检测到对应变化。发射端可据此调整移相角或工作频率，调节时还要考虑失谐、开关损耗与通信抗干扰。`;
 const sections = [
-  ["devices","元器件基础","阻容感、功率器件与贴片焊接"],
+  ["devices","元器件基础","阻容感、运放、功率器件与贴片焊接"],
   ["wiring","线材与接口","线束压降、滑环与接口排查"],
   ["ac","AC-DC整流电路","单相与三相可控整流、有效值与谐波"],
   ["inverter","DC-AC逆变电路","单相全桥、方波输出与 SPWM 调制"],
   ["dc","DC-DC斩波电路","伏秒平衡、安秒平衡与六种电路"],
   ["ac-ac","AC-AC变流电路","交流调压、交流调功与交交变频"],
+  ["protocols","通信协议","串口时序、总线仲裁与网络传输"],
   ["wireless","无线充电","互感测量、LCC-S 调谐与载波通信"]
 ];
 // Stable keys keep article links intact when topics are renamed or reordered.
@@ -573,6 +577,15 @@ for(const line of (lessonText+"\n"+(typeof hardwareLessons==="string"?hardwareLe
   else if(line.length<32 && !/[。，；]/.test(line)) lesson.body+="<h3>"+line+"</h3>";
   else lesson.body+="<p>"+line+"</p>";
 }
+if(typeof protocolLab!=="undefined"){
+  for(const m of protocolLab.modules)addNote("protocols",m.id,m.title,m.lead,m.body);
+  const m=protocolLab.opamp;
+  addNote("devices",m.id,m.title,m.lead,m.body);
+  const devices=byTopic.get("devices").notes;
+  const amplifier=devices.pop();
+  devices.splice(devices.findIndex(n=>n.id==="note-divider")+1,0,amplifier);
+}else byTopic.delete("protocols");
+
 const exercises = {
   "wiring":["单程长度（m）",0.5,5,0.5,1,"18 AWG（American Wire Gauge）铜线，3 A，20 ℃，计入往返线长。",length=>{
     const resistance=0.0175*2*length/0.823;
@@ -631,6 +644,7 @@ const symbols={
   inverter:"M3 5h18M3 9h3m3 0h3m3 0h3M2 16Q4.5 7 7 16T12 16T17 16T22 16",
   dc:"M2 18h3V6h6v12h5V6h6",
   "ac-ac":"M2 7q2.5-7 5 0t5 0 5 0 5 0M2 17q5-8 10 0t10 0",
+  protocols:"M3 7h17l-4-4M21 17H4l4 4M3 12h4m3 0h4m3 0h4",
   wireless:"M12 13v8M9 15a4.5 4.5 0 1 1 6 0M6 18a8.7 8.7 0 1 1 12 0"
 };
 function directory(){
@@ -641,13 +655,14 @@ function directory(){
     link.href="#"+topic.id;
     link.innerHTML='<span class="icon"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="'+symbols[topic.key]+'"/></svg></span>'+
       '<div class="copy"><strong>'+topic.group+'</strong><p>'+topic.intro+'</p></div><span class="meta">'+topic.notes.length+' 篇 <svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>';
-    if(topic.key==="wireless" && typeof workbench!=="undefined"){
+    const bus=topic.key==="protocols";
+    if(bus || (topic.key==="wireless" && typeof workbench!=="undefined")){
       const wrap=document.createElement("div");
-      wrap.className="wireless-feature";
+      wrap.className=bus?"wireless-feature bus-feature":"wireless-feature";
       const lab=document.createElement("a");
-      lab.href="#note-tuning";
+      lab.href=bus?"#note-can":"#note-tuning";
       lab.className="feature-link";
-      lab.innerHTML=workbench.coilDrawing()+'<span>线圈耦合实验　→</span>';
+      lab.innerHTML=bus?protocolLab.drawing()+'<span>总线仲裁实验　→</span>':workbench.coilDrawing()+'<span>线圈耦合实验　→</span>';
       wrap.append(link,lab);
       $(".grid").append(wrap);
     }else $(".grid").append(link);
@@ -673,6 +688,7 @@ function readCircuit(note){
   exercise(slug,article.querySelector(".gallery"));
 }
 function readTopic(topic){
+  if(topic.key==="protocols")return protocolLab.read(article,topic.notes[0]);
   if(topic.key==="dc" && typeof circuits!=="undefined")return readCircuit(topic.notes.find(n=>n.id==="note-volt-second"));
   article.innerHTML='<a class="back" href="#notes">← 全部主题</a><h1>'+topic.group+'</h1>';
   exercise(topic.key);
@@ -684,7 +700,7 @@ function readTopic(topic){
   });
 }
 const paths={
-  "resistor":["bjt","loom"],divider:["usb-check","slip"],rc:["bootstrap","smd"],
+  "resistor":["bjt","loom"],divider:["usb-check","slip"],opamp:["divider","uart"],rc:["bootstrap","smd"],
   inductor:["mutual","buck"],mosfet:["gate","bootstrap"],gate:["bootstrap","commutation"],
   diodes:["boost","feedback"],smd:["usb-check","loom"],connector:["usb-check","loom"],
   contact:["slip","loom"],litz:["mutual"],awg:["loom"],loom:["smd","contact"],
@@ -697,15 +713,18 @@ const paths={
 };
 function readNote(note){
   const topic=topics.find(item=>item.group===note.group);
+  if(topic.key==="protocols")return protocolLab.read(article,note);
   const dc=topic.key==="dc" && typeof circuits!=="undefined";
   if(dc && circuits.tabs.some(([key])=>"note-"+key===note.id))return readCircuit(note);
   const next=dc?null:topic.notes[topic.notes.indexOf(note)+1];
   const back=dc?{id:"note-fsbb",group:"FSBB 四开关升降压"}:topic;
   article.innerHTML='<a class="back" href="#'+back.id+'">← '+back.group+'</a><h1>'+note.title+'</h1>'+
     '<p class="lead">'+note.intro+'</p>'+
+    (note.id==="note-opamp"?protocolLab.panel(protocolLab.opamp):"")+
     (note.id==="note-inductor"?'<img class="photo" src="coil.jpg" alt="铜线绕制的环形电感">':"")+
     note.body.replaceAll("h3>","h2>")+'<a class="next" href="#'+(next||back).id+'">'+
     (next?"下一篇 · "+next.title+" →":dc?"返回 FSBB 电路 →":"返回"+topic.group+"目录")+'</a>';
+  if(note.id==="note-opamp")protocolLab.bind(article,protocolLab.opamp);
   if(typeof workbench!=="undefined") workbench.mount(note,article);
   if(typeof circuits!=="undefined")circuits.mount(article,note.id);
   const links=(paths[note.id.slice(5)]||[]).map(slug=>chapters.find(n=>n.id==="note-"+slug)).filter(n=>n&&n!==next);
@@ -724,7 +743,7 @@ function readNote(note){
 }
 const search=$("#search");
 function normalizeTerm(value){
-  return value.toLowerCase().normalize("NFKC").replace(/ć/g,"c")
+  return value.toLowerCase().normalize("NFKC").replace(/ć/g,"c").replace(/一线总线|单总线/g,"1wire").replace(/以太网/g,"ethernet").replace(/蓝牙/g,"ble")
     .replace(/无线电能传输|wpt/g,"无线充电").replace(/超电(?!容)/g,"超级电容")
     .replace(/米勒电容/g,"米勒平台").replace(/mos管/g,"mosfet")
     .replace(/[‐‑–—-]/g,"").replace(/μ|µ/g,"u");
@@ -786,7 +805,7 @@ function route(){
     if(note) readNote(note);
     else readTopic(topic);
     scrollTo(0,0);
-    (article.querySelector(".gallery .choice [aria-current]")||article.querySelector(".back")).focus({preventScroll:true});
+    (article.querySelector(".gallery .choice [aria-current],.bus-tabs [aria-current]")||article.querySelector(".back")).focus({preventScroll:true});
   }else{
     article.replaceChildren();
     if(["notes","demos"].includes(id)) document.getElementById(id).scrollIntoView();
