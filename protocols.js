@@ -1,6 +1,6 @@
 // Interactive communication lessons. All inputs are local examples.
 const protocolLab=(()=>{
-const cyan="var(--current)", violet="var(--voltage)", amber="var(--reference)", pale="#cbd3ec";
+const cyan="var(--current)", violet="var(--voltage)", amber="var(--reference)", pale="var(--plot-ink)";
 const bits=(n,len=8)=>Array.from(n.toString(2).padStart(len,"0"),Number);
 const hex=(n,len=2)=>"0x"+n.toString(16).toUpperCase().padStart(len,"0");
 const round=(n,d=2)=>Number(n.toFixed(d));
@@ -18,7 +18,7 @@ function scope(labels,rows,caption,focus=-1){
   let g="";
   for(let i=0;i<=labels.length;i++){
     const x=left+i*step;
-    g+=line("M"+x+" 6V"+(height-36),"#b8e1ff28",1);
+    g+=line("M"+x+" 6V"+(height-36),"var(--plot-grid)",1);
     if(i===focus)g+='<rect x="'+x+'" y="4" width="'+step+'" height="'+(height-36)+'" fill="#ffbb5526"/>';
     if(i<labels.length)g+=txt(x+step/2,height-10,labels[i],i===focus?amber:pale,Math.min(19,step*.56));
   }
@@ -126,7 +126,7 @@ add("rs232","RS-232","RS-232 为什么会出现负电压？","调节接收端电
  [range("接收电压",-8,-15,15," V",.5)],
  v=>{
   const x=300+v*17;
-  return [svg(115,line("M45 56H249",cyan,10)+line("M250 56H350",amber,10)+line("M351 56H555",violet,10)+dot(x,56,"white",9)+txt(x,29,v+" V")+txt(145,96,"逻辑 1",cyan)+txt(300,96,"未定义",amber)+txt(455,96,"逻辑 0",violet),"接收器的正负电压判决区"),
+  return [svg(115,line("M45 56H249",cyan,10)+line("M250 56H350",amber,10)+line("M351 56H555",violet,10)+dot(x,56,"var(--plot-marker)",9)+txt(x,29,v+" V")+txt(145,96,"逻辑 1",cyan)+txt(300,96,"未定义",amber)+txt(455,96,"逻辑 0",violet),"接收器的正负电压判决区"),
   ["负门限","−3 V","当前判决",v<=-3?"1":v>=3?"0":"不确定","正门限","+3 V"],Math.abs(v)<3?"跨过零伏并不能保证翻转，接收器在过渡区的行为因器件而异。":"经过收发器转换后，对应逻辑侧的"+(v<0?"高":"低")+"电平。"];
  },
  "RS-232（Recommended Standard 232，推荐标准 232）规定单端接口。数据线相对信号地为负时表示逻辑 1，为正时表示逻辑 0，接收端要满足图示门限。空闲线路通常为负。",
@@ -346,16 +346,5 @@ function read(article,note){
     (next?'<a class="next" href="#note-'+next.id+'">下一节 · '+next.tab+' →</a>':'<a class="next" href="#notes">返回全部主题 →</a>');
   bind(article,m);
 }
-function drawing(){
-  let body="";
-  for(let i=0;i<16;i++)body+=line("M"+(28+16*i)+" 14v110","#a4def529",.85);
-  for(let i=0;i<3;i++){
-    let p="M28 "+(44+35*i);
-    const values=i===0?[0,1,0,1,0,1,0,1,0,1,0,1,0,1,0]:i===1?[1,1,0,0,0,0,1,1,1,1,0,0,1,1,0]:[0,0,1,1,0,0,0,0,1,1,0,0,1,1,1];
-    for(let j=0;j<15;j++)p+="V"+(44+i*35-values[j]*20)+"h16";
-    body+=line(p,[cyan,violet,"#7a9cff"][i],2.8);
-  }
-  return '<svg class="logic-art" viewBox="0 0 296 140" aria-hidden="true">'+body+'</svg>';
-}
-return {modules,opamp,panel,bind,read,drawing};
+return {modules,opamp,panel,bind,read};
 })();

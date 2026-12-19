@@ -1,9 +1,9 @@
-(()=>{
+function mountStudio(root){
   "use strict";
-  const $=s=>document.querySelector(s);
-  const pid=document.body.dataset.demo==="pid";
-  const knobs=Array.from(document.querySelectorAll(".knob input"));
-  const presets=Array.from(document.querySelectorAll("[data-preset]"));
+  const $=s=>root.querySelector(s);
+  const pid=root.dataset.demo==="pid";
+  const knobs=Array.from(root.querySelectorAll(".knob input"));
+  const presets=Array.from(root.querySelectorAll("[data-preset]"));
   const settings=pid?[[3,0,0],[3,3,0],[3,5,.55],[3,3,.8]]:[[24,12],[12,12],[12,24]];
   const scrub=$("#scrub"), play=$("#play"), chart=$("#chart");
   const fix=(x,d=2)=>x.toFixed(d).replace(/^-0\.(0+)$/,"0.$1");
@@ -169,7 +169,14 @@
     if(pid){clearBaseline();$("#disturb").checked=false}
     render();
   };
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+  function onVisibility(){if(document.hidden)pause()}
+  document.addEventListener("visibilitychange",onVisibility);
   window.addEventListener("resize",plot);
   render();
-})();
+  return ()=>{
+    pause();
+    document.removeEventListener("visibilitychange",onVisibility);
+    window.removeEventListener("resize",plot);
+  };
+}
+if(document.body.dataset.demo==="pid")mountStudio(document.body);

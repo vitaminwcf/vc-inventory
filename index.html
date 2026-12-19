@@ -28,37 +28,11 @@
   window.addEventListener("storage",e=>{if(e.key==="volt-mode")apply(getMode())});
 })();
 </script>
-<link href="./volt.css?v=vc6" rel="stylesheet">
-<link href="./workbench.css?v=vc4" rel="stylesheet">
-<link href="./studio.css?v=vc4" rel="stylesheet">
+<link href="./volt.css?v=vc8" rel="stylesheet">
+<link href="./workbench.css?v=vc8" rel="stylesheet">
+<link href="./studio.css?v=vc8" rel="stylesheet">
+<link href="./cover.css?v=vc8" rel="stylesheet">
 <style>
-.hero{
-  --violet-halo:#b5a1ff4f;--blue-halo:#74d8ff52;
-  --vx:63%;--vy:35%;--cx:84%;--cy:65%;--halo-w:31%;--halo-h:80%;
-  position:relative;overflow:hidden;color:var(--ink);border-bottom:1px solid var(--line);
-  background:radial-gradient(ellipse var(--halo-w) var(--halo-h) at var(--vx) var(--vy),var(--violet-halo),transparent),
-    radial-gradient(ellipse var(--halo-w) var(--halo-h) at var(--cx) var(--cy),var(--blue-halo),transparent),var(--mast)
-}
-[data-theme=dark] .hero{--violet-halo:#6838dc45;--blue-halo:#007bbe42}
-.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--muted) .8px,transparent 1px);opacity:.25;background-position:center;background-size:22px 22px;mask-image:radial-gradient(ellipse 40% 60% at 75% 52%,#000 24%,transparent 100%)}
-.cover{position:relative;min-height:clamp(450px,39vw,545px);display:grid;grid-template-columns:46% 54%;align-items:center}
-.intro{padding:54px 0 72px;z-index:1}
-.byline,.eyebrow{display:flex;gap:12px;align-items:center;font:600 12px/1.4 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
-.intro h1{font:700 min(5.65vw,78px)/1.12 Arial,sans-serif;margin:18px 0 12px;letter-spacing:-.045em}
-.byline svg,.secondary svg{color:var(--sky)}
-.intro .primary{box-shadow:0 5px 16px #6540e622}
-.intro p{text-wrap:balance;font-size:clamp(17px,1.34vw,20px);color:var(--muted);line-height:1.85}
-.actions{gap:15px;margin-top:34px}
-.coil{display:block;position:relative;margin:12px -4% 20px 0;color:var(--ink);isolation:isolate}
-#coil{display:block;width:100%;height:auto;aspect-ratio:660/500;transition:transform .6s cubic-bezier(.2,.75,.3,1)}
-.coil:hover #coil,.coil:focus-visible #coil{transform:rotate(-4deg) scale(1.03)}
-.coil .cross{position:absolute;left:12%;top:19%;width:12px;height:12px;color:var(--sky)}
-.cross:after,.cross:before{content:"";position:absolute;background:currentColor;inset:5px 0 auto;height:1px}
-.cross:after{transform:rotate(90deg)}
-.coil .cross:nth-child(2){left:88%;top:72%}
-.caption{position:absolute;bottom:9%;right:4%;display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
-.caption:before{content:"";width:clamp(30px,5vw,74px);height:24px;transform:skewX(40deg);border:solid var(--sky);border-width:0 0 1px 1px;margin:-24px 8px 0 0}
-.coil:hover .caption{color:var(--accent)}
 .notes{padding-block:clamp(42px,4vw,64px) clamp(52px,6vw,88px)}
 .heading,.heading>div,.views,.entry,.icon,.meta{display:flex;align-items:center}
 .heading{justify-content:space-between;margin-bottom:25px}
@@ -69,6 +43,8 @@
 .views button{width:46px;height:38px;display:grid;place-items:center;border-radius:10px;color:var(--muted);position:relative}
 .views button:after{position:absolute;content:"";inset:-3px 0}
 .views [aria-pressed=true]{background:var(--panel);color:var(--accent);box-shadow:0 1px 5px #21195815}
+.grid:not(.list){grid-auto-rows:1fr}
+.copy{min-width:0}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
 .entry{gap:18px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s,box-shadow .2s}
 .icon{width:54px;height:54px;justify-content:center;flex:none;border-radius:16px;background:var(--soft);color:var(--accent)}
@@ -116,26 +92,11 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
   .entry{padding:20px 16px;gap:14px}.meta{gap:8px}
   .entry strong{font-size:18px}.entry p{font-size:13px}
   .icon{width:44px;height:44px;border-radius:13px}.grid{gap:14px}
-  .intro .actions{gap:10px}.intro .actions a{padding:0 18px}
-  .intro p{max-width:22em}
 }
 @media(max-width:875px){
   .grid{grid-template-columns:1fr}.entry{padding:18px 22px}.meta{gap:18px}
-  .actions a{font-size:14px}
-  .cover{min-height:380px;grid-template-columns:48% 52%}
-  .intro h1{font-size:6vw}
-  .intro p{font-size:16px;text-wrap:balance}.intro .actions a{padding:0 15px;gap:7px}
 }
 @media(max-width:690px){
-  .hero{--vx:30%;--vy:69%;--cx:70%;--cy:78%;--halo-w:64%;--halo-h:37%}
-  .hero:before{mask-image:radial-gradient(ellipse 60% 40% at 50% 74%,#000 24%,transparent 100%)}
-  .cover{display:block;text-align:center}.intro{padding:40px 0 0}
-  .actions,.byline{justify-content:center}
-  .byline{font-size:11px}
-  .intro h1{font-size:min(12.35vw,64px);margin:10px 0}
-  .intro p{font-size:clamp(14px,3.7vw,16px);max-width:none;line-height:1.7}
-  .actions{margin-top:22px}.coil{margin:12px auto 18px;max-width:410px}
-  .caption{right:0;bottom:5%;font-size:12px}.caption:before{display:none}
   .heading{margin-bottom:18px}.heading>div:first-child{display:block}.summary{font-size:13px}
   .entry,.list .entry{padding:16px 12px;gap:12px}.list .copy{display:block}
   .list .copy p{margin-top:4px}
@@ -148,32 +109,79 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
 }
 @media(max-width:390px){.entry{gap:9px}.entry strong{font-size:16px}.icon{width:38px;height:38px}}
 </style>
-<link href="./protocols.css?v=vc4" rel="stylesheet">
+<link href="./protocols.css?v=vc8" rel="stylesheet">
 </head>
 <body id="home">
 <a class="skip" href="#main">跳至正文</a><header><nav class="wrap">
 <a href="#home" class="brand" aria-label="Volt Curr Notes 首页"><img class="mark" src="./vc-mark.svg?v=mono7" alt="" width="64" height="28">Volt Curr Notes</a>
-<div class="links"><a href="#home">首页</a><a href="#notes">学习笔记</a><a href="./pid.html">PID</a><a href="./fsbb.html">FSBB</a><a href="./serial.html">串口助手</a></div>
+<div class="links"><a href="#home">首页</a><a href="#notes">学习笔记</a><a href="./pid.html">PID</a><a href="#note-fsbb">FSBB</a><a href="./serial.html">串口助手</a></div>
 <div class="utilities"><button class="find" aria-label="搜索笔记" aria-keyshortcuts="/" title="搜索笔记 (/)"><svg class="" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><kbd aria-hidden="true">/</kbd></button><button class="round theme" aria-label="切换夜间模式" aria-pressed="false" title="切换夜间模式"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button></div>
 </nav></header>
 <main id="main"><div id="landing">
-<section class="hero">
+<section class="hero" aria-labelledby="cover-title">
 <div class="wrap cover">
-<div class="intro">
-<div class="byline"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg> Power Electronics</div>
-<h1>Volt Curr Notes</h1>
-<p>从一颗元件到一套电路，我的电力电子笔记。</p>
-<div class="actions">
-  <a class="primary" href="#notes">浏览笔记 <svg class="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
-  <a class="secondary" href="#demos"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c3 0 3-7 6-7s5 14 8 14 3-7 6-7"/></svg>交互演示</a>
+  <div class="intro">
+    <div class="byline"><svg aria-hidden="true" width="28" height="22" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 11h6l4-9 6 18 4-9h6"/></svg>Volt Curr Notes</div>
+    <h1 id="cover-title"><span>伏光</span>手记</h1>
+    <p>从一颗元件到一套电路，我的电力电子笔记。</p>
+    <div class="actions">
+      <a class="primary" href="#notes">浏览笔记 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+      <button class="secondary cover-search" type="button" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>搜索笔记</button>
+    </div>
+  </div>
+  <figure class="coil">
+    <div class="assembly">
+      <svg class="traces" aria-hidden="true" viewBox="0 0 760 580" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <g opacity=".4">
+          <path d="M32 251v-41l44-44h59l54-54h54M48 251v-35l34-34h60l33-33M534 80h100l35 35h56M691 249v60l-33 33v33M171 535h76l28-28h32M512 531h41l27-27"/>
+          <g fill="var(--mast)"><circle cx="32" cy="251" r="4"/><circle cx="48" cy="251" r="4"/><circle cx="243" cy="112" r="4"/><circle cx="725" cy="115" r="4"/><circle cx="691" cy="249" r="4"/><circle cx="171" cy="535" r="4"/><circle cx="512" cy="531" r="4"/></g>
+        </g>
+        <g stroke-dasharray="3 8" opacity=".36"><ellipse cx="380" cy="288" rx="337" ry="214" transform="rotate(-26 380 288)"/><path d="M108 364h126M572 204h165M260 38v87M443 488v70"/></g>
+        <path d="M202 37h14m-7-7v14m502 139h14m-7-7v14M57 379h14m-7-7v14M516 491h14m-7-7v14"/>
+        <g transform="translate(30 458)" stroke-width="2">
+          <path d="M0 0h134" stroke-dasharray="3 5" opacity=".45"/>
+          <path d="M0 0q8-31 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0" opacity=".85"/>
+        </g>
+      </svg>
+      <canvas id="coil" width="1320" height="1000" tabindex="0" role="img" aria-label="可旋转的环形电感，拖动或按方向键旋转，按 Home 复位" aria-describedby="coil-tip">环形电感绕组</canvas>
+      <svg class="parts" aria-hidden="true" viewBox="0 0 760 580" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <linearGradient id="resistor" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="var(--r-shade)" stop-opacity=".34"/><stop offset=".33" stop-color="var(--mast)"/><stop offset="1" stop-color="var(--r-shade)" stop-opacity=".55"/>
+          </linearGradient>
+          <linearGradient id="capacitor">
+            <stop stop-color="var(--c-shade)" stop-opacity=".65"/><stop offset=".38" stop-color="var(--mast)"/><stop offset=".9" stop-color="var(--c-shade)" stop-opacity=".5"/><stop offset="1" stop-color="var(--c-shade)" stop-opacity=".74"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(115 90) rotate(-23)" stroke="var(--r-shade)">
+          <path d="M-91 0H-46M46 0H91" stroke-width="3"/>
+          <path d="M-42-18h10q8 0 14 4h36q6-4 14-4h10c14 0 14 36 0 36H32q-8 0-14-4h-36q-6 4-14 4h-10c-14 0-14-36 0-36Z" fill="url(#resistor)"/>
+          <path d="M-42-18c12 0 12 36 0 36M36-18c12 0 12 36 0 36" opacity=".65"/>
+          <path d="M-26-14q9 14 0 28M-10-12q8 12 0 24M5-12q8 12 0 24" stroke-width="5" opacity=".85"/>
+          <path d="M28-15q10 15 0 30" stroke="var(--c-shade)" stroke-width="4"/>
+        </g>
+        <g transform="translate(647 446) rotate(25)" stroke="var(--c-shade)">
+          <path d="M-13 38v55M13 38v41" stroke-width="3"/>
+          <path d="M-35-40v79a35 14 0 0 0 70 0v-79Z" fill="url(#capacitor)"/>
+          <path d="M-35 31a35 14 0 0 0 70 0M-35-29a35 14 0 0 0 70 0"/>
+          <path d="M19-26v63l10-5v-65" fill="var(--c-shade)" opacity=".35" stroke="none"/>
+          <path d="M21-15l6-3M21 3l6-3M21 21l6-3"/>
+          <ellipse cy="-40" rx="35" ry="14" fill="var(--mast)"/>
+          <ellipse cy="-40" rx="29" ry="10" fill="url(#capacitor)"/>
+          <path d="M0-49v9l-18 6m18-6 18 6M-24 6h11m-5.5-5.5v11"/>
+        </g>
+      </svg>
+    </div>
+    <figcaption class="coil-tools">
+      <span id="coil-tip"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M6 8l-4 4 4 4M18 8l4 4-4 4M12 2v20M8 6l4-4 4 4M8 18l4 4 4-4"/></svg>拖动旋转</span>
+      <label for="turns">绕组</label>
+      <input type="range" id="turns" min="24" max="144" step="2" value="104" aria-label="环形电感绕组匝数">
+      <output id="turn-count" for="turns">104 匝</output>
+      <button id="reset-coil" type="button" aria-label="复位电感视角和匝数" title="复位电感"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6"/><path d="M3.5 10a8.6 8.6 0 1 1 1.1 7"/></svg></button>
+    </figcaption>
+  </figure>
 </div>
-</div>
-<a class="coil" href="#note-inductor" aria-label="环形电感，阅读电感、阻抗与谐振">
-  <i class="cross"></i><i class="cross"></i>
-  <canvas id="coil" width="1320" height="1000" aria-hidden="true"></canvas>
-  <span class="caption">环形电感 <svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
-</a>
-</div></section>
+</section>
 <section class="wrap notes" id="notes">
 <div class="heading">
   <div><h2>学习笔记</h2><span class="summary"></span></div>
@@ -184,31 +192,25 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
 </div>
 <div class="grid"></div>
 </section>
-<section id="demos" class="wrap" aria-label="交互演示">
-<div class="heading"><h2>交互演示</h2></div>
-<div class="portals">
-<a class="portal" href="./pid.html"><div><strong>PID 闭环调节</strong><small>调节增益，对比阶跃响应</small><em>开始调参　↗</em></div>
-<svg viewBox="0 0 222 134" aria-hidden="true" fill="none" stroke-linecap="round">
-<path stroke="#b6c2ff40" d="M8 12V122H216M8 88H216M8 22H216M60 12V122M112 12V122M164 12V122"/>
-<path stroke="var(--reference)" stroke-dasharray="5 6" d="M8 54H216"/>
-<path d="M8 122C30 122 30 14 58 14S92 76 119 76S144 41 168 41S193 62 216 62" stroke="var(--voltage)" stroke-width="2"/>
-<path d="M8 122C42 122 38 41 86 41S118 55 162 55L216 54" stroke="var(--current)" stroke-width="3"/>
-<circle cx="86" cy="41" r="4.5" fill="var(--current)"/></svg></a>
-<a class="portal" href="./fsbb.html"><div><strong>FSBB 升降压</strong><small>跟踪开关状态与电流路径</small><em>查看换流　↗</em></div>
-<svg viewBox="0 0 222 134" aria-hidden="true" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-<path stroke="#929cca" d="M10 10H44V29M44 47V88L34 103M44 106V124H178V106M178 88V47M178 29V10H212"/>
-<path stroke="var(--current)" d="M10 10H44V67H71c0-23 20-23 20 0c0-23 20-23 20 0c0-23 20-23 20 0c0-23 20-23 20 0H178V10H212"/>
-<path stroke="var(--voltage)" d="M10 124H44M178 124H212M178 88L168 103"/>
-<g fill="var(--current)"><circle cx="44" cy="67" r="4"/><circle cx="178" cy="67" r="4"/><circle cx="44" cy="29" r="4"/><circle cx="44" cy="47" r="4"/><circle cx="178" cy="29" r="4"/><circle cx="178" cy="47" r="4"/></g>
-<path stroke="var(--current)" d="M90 30h42l-8 -6m8 6-8 6"/></svg></a>
-</div></section>
 </div><article id="reader" hidden></article></main>
 <footer><div class="wrap">© VitaminWcf<a href="#home">回到顶部 ↑</a></div></footer>
 <dialog aria-labelledby="dialogTitle"><div class="line"><strong id="dialogTitle">搜索笔记</strong><button class="close round" aria-label="关闭"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><input type="search" name="q" id="search" autocomplete="off" aria-label="搜索笔记" placeholder="搜索标题或公式，如「谐振」…"><div id="results"></div></dialog>
+<template id="fsbb-template">
+<section class="studio inline-fsbb" data-demo="fsbb" aria-label="FSBB 四开关升降压交互演示">
+<div class="bench"><aside class="settings"><div class="line"><h2>工作条件</h2><button id="reset">重置 ↺</button></div><div class="choice" role="group" aria-label="工作模式预设"><button type="button" data-preset="0">降压</button><button type="button" data-preset="1">过渡</button><button type="button" data-preset="2">升压</button></div><div class="adjust">
+<div class="knob"><label for="vin">输入 Uᵢ<output for="vin" data-unit=" V">24 V</output></label><input type="range" id="vin" min="6" max="36" step="1" value="24"></div>
+<div class="knob"><label for="out">目标输出 Uₒ<output for="out" data-unit=" V">12 V</output></label><input type="range" id="out" min="6" max="36" step="1" value="12"></div>
+<div class="knob"><label for="L">电感 L<output for="L" data-unit=" μH">100 μH</output></label><input type="range" id="L" min="68" max="330" step="1" value="100"></div>
+<div class="knob"><label for="frequency">开关频率<output for="frequency" data-unit=" kHz">100 kHz</output></label><input type="range" id="frequency" min="80" max="300" step="5" value="100"></div></div><div class="model"><strong id="conversion"></strong><p id="ratio"></p></div></aside>
+<div class="desk"><section class="monitor"><div class="line"><h2 id="displayTitle">FSBB 主电路</h2><span id="status"></span></div><div id="circuit"></div><div class="line"><span id="point"></span><span id="command"></span></div><p id="explanation"></p><div id="chart"></div><div class="transport"><button id="play">播放</button><label class="scrub"><input type="range" id="scrub" min="0" max="1000" value="180" aria-label="模拟时间"><output for="scrub" id="time"></output></label><button id="step">下一阶段</button></div></section><div class="stats"></div></div></div>
+</section>
+</template>
 <script src="./power.js?v=1"></script>
-<script src="./circuits.js?v=3"></script>
-<script src="./workbench.js?v=vc4"></script>
-<script src="./protocols.js?v=vc4"></script>
+<script src="./circuits.js?v=vc8"></script>
+<script src="./models.js?v=1"></script>
+<script src="./studio.js?v=vc8"></script>
+<script src="./workbench.js?v=vc8"></script>
+<script src="./protocols.js?v=vc8"></script>
 <script>
 const $ = selector => document.querySelector(selector);
 const pi = Math.PI;
@@ -669,27 +671,21 @@ function directory(){
     link.href="#"+topic.id;
     link.innerHTML='<span class="icon"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="'+symbols[topic.key]+'"/></svg></span>'+
       '<div class="copy"><strong>'+topic.group+'</strong><p>'+topic.intro+'</p></div><span class="meta">'+topic.notes.length+' 篇 <svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>';
-    const bus=topic.key==="protocols";
-    if(bus || (topic.key==="wireless" && typeof workbench!=="undefined")){
-      const wrap=document.createElement("div");
-      wrap.className=bus?"wireless-feature bus-feature":"wireless-feature";
-      const lab=document.createElement("a");
-      lab.href=bus?"#note-can":"#note-tuning";
-      lab.className="feature-link";
-      lab.innerHTML=bus?protocolLab.drawing()+'<span>总线仲裁实验　→</span>':workbench.coilDrawing()+'<span>线圈耦合实验　→</span>';
-      wrap.append(link,lab);
-      $(".grid").append(wrap);
-    }else $(".grid").append(link);
+    $(".grid").append(link);
   });
 }
 const dcMore={
   buck:'<p>如果把续流二极管换成一只受控的下管，就得到同步 Buck。高侧管的源极会随开关节点一起升高，驱动电路怎样跟上它？可以继续看<a href="#note-bootstrap">高侧 NMOS（N-Channel Metal-Oxide-Semiconductor Field-Effect Transistor）的自举供电</a>。</p>',
   "buck-boost":'<p>用相同的 12 V 输入和 40% 占空比，切到 <a href="#note-cuk">Cuk</a> 看看中间的传能电容怎样改变电流路径。</p>',
   cuk:'<p>核对电路和参数时，可参阅 <a href="https://www.ti.com/lit/eb/slyu036a/slyu036a.pdf#page=45">TI（Texas Instruments）《Power Topologies Handbook》第 7 章 ↗</a>。</p>',
-  fsbb:'<h3>高侧常通与死区</h3><p>前面假定高侧可以一直导通。若采用<a href="#note-bootstrap">自举供电</a>，要给电容留出刷新时间。换向时上下管都关断了一小段时间，这时可以沿着<a href="#note-commutation">体二极管的续流路径</a>判断电流方向。</p>'+
+  fsbb:'<h3>怎样读上面的时序图？</h3><p>调节输入和目标输出，再点“下一阶段”，对照电路中高亮的电流路径和 Q1～Q4 的开关信号。PWM（Pulse Width Modulation，脉宽调制）信号为高时，对应开关导通。电感电流曲线按本周期峰谷值缩放，播放速度已放慢。</p>'+
+    '<p>这个示例用电压比 Uₒ / Uᵢ 划分模式。低于 0.9 时降压，高于 1.1 时升压，中间区间采用两对对角管交替导通。实际控制器的切换阈值和调制策略可能不同。</p>'+
+    '<p>负载电流固定为 2 A。模型忽略死区、损耗与输出电压纹波，图中只突出电感的主电流路径，省略输出电容的分流。</p>'+
+    '<h3>高侧常通与死区</h3><p>前面假定高侧可以一直导通。若采用<a href="#note-bootstrap">自举供电</a>，要给电容留出刷新时间。换向时上下管都关断了一小段时间，这时可以沿着<a href="#note-commutation">体二极管的续流路径</a>判断电流方向。</p>'+
     '<h3>接入超级电容以后</h3><p>电容组电压随充放电变化，可能从高于母线降到低于母线，这正是四开关升降压能发挥作用的场景。充电时用<a href="#note-cc-cv">恒流与恒压控制</a>限制电流和端电压。放电时先求<a href="#note-energy">可用能量</a>，再把电流上限代入<a href="#note-buffer">供电时间算例</a>，看变换器会不会提前限流。</p>',
   ldo:'<p>想把两种方案的损耗放在一起比较，可以回到 <a href="#note-buck">Buck 电路</a>，先算出相同输入、输出条件下所需的占空比。</p>'
 };
+let stopStudio=null;
 function readCircuit(note){
   const slug=note.id.slice(5), index=circuits.tabs.findIndex(([id])=>id===slug);
   const next=circuits.tabs[index+1];
@@ -698,6 +694,12 @@ function readCircuit(note){
   article.innerHTML='<a class="back" href="#notes">← 全部主题</a><h1>'+note.group+'</h1>'+
     circuits.panel(slug)+'<div class="dc-copy"><h2>'+note.title+'</h2>'+note.body+(dcMore[slug]||"")+book+'</div>'+
     (next?'<a class="next" href="#note-'+next[0]+'">下一节 · '+next[1]+' →</a>':'<a class="next" href="#notes">返回全部主题 →</a>');
+  if(slug==="fsbb"){
+    const demo=$("#fsbb-template").content.firstElementChild.cloneNode(true);
+    article.querySelector(".gallery").after(demo);
+    stopStudio=mountStudio(demo);
+    return;
+  }
   circuits.bind(article,slug);
   exercise(slug,article.querySelector(".gallery"));
 }
@@ -766,17 +768,17 @@ function searchNotes(){
   const words=normalizeTerm(search.value).trim().split(/\s+/);
   const list=$("#results");
   list.replaceChildren();
-  for(const [slug,title,terms] of [["pid","PID 闭环调节","控制器 比例 积分 微分 调参 阶跃响应"],["fsbb","FSBB 四开关升降压","dc-dc buck boost 电感电流 拓扑 开关信号"]]){
-    if(words.every(w=>normalizeTerm(title+" 交互演示 "+terms).includes(w))){
-      const a=document.createElement("a");
-      a.className="result";
-      a.href="./"+slug+".html";
-      a.innerHTML="<small>交互演示</small><strong>"+title+" ↗</strong>";
-      list.append(a);
-    }
+  const pidTerms=normalizeTerm("PID 闭环调节 交互演示 控制器 比例 积分 微分 调参 阶跃响应");
+  if(words.every(w=>pidTerms.includes(w))){
+    const a=document.createElement("a");
+    a.className="result";
+    a.href="./pid.html";
+    a.innerHTML="<small>交互演示</small><strong>PID 闭环调节 ↗</strong>";
+    list.append(a);
   }
   for(const note of chapters){
-    const text=normalizeTerm(note.group+note.title+note.intro+note.body.replace(/<[^>]+>/g,""));
+    const text=normalizeTerm(note.group+note.title+note.intro+note.body.replace(/<[^>]+>/g,"")+
+      (note.id==="note-fsbb"?" 交互演示 调参 开关信号 四开关升降压 拓扑 电感电流":""));
     if(words.every(word=>text.includes(word))) list.append(listLink(note,true));
   }
   if(!list.children.length) list.textContent="没有匹配的笔记，试试“整流”或“谐振”。";
@@ -794,21 +796,17 @@ modal.onclick=event=>{
   if(event.target.closest("a") || event.target===modal) modal.close();
 };
 function highlight(){
-  let active="#notes";
-  if(article.hidden){
-    active="#home";
-    for(const id of ["#notes","#demos"]){
-      if($(id).getBoundingClientRect().top<120) active=id;
-    }
-    if(innerHeight+scrollY>=document.documentElement.scrollHeight-2) active="#demos";
-  }
+  let active=location.hash==="#note-fsbb"?"#note-fsbb":"#notes";
+  if(article.hidden && $("#notes").getBoundingClientRect().top>120 &&
+     innerHeight+scrollY<document.documentElement.scrollHeight-2)active="#home";
   document.querySelectorAll(".links a").forEach(link=>link.classList.toggle("active",link.hash===active));
 }
 const homeTitle=document.title;
 function route(){
   const hash=location.hash.slice(1);
-  const id=["topic-soldering","note-tools","note-flux","note-solder"].includes(hash)?"notes":hash;
+  const id=["demos","topic-soldering","note-tools","note-flux","note-solder"].includes(hash)?"notes":hash;
   if(id==="main") return;
+  if(stopStudio){stopStudio();stopStudio=null}
   const note=chapters.find(item=>item.id===id);
   const topic=topics.find(item=>item.id===id);
   article.hidden=!(note||topic);
@@ -822,7 +820,7 @@ function route(){
     (article.querySelector(".gallery .choice [aria-current],.bus-tabs [aria-current]")||article.querySelector(".back")).focus({preventScroll:true});
   }else{
     article.replaceChildren();
-    if(["notes","demos"].includes(id)) document.getElementById(id).scrollIntoView();
+    if(id==="notes") document.getElementById(id).scrollIntoView();
     else scrollTo(0,0);
   }
   highlight();
@@ -848,54 +846,8 @@ addEventListener("hashchange",route);
 addEventListener("scroll",highlight,{passive:true});
 
 route();
-// Oblique projection of the winding and field lines. Units are in a 660 × 500 plane.
-function drawCoil(ctx,dark) {
-  ctx.clearRect(0,0,660,500);
-  const wire=ctx.createLinearGradient(124,130,535,348);
-  wire.addColorStop(0,dark?"#c1a0ff":"#7436dc");
-  wire.addColorStop(.44,dark?"#929fff":"#5154e3");
-  wire.addColorStop(1,dark?"#45e7ff":"#008cbd");
-  const {cos,sin,PI}=Math, tau=2*PI;
-  function point(t,u,r=76) {
-    const a=174+r*cos(u), x=a*cos(t), y=a*sin(t), z=r*sin(u);
-    const h=y*.669-z*.743;
-    return [330+x*.899+h*.438,248-x*.438+h*.899,y*.743+z*.669];
-  }
-  function line(points,color,width=1,alpha=1) {
-    ctx.globalAlpha=alpha;
-    ctx.strokeStyle=color;
-    ctx.lineWidth=width;
-    ctx.beginPath();
-    ctx.moveTo(...points[0]);
-    for(let i=1;i<points.length;i++) ctx.lineTo(...points[i]);
-    ctx.stroke();
-  }
-  const ring=(t,r,offset=0)=>Array.from({length:97},(_,j)=>point(t+j/96*tau/110,offset+j*tau/96,r));
-  const loop=(u,r)=>Array.from({length:201},(_,i)=>point(i*tau/200,u,r));
-  const turns=Array.from({length:110},(_,i)=>i*tau/110).sort((a,b)=>sin(a)-sin(b));
-  ctx.lineJoin="round";
-  for(let i=0;i<18;i++) line(loop(i*tau/18,94+8*cos(i*4)),wire,.8,dark ? .25:.19);
-  for(let i=0;i<16;i++) line(loop(i*tau/16,74),wire,10,dark ? .029:.016);
-  for(const t of turns){
-    const path=ring(t,76);
-    const light=.5+.5*cos(t+.3);
-    ctx.fillStyle=dark?"#0b0d21":"#f8faff";
-    ctx.globalAlpha=dark ? .1:.15;
-    ctx.beginPath();
-    for(const p of path) ctx.lineTo(...p);
-    ctx.fill();
-    line(path,wire,5,dark ? .06:.035);
-    line(path,wire,1.55,.65+.33*light);
-    line(ring(t+.016,73),wire,.8,.28+.24*light);
-  }
-  for(let i=0;i<16;i++) line(loop(i*tau/16,77),dark?"#e6f4ff":wire,.8,dark ? .29:.16);
-  ctx.globalAlpha=1;
-}
-const winding=$("#coil").getContext("2d");
-winding.scale(2,2);
-const repaintCoil=()=>drawCoil(winding,document.documentElement.dataset.theme==="dark");
-repaintCoil();
-new MutationObserver(repaintCoil).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+$(".cover-search").onclick=()=>$(".find").click();
 </script>
+<script src="./cover.js?v=vc8"></script>
 </body>
 </html>

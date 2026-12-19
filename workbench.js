@@ -126,9 +126,9 @@ const workbench = (() => {
         Array.from({length:10},(_,i)=>'<ellipse cx="210" cy="'+y+'" rx="'+(78+6*i)+'" ry="'+(21+1.65*i)+'" stroke-width="2.4" opacity="'+(.56+.044*i)+'"/>').join('')+'</g>';
     }
     return '<svg class="pair" viewBox="0 0 420 230" fill="none" aria-hidden="true">'+
-      '<path d="M210 14V216" stroke="#d4fbff" stroke-dasharray="3 6" opacity=".45"/>'+
+      '<path d="M210 14V216" stroke="var(--plot-marker)" stroke-dasharray="3 6" opacity=".45"/>'+
       winding(164,"var(--voltage)","tx")+
-      '<g class="flux" stroke="#a3c1ff" stroke-width="1.3" stroke-dasharray="4 5">'+
+      '<g class="flux" stroke="var(--plot-field)" stroke-width="1.3" stroke-dasharray="4 5">'+
       [28,64,103,141].map(r=>'<ellipse cx="210" cy="115" rx="'+r+'" ry="91"/>').join("")+
       '</g>'+winding(66,"var(--current)","rx")+'</svg>';
   }
@@ -192,5 +192,5 @@ const workbench = (() => {
       article.querySelector("h1").after(panel);
     }
   }
-  return {mount,coilDrawing};
+  return {mount};
 })();

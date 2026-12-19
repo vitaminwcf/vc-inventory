@@ -103,7 +103,7 @@ const circuits=(()=>{
   }
   function figure(key){
     return '<figure class="drawing"><div class="drawingTitle">'+names[key]+'</div>'+diagram(key)+
-      '<figcaption>'+captions[key]+'</figcaption>'+(key==="fsbb"?'<a href="./fsbb.html">打开 FSBB 交互演示 ↗</a>':'')+'</figure>';
+      '<figcaption>'+captions[key]+'</figcaption>'+(key==="fsbb"?'<a href="#note-fsbb">查看 FSBB 换流过程 →</a>':'')+'</figure>';
   }
   const tabs=[
     ["volt-second","伏秒平衡"],["amp-second","安秒平衡"],
@@ -120,12 +120,12 @@ const circuits=(()=>{
     const key=slug==="buck-boost"?"invert":slug;
     const menu=tabs.map(([id,name])=>'<a href="#note-'+id+'"'+(id===slug?' aria-current="page"':'')+'>'+name+'</a>').join("");
     const start='<section class="gallery" aria-label="DC-DC 电路"><div class="choice" role="group" aria-label="选择原理或电路">'+menu+'</div>';
+    if(slug==="fsbb")return start+'</section>';
     if(slug==="volt-second"||slug==="amp-second")return start+powerLab.deck(slug)+'</section>';
     const controls=switches[key]?'<div class="phase-select" role="group" aria-label="开关状态"><button type="button" aria-pressed="true">S 闭合</button><button type="button" aria-pressed="false">S 断开</button>'+(slug==="buck"?'<button type="button" aria-pressed="false" hidden>零流</button>':"")+'</div>':"";
     return start+'<figure class="drawing"><div class="drawing-head"><div class="drawingTitle">'+names[key]+'</div>'+controls+
       '</div><div class="diagram-slot">'+diagram(key,true)+'</div><figcaption aria-live="polite">'+
-      (switches[key]?"VD 截止。"+switches[key][0]:captions[key])+'</figcaption>'+
-      (key==="fsbb"?'<a href="./fsbb.html">打开 FSBB 交互演示 ↗</a>':'')+'</figure>'+
+      (switches[key]?"VD 截止。"+switches[key][0]:captions[key])+'</figcaption></figure>'+
       (slug==="buck"?'<figure class="drawing balance"><div class="drawingTitle">开关周期内的电感电压与电流</div><div class="signal-plot"></div></figure>':"")+
       powerLab.controls(slug)+'</section>';
   }

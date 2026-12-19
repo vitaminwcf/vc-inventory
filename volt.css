@@ -7,9 +7,8 @@
   --sky:#006ea8; --sky-soft:#e2f4ff;
   --cta:#6046dc; --cta-hot:#5137c6; --cta-text:white;
   --shadow:0 3px 14px #20246405,0 1px 3px #17134905;
-  /* Circuit diagrams and scopes share a dark plotting surface in both themes. */
+  /* The serial console has its own dark surface. */
   --night:#101326; --current:#65ddff; --voltage:#ba9fff; --reference:#ffbf80;
-  --scope:radial-gradient(ellipse at 0 0,#252446,transparent 72%),#12162c;
   --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
   --bar:72px;
   scroll-padding-top:var(--bar);
@@ -22,6 +21,23 @@
   --sky:#77d9ff; --sky-soft:#142f46;
   --cta:#b39aff; --cta-hot:#c7b5ff; --cta-text:#150e36;
   --shadow:none;
+}
+/* Readings, traces and legends use a common palette across the notebooks. */
+:is(.drawing,.monitor,.instrument,.protocol-lab){
+  --scope:linear-gradient(135deg,#faf9ff,#fff 55%,#f5fbff);
+  --current:#006b9e;--voltage:#6541bb;--reference:#a24a05;
+  --plot-ink:#354562;--plot-label:#495974;--plot-grid:#bdcbe296;
+  --plot-rail:#e8edf6;--plot-active:#d8ecfc;--plot-track:#aabbd1;
+  --plot-on-current:#fff;--plot-marker:#102640;--plot-field:#508ab9;
+  --plot-line:var(--line)
+}
+[data-theme=dark] :is(.drawing,.monitor,.instrument,.protocol-lab){
+  --scope:radial-gradient(ellipse at 0 0,#252446,transparent 72%),#12162c;
+  --current:#65ddff;--voltage:#ba9fff;--reference:#ffbf80;
+  --plot-ink:#ced4ef;--plot-label:#c3cbe3;--plot-grid:#c6e5ff35;
+  --plot-rail:#090b1d99;--plot-active:#254461;--plot-track:#ccdaeea8;
+  --plot-on-current:#101326;--plot-marker:#edfcff;--plot-field:#a3c1ff;
+  --plot-line:#bcd8ff29
 }
 ::selection{background:#9276ff47}
 *{box-sizing:border-box}
