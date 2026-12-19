@@ -22,13 +22,15 @@ function scope(labels,rows,caption,focus=-1){
     if(i===focus)g+='<rect x="'+x+'" y="4" width="'+step+'" height="'+(height-36)+'" fill="#ffbb5526"/>';
     if(i<labels.length)g+=txt(x+step/2,height-10,labels[i],i===focus?amber:pale,Math.min(19,step*.56));
   }
-  rows.forEach(([name,values,offset=0,sample],i)=>{
+  rows.forEach(([name,values,offset=0,sample,sampleSpan],i)=>{
     const c=[mint,blue,amber][i], y=22+i*64, w=505/values.length;
     const level=v=>y+(v?0:32);
     let p="M"+left+" "+level(values[0]);
     values.forEach((v,k)=>{if(k)p+="H"+(left+(k+offset)*w)+"V"+level(v)});
     g+=txt(35,y+22,name,c,18)+line(p+"H585",c,3);
-    if(sample!=null)values.forEach((v,k)=>g+=dot(left+(k+sample)*w,level(v),amber,4.6));
+    if(sample!=null)values.forEach((v,k)=>{
+      if(!sampleSpan||(k>=sampleSpan[0]&&k<sampleSpan[1]))g+=dot(left+(k+sample)*w,level(v),amber,4.6);
+    });
   });
   return svg(height,g,caption);
 }
@@ -44,18 +46,32 @@ function add(id,tab,title,lead,controls,model,...paragraphs){
   modules.push({id,tab,title,lead,controls,model,body});
 }
 
-add("uart","UART","UART 串口的一帧有多长？","改变发送字节、波特率和校验方式，对照下方数据位读出一帧。",
- [byte(),baud(),pick("校验",["无校验","偶校验","奇校验"]),range("采样率",4000,500,10000," 次/秒",500)],
- (n,b,p,f)=>{
+const serialModes=["UART 异步","USART 异步","USART 同步"];
+add("uart","UART","UART 与 USART 怎样确定采样时刻？","切换三种模式，观察同一个字节的发送时序。金色圆点标出 8 个数据位的理想采样时刻。",
+ [byte(),baud(),pick("校验",["无校验","偶校验","奇校验"]),pick("时钟空闲电平",["低电平","高电平"]),range("采样率",4000,500,10000," 次/秒",500)],
+ (n,b,parityMode,idle,f,mode=0)=>{
+  // STM32F0 synchronous master example: 8 data bits, no parity, last clock enabled.
+  const sync=mode===2,p=sync?0:parityMode;
   const data=bits(n).reverse(),parity=data.reduce((x,y)=>x^y,p===2?1:0);
-  const frame=[0,...data,...(p?[parity]:[]),1], capacity=Math.floor(b/frame.length/2);
-  return [scope(["闲","起",...data,...(p?["校"]:[]),"停","闲"],[["TX",[1,...frame,1]]],"串口从低位开始发送 "+hex(n)),
+  const frame=[0,...data,...(p?[parity]:[]),1],capacity=Math.floor(b/frame.length/2);
+  const tx=[1,...frame,1], labels=["闲","起",...data,...(p?["校"]:[]),"停","闲"];
+  const rows=[["TX",tx,0,.5,[2,10]]];
+  if(sync)rows.push(["CK",tx.flatMap((_,i)=>i>=2&&i<10?[idle,1-idle]:[idle,idle])]);
+  const timing=sync?"同步主机在 8 个数据位期间输出 8 个时钟脉冲，接收端在"+(idle?"下降沿":"上升沿")+"采样。本例固定无校验。":
+    (mode===1?"USART 处于异步模式，时序与 UART 相同。":"接收端检测起始位后，用本地时钟定位各位中心。")+(p?"校验位为 "+parity+"。":"");
+  return [scope(labels,rows,serialModes[mode]+"，从低位开始发送 "+hex(n)+(sync?"，时钟与数据对齐":"，无时钟线")),
     ["帧长度",frame.length+" 位","每帧用时",round(1e6*frame.length/b)+" μs","采样上限",capacity+" 次/秒"],
-    (p?"校验位为 "+parity+"。":"未加校验位。")+"每次采样传两字节，需 "+2*f+" 字节/秒。"+(capacity>=f?"理论带宽足够，实际还要预留包头和间隔。":"已超出串口带宽，试试降低采样率或提高波特率。")];
+    timing+"每次采样传两字节，需 "+2*f+" 字节/秒。"+(capacity>=f?"理论带宽足够，实际还要预留包头和间隔。":"已超出串口带宽，试试降低采样率或提高波特率。")];
  },
+ "#异步模式 · 从起始位开始计时",
  "UART（Universal Asynchronous Receiver/Transmitter，通用异步收发器）不传时钟线。两端约定相同的波特率、数据位、校验和停止位。TX（Transmit，发送）接对方的 RX（Receive，接收），单端连接还要共用参考地并核对电平。",
- "USART（Universal Synchronous/Asynchronous Receiver/Transmitter，通用同步异步收发器）还可支持同步模式。图中使用异步模式。线路空闲为高，起始位拉低，8 位数据从最低位发出，最后用一个高电平停止位收尾。",
+ "USART（Universal Synchronous/Asynchronous Receiver/Transmitter，通用同步异步收发器）也能用异步模式。试着在前两个选项间切换，波形完全相同。线路空闲为高，起始位拉低，8 位数据从最低位发出，最后用一个高电平停止位收尾。",
  "=每帧时间 = (1 + 8 + 校验位数 + 1) / 波特率<br>115200 波特、无校验时，每秒最多发送 11520 字节。",
+ "#USART 同步模式 · 跟着时钟读数",
+ "切到同步模式，蓝色的 CK（Clock，时钟）由主机输出。以 STM32F0 的同步主机为例，启用最后一位时钟，设置 8 位数据、无校验、1 位停止位。起始位和停止位期间时钟保持空闲，所以一帧占 10 个位时间，只有 8 个时钟脉冲。",
+ "本例约定在每个数据位的第一个时钟边沿采样。将时钟空闲电平从低改为高，采样沿会从上升沿变为下降沿，字节内容保持不变。实际连接时先核对双方的时钟极性和相位。",
+ "#开发板接电脑，选哪一种？",
+ "使用常见的 USB（Universal Serial Bus，通用串行总线）转串口模块时，即使开发板引脚标着 USART，也通常选择异步模式。若外设手册要求主机提供同步时钟，再核对芯片是否支持同步模式，并连接时钟引脚。",
  "#从采样到串口助手",
  "ADC（Analog-to-Digital Converter，模数转换器）采集 12 位数据，若每个码用两字节传输，理论上限是 5760 次/秒。若把结果打印成数字字符串再加换行，所需字节数会增加。可先用固定字节做回显，再用<a href='./serial.html'>串口助手</a>核对原始数据。",
  "轮询需要处理器反复查看接收状态，中断在事件到来时通知程序。连续采样可用 DMA（Direct Memory Access，直接内存访问）批量搬运。空闲事件能提示线路暂停，消息边界仍要按长度或分隔符识别。以 STM32 的 HAL（Hardware Abstraction Layer，硬件抽象层）为例，使用 HAL_UARTEx_ReceiveToIdle_DMA 时，半满、传输完成和空闲都可能触发接收事件。要根据事件类型和已处理位置提取新增数据。");
@@ -275,18 +291,22 @@ add("opamp","运放","运算放大器（运放）· 三种负反馈接法","切�
 const opamp=modules.pop();
 
 function panel(m){
+  const modes=m.id==="uart"?'<div class="serial-modes" role="group" aria-label="串口工作模式">'+
+    serialModes.map((label,i)=>'<button type="button" aria-pressed="'+(i===0)+'">'+label+'</button>').join("")+'</div>':"";
   const fields=m.controls.map(c=>{
     const control=c.items?'<select>'+c.items.map((label,i)=>'<option value="'+i+'"'+(i===c.value?" selected":"")+'>'+label+'</option>').join("")+'</select>':
     '<input type="range" min="'+c.min+'" max="'+c.max+'" step="'+c.step+'" value="'+c.value+'">';
     return '<label><span>'+c.title+'</span><small aria-hidden="true"></small>'+control+'</label>';
   }).join("");
-  return '<section class="protocol-lab" aria-label="'+m.tab+' 互动实验"><div class="bus-head"><strong>'+m.tab+' · '+(m===opamp?'负反馈电路':'交互演示')+'</strong><button type="button">重置</button></div>'+
+  return '<section class="protocol-lab" aria-label="'+m.tab+' 互动实验"><div class="bus-head"><strong>'+(m.id==='uart'?'UART / USART':m.tab)+' · '+(m===opamp?'负反馈电路':'交互演示')+'</strong><button type="button">重置</button></div>'+modes+
     '<div class="bus-plot"></div><div class="bus-controls">'+fields+'</div><div class="bus-readout" aria-live="polite"></div></section>';
 }
 function bind(article,m){
   const root=article.querySelector(".protocol-lab");
   const fields=Array.from(root.querySelectorAll("label"));
   const inputs=fields.map(el=>el.querySelector("input,select"));
+  const modeButtons=root.querySelectorAll(".serial-modes button");
+  let mode=0;
   function update(){
     const values=inputs.map((el,i)=>{
       const c=m.controls[i],v=Number(el.value);
@@ -297,6 +317,12 @@ function bind(article,m){
       el.setAttribute("aria-valuetext",display);
       return v;
     });
+    if(m.id==="uart"){
+      modeButtons.forEach((button,i)=>button.setAttribute("aria-pressed",String(i===mode)));
+      fields[2].hidden=mode===2;
+      fields[3].hidden=mode!==2;
+      values.push(mode);
+    }
     if(m===opamp){
       fields[2].hidden=fields[3].hidden=values[0]===2;
       fields[2].querySelector("span").textContent=values[0]===1?"输入电阻 Ri":"对地电阻 Rg";
@@ -308,7 +334,8 @@ function bind(article,m){
     root.querySelector(".bus-readout").innerHTML='<div class="bus-values">'+meters+'</div><p>'+tip+'</p>';
   }
   inputs.forEach(el=>el.addEventListener("input",update));
-  root.querySelector("button").onclick=()=>{inputs.forEach((el,i)=>el.value=m.controls[i].value);update()};
+  modeButtons.forEach((button,i)=>button.onclick=()=>{mode=i;update()});
+  root.querySelector(".bus-head button").onclick=()=>{mode=0;inputs.forEach((el,i)=>el.value=m.controls[i].value);update()};
   update();
 }
 function read(article,note){

@@ -68,3 +68,9 @@
 }
 
 @media(max-width:500px){.bus-plot{margin-inline:-10px}.bus-plot svg text{font-weight:550}}
+
+.serial-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:17px;padding:4px;gap:3px;border-radius:14px;background:#06152699}
+.serial-modes button{font-size:15px;color:#c1d6e8;min-height:42px;padding:6px 2px;border-radius:10px;line-height:1.45}
+.serial-modes button:hover{color:var(--mint)}
+.serial-modes button[aria-pressed=true]{background:#214455;color:var(--mint);font-weight:600}
+@media(max-width:500px){.serial-modes button{font-size:clamp(11px,3.2vw,14px);text-wrap:balance}}
