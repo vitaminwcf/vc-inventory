@@ -1,11 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-labelledby="name">
   <title id="name">Volt Curr Notes</title>
-  <style>
-    @media (prefers-color-scheme:dark){
-      #voltage{fill:#a58aff}
-      #current{fill:#48ceff}
-    }
-  </style>
-  <path id="voltage" fill="#6946e9" d="M0 3 L2.86 3 L4.64 10.04 L7.23 4.28 C7.65 3.3 8.14 3 9.11 3 L10.38 3 L5.2 14 L3.44 14 Z"/>
-  <path id="current" fill="#008dd7" d="M6.6 10.52 L8.05 6.55 C9.64 2.02 13.83 1.02 16 4.59 L14.13 6.42 C12.36 3.93 9.48 6.26 9.15 8.82 C8.87 11.34 11.18 12.14 13.8 9.56 L15.35 11.25 C12.2 15.43 7.35 15 6.6 10.52 Z"/>
+  <defs>
+    <!-- Paired stops keep the six bands level across the joined letters. -->
+    <linearGradient id="spectrum" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="14">
+      <stop offset="0.000000" stop-color="#079d74"/>
+      <stop offset="0.166667" stop-color="#079d74"/>
+      <stop offset="0.166667" stop-color="#ffbf18"/>
+      <stop offset="0.333333" stop-color="#ffbf18"/>
+      <stop offset="0.333333" stop-color="#ff7726"/>
+      <stop offset="0.500000" stop-color="#ff7726"/>
+      <stop offset="0.500000" stop-color="#ed354d"/>
+      <stop offset="0.666667" stop-color="#ed354d"/>
+      <stop offset="0.666667" stop-color="#824aeb"/>
+      <stop offset="0.833333" stop-color="#824aeb"/>
+      <stop offset="0.833333" stop-color="#108bf3"/>
+      <stop offset="1.000000" stop-color="#108bf3"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#spectrum)" d="M0 2.5 L2.8 2.5 L4.65 9.2 L7 3.9 C7.42 2.9 8.03 2.5 9 2.5 L10.7 2.5 C12.8 1.52 14.9 2.3 16 4.45 L14 6.2 C12.95 4 10.45 4.7 9.39 7.05 C8.55 9.05 9.09 11.36 11.03 11.36 C12.12 11.36 13.16 10.6 14.05 9.45 L15.53 11.07 C14.17 13 12.41 14.01 10.71 14.01 C8.22 14.01 6.25 12.02 6.62 8.75 L4.97 13.78 L3.4 13.78 Z"/>
 </svg>

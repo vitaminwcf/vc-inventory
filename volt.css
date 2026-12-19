@@ -45,7 +45,7 @@ nav,.brand,.links,.utilities,.primary,.secondary,.line,.actions,.find,.round,foo
 nav,.line,footer .wrap{justify-content:space-between}
 nav{height:var(--bar)}
 .brand{gap:10px;white-space:nowrap;letter-spacing:-.04em;font:700 21px/1 Arial,sans-serif}
-.mark{display:block;width:48px;height:30px;object-fit:contain;flex:none}
+.mark{display:block;width:56px;height:30px;object-fit:contain;flex:none}
 .links{gap:clamp(22px,3vw,42px);font-size:14px;font-weight:500;color:var(--muted)}
 .links a{position:relative;display:grid;min-height:44px;align-items:center;white-space:nowrap}
 header a:hover,header button:enabled:hover,.links a[aria-current],.links a.active{color:var(--accent)}
@@ -71,7 +71,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;white-space:nowr
 @media(max-width:820px){
   :root{--bar:64px}
   .links{gap:18px}
-  .brand{font-size:18px;gap:6px}.mark{width:38px}
+  .brand{font-size:18px;gap:6px}.mark{width:42px}
   .utilities{gap:0}
 }
 @media(max-width:735px){
@@ -82,7 +82,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;white-space:nowr
 @media(max-width:560px){
   .wrap{width:92%}.brand{font-size:0;gap:0;min-width:44px}
   .links{font-size:clamp(12px,3.5vw,14px);gap:clamp(8px,3.5vw,18px)}
-  .mark{width:36px}
+  .mark{width:40px}
   .utilities{margin-right:-6px}
   .primary,.secondary{padding:0 18px;min-height:46px;font-size:14px;gap:9px}
   dialog{padding:17px}footer .wrap{font-size:13px;gap:10px}
