@@ -1,7 +1,8 @@
 (()=>{
   "use strict";
   // Oblique projection of the winding and field lines. Units are in a 660 × 500 plane.
-  function drawCoil(ctx,dark,n,yaw,tilt) {
+  function drawCoil(ctx,dark,yaw,tilt) {
+    const n=104;
     ctx.clearRect(0,0,660,500);
     const wire=ctx.createLinearGradient(124,130,535,348);
     wire.addColorStop(0,dark?"#c1a0ff":"#7436dc");
@@ -47,7 +48,6 @@
   }
 
   const coil=document.getElementById("coil"), ctx=coil.getContext("2d");
-  const turns=document.getElementById("turns"), count=document.getElementById("turn-count");
   const reset=document.getElementById("reset-coil");
   const startYaw=-.45, startTilt=.84;
   let yaw=startYaw, tilt=startTilt, drag=null, frame=null;
@@ -55,7 +55,7 @@
   ctx.scale(2,2);
   function paint(){
     frame=null;
-    drawCoil(ctx,document.documentElement.dataset.theme==="dark",Number(turns.value),yaw,tilt);
+    drawCoil(ctx,document.documentElement.dataset.theme==="dark",yaw,tilt);
   }
   function schedule(){
     if(frame===null)frame=requestAnimationFrame(paint);
@@ -65,17 +65,7 @@
     tilt=Math.max(.24,Math.min(1.46,incline));
     schedule();
   }
-  function changeWinding(){
-    count.textContent=turns.value+" 匝";
-    turns.setAttribute("aria-valuetext",count.textContent);
-    schedule();
-  }
-  turns.addEventListener("input",changeWinding);
-  reset.onclick=()=>{
-    turns.value=turns.defaultValue;
-    rotate(startYaw,startTilt);
-    changeWinding();
-  };
+  reset.onclick=()=>rotate(startYaw,startTilt);
   coil.addEventListener("pointerdown",e=>{
     if(drag||e.button!==0)return;
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,angle:yaw,incline:tilt};
@@ -101,5 +91,5 @@
     e.preventDefault();
   });
   new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
-  changeWinding();
+  schedule();
 })();

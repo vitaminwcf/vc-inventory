@@ -31,7 +31,7 @@
 <link href="./volt.css?v=vc8" rel="stylesheet">
 <link href="./workbench.css?v=vc8" rel="stylesheet">
 <link href="./studio.css?v=vc8" rel="stylesheet">
-<link href="./cover.css?v=vc8" rel="stylesheet">
+<link href="./cover.css?v=vc9" rel="stylesheet">
 <style>
 .notes{padding-block:clamp(42px,4vw,64px) clamp(52px,6vw,88px)}
 .heading,.heading>div,.views,.entry,.icon,.meta{display:flex;align-items:center}
@@ -114,7 +114,7 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
 <body id="home">
 <a class="skip" href="#main">跳至正文</a><header><nav class="wrap">
 <a href="#home" class="brand" aria-label="Volt Curr Notes 首页"><img class="mark" src="./vc-mark.svg?v=mono7" alt="" width="64" height="28">Volt Curr Notes</a>
-<div class="links"><a href="#home">首页</a><a href="#notes">学习笔记</a><a href="./pid.html">PID</a><a href="#note-fsbb">FSBB</a><a href="./serial.html">串口助手</a></div>
+<div class="links"><a href="#home">首页</a><a href="#notes">学习笔记</a><a href="./pid.html">PID</a><a href="./serial.html">串口助手</a></div>
 <div class="utilities"><button class="find" aria-label="搜索笔记" aria-keyshortcuts="/" title="搜索笔记 (/)"><svg class="" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><kbd aria-hidden="true">/</kbd></button><button class="round theme" aria-label="切换夜间模式" aria-pressed="false" title="切换夜间模式"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button></div>
 </nav></header>
 <main id="main"><div id="landing">
@@ -123,7 +123,6 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
   <div class="intro">
     <div class="byline"><svg aria-hidden="true" width="28" height="22" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 11h6l4-9 6 18 4-9h6"/></svg>Volt Curr Notes</div>
     <h1 id="cover-title"><span>伏光</span>手记</h1>
-    <p>从一颗元件到一套电路，我的电力电子笔记。</p>
     <div class="actions">
       <a class="primary" href="#notes">浏览笔记 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
       <button class="secondary cover-search" type="button" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>搜索笔记</button>
@@ -133,18 +132,18 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
     <div class="assembly">
       <svg class="traces" aria-hidden="true" viewBox="0 0 760 580" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <g opacity=".4">
-          <path d="M32 251v-41l44-44h59l54-54h54M48 251v-35l34-34h60l33-33M534 80h100l35 35h56M691 249v60l-33 33v33M171 535h76l28-28h32M512 531h41l27-27"/>
-          <g fill="var(--mast)"><circle cx="32" cy="251" r="4"/><circle cx="48" cy="251" r="4"/><circle cx="243" cy="112" r="4"/><circle cx="725" cy="115" r="4"/><circle cx="691" cy="249" r="4"/><circle cx="171" cy="535" r="4"/><circle cx="512" cy="531" r="4"/></g>
+          <path d="M22 179h48l28-28h50l30-30h64M121 170h41l33-33h26M484 42h68l40 40h20M727 129v48l-28 28M738 355h-27l-40 40M38 414v-19l47-47v-19M177 492h42l23 23h40M503 535h42l27-27"/>
+          <g fill="var(--mast)"><circle cx="22" cy="179" r="4"/><circle cx="242" cy="121" r="4"/><circle cx="121" cy="170" r="4"/><circle cx="484" cy="42" r="4"/><circle cx="699" cy="205" r="4"/><circle cx="738" cy="355" r="4"/><circle cx="85" cy="329" r="4"/><circle cx="177" cy="492" r="4"/><circle cx="503" cy="535" r="4"/></g>
         </g>
-        <g stroke-dasharray="3 8" opacity=".36"><ellipse cx="380" cy="288" rx="337" ry="214" transform="rotate(-26 380 288)"/><path d="M108 364h126M572 204h165M260 38v87M443 488v70"/></g>
-        <path d="M202 37h14m-7-7v14m502 139h14m-7-7v14M57 379h14m-7-7v14M516 491h14m-7-7v14"/>
-        <g transform="translate(30 458)" stroke-width="2">
+        <g stroke-dasharray="3 8" opacity=".36"><ellipse cx="380" cy="288" rx="337" ry="214" transform="rotate(-26 380 288)"/><path d="M108 364h126M572 204h98M260 38v87M443 488v70"/></g>
+        <path d="M202 37h14m-7-7v14m391 135h14m-7-7v14M113 385h14m-7-7v14M516 491h14m-7-7v14"/>
+        <g transform="translate(199 545) scale(.74)" stroke-width="2">
           <path d="M0 0h134" stroke-dasharray="3 5" opacity=".45"/>
           <path d="M0 0q8-31 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0" opacity=".85"/>
         </g>
       </svg>
       <canvas id="coil" width="1320" height="1000" tabindex="0" role="img" aria-label="可旋转的环形电感，拖动或按方向键旋转，按 Home 复位" aria-describedby="coil-tip">环形电感绕组</canvas>
-      <svg class="parts" aria-hidden="true" viewBox="0 0 760 580" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="parts" role="img" aria-label="电阻、二极管、三极管、MOS 管、集成电路和电容" viewBox="0 0 760 580" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <defs>
           <linearGradient id="resistor" x1="0" y1="0" x2="0" y2="1">
             <stop stop-color="var(--r-shade)" stop-opacity=".34"/><stop offset=".33" stop-color="var(--mast)"/><stop offset="1" stop-color="var(--r-shade)" stop-opacity=".55"/>
@@ -152,7 +151,66 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
           <linearGradient id="capacitor">
             <stop stop-color="var(--c-shade)" stop-opacity=".65"/><stop offset=".38" stop-color="var(--mast)"/><stop offset=".9" stop-color="var(--c-shade)" stop-opacity=".5"/><stop offset="1" stop-color="var(--c-shade)" stop-opacity=".74"/>
           </linearGradient>
+          <linearGradient id="package-face" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="var(--r-shade)" stop-opacity=".43"/>
+            <stop offset=".63" stop-color="var(--r-shade)" stop-opacity=".11"/>
+            <stop offset="1" stop-color="var(--c-shade)" stop-opacity=".32"/>
+          </linearGradient>
+          <linearGradient id="pin-metal" x1="0" y1="0" x2="1" y2="0">
+            <stop stop-color="var(--c-shade)" stop-opacity=".6"/>
+            <stop offset=".56" stop-color="var(--mast)"/>
+            <stop offset="1" stop-color="var(--r-shade)" stop-opacity=".72"/>
+          </linearGradient>
+          <path id="chip-leads" stroke-width="5" d="M-20-27v-10m10 10v-10m10 10v-10m10 10v-10m10 10v-10"/>
         </defs>
+        <g id="diode" transform="translate(53 286) rotate(-73)" stroke="var(--c-shade)">
+          <title>轴向二极管</title>
+          <path d="M-82 0H82" stroke-width="3"/>
+          <rect x="-39" y="-15" width="78" height="30" rx="6" fill="var(--mast)"/>
+          <rect x="-39" y="-15" width="78" height="30" rx="6" fill="url(#resistor)"/>
+          <ellipse cx="-35" rx="5" ry="14" fill="url(#pin-metal)"/>
+          <path d="M19-15q7 15 0 30h10q7-15 0-30Z" fill="var(--c-shade)" stroke="none"/>
+          <path d="M-23-8H12" stroke="var(--mast)" stroke-width="2.4"/>
+        </g>
+        <g id="bjt" transform="translate(94 454) rotate(-22)">
+          <title>三极管 · TO-92</title>
+          <path d="M-17 23v20l-9 11v36M0 23v67M17 23v20l9 11v36" stroke-width="3"/>
+          <path d="M-34-20Q-31-41 0-41T34-20V20Q28 32 0 32T-34 20Z" fill="url(#resistor)"/>
+          <path d="M-34-20Q-31-41 0-41T34-20L25-12H-25Z" fill="url(#package-face)"/>
+          <path d="M-25-12H25V27H-25Z" fill="var(--mast)"/>
+          <path d="M-25-12H25V27H-25Z" fill="url(#package-face)"/>
+          <path d="M-15 7h10M-5-3v20M-5 3 9-5M-5 11l14 9" stroke-width="2.3"/>
+          <path d="M10 20 3 19 7 13Z" fill="currentColor" stroke-width="1"/>
+        </g>
+        <g id="mosfet" transform="translate(679 83) rotate(12)" stroke="var(--c-shade)">
+          <title>功率 MOS 管 · TO-220</title>
+          <path d="M-33-15v-36l6-6h54l6 6v36Z" fill="url(#pin-metal)"/>
+          <circle cy="-37" r="10" fill="var(--mast)"/>
+          <path d="M-9-36a9 9 0 0 1 18 0" stroke-width="3" opacity=".62"/>
+          <g fill="url(#pin-metal)" stroke-width="1.5">
+            <path d="M-27 32v18l2 4v38h6V54l2-4V32Z"/>
+            <path d="M-5 32v18l2 4v38h6V54l2-4V32Z"/>
+            <path d="M17 32v18l2 4v38h6V54l2-4V32Z"/>
+          </g>
+          <path d="M-37-18H37V34L31 39H-31L-37 34Z" fill="url(#pin-metal)"/>
+          <rect x="-37" y="-18" width="74" height="51" rx="4" fill="var(--mast)"/>
+          <rect x="-37" y="-18" width="74" height="51" rx="4" fill="url(#package-face)"/>
+          <path d="M-20 15h10V-2M-3-3v5m0 4v4m0 4v5M-3 0h15v-9M-3 16h15v9M12 16V8H2" stroke-width="2.1"/>
+          <path d="M-2 8 5 5V11Z" stroke-width="1" fill="var(--c-shade)"/>
+          <circle cx="-28" cy="-9" r="2" fill="var(--c-shade)"/>
+        </g>
+        <g id="integrated-circuit" transform="translate(706 279) rotate(-12)">
+          <title>集成电路 · 四边引脚封装</title>
+          <g opacity=".85">
+            <use href="#chip-leads"/><use href="#chip-leads" transform="rotate(90)"/>
+            <use href="#chip-leads" transform="rotate(180)"/><use href="#chip-leads" transform="rotate(270)"/>
+          </g>
+          <rect x="-28" y="-28" width="56" height="56" rx="5" fill="var(--mast)"/>
+          <rect x="-28" y="-28" width="56" height="56" rx="5" fill="url(#package-face)"/>
+          <path d="M-22-15-15-22H22V22H-22Z" stroke-width="1.2"/>
+          <circle cx="-13" cy="-13" r="2.5" fill="currentColor"/>
+          <path d="M-10 0H10M-10 7H3" stroke-width="2.4" opacity=".64"/>
+        </g>
         <g transform="translate(115 90) rotate(-23)" stroke="var(--r-shade)">
           <path d="M-91 0H-46M46 0H91" stroke-width="3"/>
           <path d="M-42-18h10q8 0 14 4h36q6-4 14-4h10c14 0 14 36 0 36H32q-8 0-14-4h-36q-6 4-14 4h-10c-14 0-14-36 0-36Z" fill="url(#resistor)"/>
@@ -174,10 +232,7 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
     </div>
     <figcaption class="coil-tools">
       <span id="coil-tip"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M6 8l-4 4 4 4M18 8l4 4-4 4M12 2v20M8 6l4-4 4 4M8 18l4 4 4-4"/></svg>拖动旋转</span>
-      <label for="turns">绕组</label>
-      <input type="range" id="turns" min="24" max="144" step="2" value="104" aria-label="环形电感绕组匝数">
-      <output id="turn-count" for="turns">104 匝</output>
-      <button id="reset-coil" type="button" aria-label="复位电感视角和匝数" title="复位电感"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6"/><path d="M3.5 10a8.6 8.6 0 1 1 1.1 7"/></svg></button>
+      <button id="reset-coil" type="button" aria-label="复位电感视角" title="复位电感"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6"/><path d="M3.5 10a8.6 8.6 0 1 1 1.1 7"/></svg></button>
     </figcaption>
   </figure>
 </div>
@@ -796,7 +851,7 @@ modal.onclick=event=>{
   if(event.target.closest("a") || event.target===modal) modal.close();
 };
 function highlight(){
-  let active=location.hash==="#note-fsbb"?"#note-fsbb":"#notes";
+  let active="#notes";
   if(article.hidden && $("#notes").getBoundingClientRect().top>120 &&
      innerHeight+scrollY<document.documentElement.scrollHeight-2)active="#home";
   document.querySelectorAll(".links a").forEach(link=>link.classList.toggle("active",link.hash===active));
@@ -848,6 +903,6 @@ addEventListener("scroll",highlight,{passive:true});
 route();
 $(".cover-search").onclick=()=>$(".find").click();
 </script>
-<script src="./cover.js?v=vc8"></script>
+<script src="./cover.js?v=vc9"></script>
 </body>
 </html>
