@@ -1,21 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 84" role="img" aria-labelledby="name">
-  <title id="name">Volt Curr Notes</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 68" fill="#111" role="img" aria-labelledby="name">
+  <title id="name">Volt Curr Notes · VC</title>
   <defs>
-    <!-- Paired stops keep the six bands level across the joined letters. -->
-    <linearGradient id="spectrum" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="84">
-      <stop offset="0.000000" stop-color="#079d74"/>
-      <stop offset="0.166667" stop-color="#079d74"/>
-      <stop offset="0.166667" stop-color="#ffbf18"/>
-      <stop offset="0.333333" stop-color="#ffbf18"/>
-      <stop offset="0.333333" stop-color="#ff7726"/>
-      <stop offset="0.500000" stop-color="#ff7726"/>
-      <stop offset="0.500000" stop-color="#ed354d"/>
-      <stop offset="0.666667" stop-color="#ed354d"/>
-      <stop offset="0.666667" stop-color="#824aeb"/>
-      <stop offset="0.833333" stop-color="#824aeb"/>
-      <stop offset="0.833333" stop-color="#108bf3"/>
-      <stop offset="1.000000" stop-color="#108bf3"/>
-    </linearGradient>
+    <clipPath id="stripes">
+      <rect y="0" width="156" height="6.5"/>
+      <rect y="10.25" width="156" height="6.5"/>
+      <rect y="20.5" width="156" height="6.5"/>
+      <rect y="30.75" width="156" height="6.5"/>
+      <rect y="41" width="156" height="6.5"/>
+      <rect y="51.25" width="156" height="6.5"/>
+      <rect y="61.5" width="156" height="6.5"/>
+    </clipPath>
   </defs>
-  <path fill="url(#spectrum)" d="M1 5 L26 5 L45 50 L68 13 C72 7 78 5 87 5 L103 5 C122 -3.5 143 2 155 17 L137 29 C127 13 104 18 91 33 C83 42 82 54 92 61 C104 70 121 63 137 50 L149 62 C136 75 119 83 103 83 C81 83 62 69 66 48 L47.5 80 L34 80 Z"/>
+  <g clip-path="url(#stripes)">
+    <path d="M0 0 L24 0 L42 38 L65 0 L91 0 L52 68 L29 68 Z"/>
+    <path d="M156 0 L146 17 L110 17 C105 17 102 19 99 24 L88.5 42 C85 48 88 51 94 51 L144 51 L134 68 L79 68 C65 68 62 60 69 47 L87 15 C93 5 102 0 112 0 Z"/>
+    <path d="M35 30.75 L89 30.75 L86 37.25 L35 37.25 Z"/>
+  </g>
+  <path d="M114.25 24 L120.75 24 L120.75 30.75 L127.5 30.75 L127.5 37.25 L120.75 37.25 L120.75 44 L114.25 44 L114.25 37.25 L107.5 37.25 L107.5 30.75 L114.25 30.75 Z"/>
 </svg>

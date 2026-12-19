@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 240" width="800" height="240" role="img" aria-labelledby="name">
+  <title id="name">Volt Curr Notes · VC 浅色与深色标志</title>
+  <defs>
+    <clipPath id="stripes">
+      <rect y="0" width="156" height="6.5"/>
+      <rect y="10.25" width="156" height="6.5"/>
+      <rect y="20.5" width="156" height="6.5"/>
+      <rect y="30.75" width="156" height="6.5"/>
+      <rect y="41" width="156" height="6.5"/>
+      <rect y="51.25" width="156" height="6.5"/>
+      <rect y="61.5" width="156" height="6.5"/>
+    </clipPath>
+    <g id="vc">
+      <g clip-path="url(#stripes)">
+        <path d="M0 0 L24 0 L42 38 L65 0 L91 0 L52 68 L29 68 Z"/>
+        <path d="M156 0 L146 17 L110 17 C105 17 102 19 99 24 L88.5 42 C85 48 88 51 94 51 L144 51 L134 68 L79 68 C65 68 62 60 69 47 L87 15 C93 5 102 0 112 0 Z"/>
+        <path d="M35 30.75 L89 30.75 L86 37.25 L35 37.25 Z"/>
+      </g>
+      <path d="M114.25 24 L120.75 24 L120.75 30.75 L127.5 30.75 L127.5 37.25 L120.75 37.25 L120.75 44 L114.25 44 L114.25 37.25 L107.5 37.25 L107.5 30.75 L114.25 30.75 Z"/>
+    </g>
+  </defs>
+  <path fill="#fafbff" d="M0 0H400V240H0Z"/>
+  <path fill="#0e1020" d="M400 0H800V240H400Z"/>
+  <use xlink:href="#vc" transform="translate(71.3 63.9) scale(1.65)" fill="#111"/>
+  <use xlink:href="#vc" transform="translate(471.3 63.9) scale(1.65)" fill="#eee"/>
+</svg>
