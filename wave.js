@@ -4,7 +4,7 @@
 // display throttling and keep transmission, demonstration and acquisition separate.
 (() => {
   const $ = id => document.getElementById(id);
-  const colors = ["#71f1cf","#87baff","#ffc779","#ec98ca","#bcafff","#a6e67a","#ff9080","#7ceaff"];
+  const colors = ["#65ddff","#ba9fff","#ffbf80","#ec98ca","#729cff","#a6e67a","#ff9080","#70f6bd"];
   const capacity = 4096;
   const channels = colors.length;
   const numeric = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
@@ -265,22 +265,22 @@
       ctx.lineWidth=1;
       ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
     }
-    ctx.fillStyle="#a9bbd1";
+    ctx.fillStyle="#b9c1dd";
     ctx.textAlign="right";
     for(let i=0;i<=8;i++){
       const py=top+(bottom-top)*i/8;
-      rule(left,py,right,py,i%2?"#142338":"#243449");
+      rule(left,py,right,py,i%2?"#1a1e35":"#2b3050");
       if(i%2===0) ctx.fillText(labels[i/2],left-8,py);
     }
     const divisions=w<480?4:8;
     for(let i=0;i<=divisions;i++){
       const n=start+Math.round(i*(span-1)/divisions);
       const px=x(n);
-      rule(px,top,px,bottom,"#203147");
+      rule(px,top,px,bottom,"#252940");
       ctx.textAlign=i===0?"left":i===divisions?"right":"center";
       if(i%2===0)ctx.fillText("#"+(n+1),px,bottom+17);
     }
-    if (lo<0 && hi>0) rule(left,y(0),right,y(0),"#46607a");
+    if (lo<0 && hi>0) rule(left,y(0),right,y(0),"#545b82");
     ctx.lineJoin="round";
     ctx.lineCap="round";
     for (const c of visible) {

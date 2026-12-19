@@ -1,6 +1,6 @@
 // Interactive communication lessons. All inputs are local examples.
 const protocolLab=(()=>{
-const mint="#71f1cf", blue="#76c5ff", amber="#ffcb83", pale="#bfd4e4";
+const cyan="var(--current)", violet="var(--voltage)", amber="var(--reference)", pale="#cbd3ec";
 const bits=(n,len=8)=>Array.from(n.toString(2).padStart(len,"0"),Number);
 const hex=(n,len=2)=>"0x"+n.toString(16).toUpperCase().padStart(len,"0");
 const round=(n,d=2)=>Number(n.toFixed(d));
@@ -10,7 +10,7 @@ const byte=()=>range("发送字节",83,0,255,"",1,n=>hex(n));
 const baud=()=>pick("波特率",[9600,19200,38400,57600,115200],4);
 const svg=(height,body,label)=>'<svg role="img" aria-label="'+label+'" viewBox="0 0 600 '+height+'">'+body+'</svg>';
 const line=(path,stroke=pale,width=2.5)=>'<path d="'+path+'" stroke="'+stroke+'" stroke-width="'+width+'" fill="none" stroke-linejoin="round" stroke-linecap="round"/>';
-const dot=(x,y,c=mint,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const dot=(x,y,c=cyan,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
 const txt=(x,y,s,c=pale,size=19)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'" font-size="'+size+'">'+s+'</text>';
 // One row per signal. Change points are measured in fractions of a bit cell.
 function scope(labels,rows,caption,focus=-1){
@@ -23,7 +23,7 @@ function scope(labels,rows,caption,focus=-1){
     if(i<labels.length)g+=txt(x+step/2,height-10,labels[i],i===focus?amber:pale,Math.min(19,step*.56));
   }
   rows.forEach(([name,values,offset=0,sample,sampleSpan],i)=>{
-    const c=[mint,blue,amber][i], y=22+i*64, w=505/values.length;
+    const c=[cyan,violet,amber][i], y=22+i*64, w=505/values.length;
     const level=v=>y+(v?0:32);
     let p="M"+left+" "+level(values[0]);
     values.forEach((v,k)=>{if(k)p+="H"+(left+(k+offset)*w)+"V"+level(v)});
@@ -68,7 +68,7 @@ add("uart","UART","UART 与 USART 怎样确定采样时刻？","切换三种模�
  "USART（Universal Synchronous/Asynchronous Receiver/Transmitter，通用同步异步收发器）也能用异步模式。试着在前两个选项间切换，波形完全相同。线路空闲为高，起始位拉低，8 位数据从最低位发出，最后用一个高电平停止位收尾。",
  "=每帧时间 = (1 + 8 + 校验位数 + 1) / 波特率<br>115200 波特、无校验时，每秒最多发送 11520 字节。",
  "#USART 同步模式 · 跟着时钟读数",
- "切到同步模式，蓝色的 CK（Clock，时钟）由主机输出。以 STM32F0 的同步主机为例，启用最后一位时钟，设置 8 位数据、无校验、1 位停止位。起始位和停止位期间时钟保持空闲，所以一帧占 10 个位时间，只有 8 个时钟脉冲。",
+ "切到同步模式，紫色的 CK（Clock，时钟）由主机输出。以 STM32F0 的同步主机为例，启用最后一位时钟，设置 8 位数据、无校验、1 位停止位。起始位和停止位期间时钟保持空闲，所以一帧占 10 个位时间，只有 8 个时钟脉冲。",
  "本例约定在每个数据位的第一个时钟边沿采样。将时钟空闲电平从低改为高，采样沿会从上升沿变为下降沿，字节内容保持不变。实际连接时先核对双方的时钟极性和相位。",
  "#开发板接电脑，选哪一种？",
  "使用常见的 USB（Universal Serial Bus，通用串行总线）转串口模块时，即使开发板引脚标着 USART，也通常选择异步模式。若外设手册要求主机提供同步时钟，再核对芯片是否支持同步模式，并连接时钟引脚。",
@@ -126,7 +126,7 @@ add("rs232","RS-232","RS-232 为什么会出现负电压？","调节接收端电
  [range("接收电压",-8,-15,15," V",.5)],
  v=>{
   const x=300+v*17;
-  return [svg(115,line("M45 56H249",mint,10)+line("M250 56H350",amber,10)+line("M351 56H555",blue,10)+dot(x,56,"white",9)+txt(x,29,v+" V")+txt(145,96,"逻辑 1",mint)+txt(300,96,"未定义",amber)+txt(455,96,"逻辑 0",blue),"接收器的正负电压判决区"),
+  return [svg(115,line("M45 56H249",cyan,10)+line("M250 56H350",amber,10)+line("M351 56H555",violet,10)+dot(x,56,"white",9)+txt(x,29,v+" V")+txt(145,96,"逻辑 1",cyan)+txt(300,96,"未定义",amber)+txt(455,96,"逻辑 0",violet),"接收器的正负电压判决区"),
   ["负门限","−3 V","当前判决",v<=-3?"1":v>=3?"0":"不确定","正门限","+3 V"],Math.abs(v)<3?"跨过零伏并不能保证翻转，接收器在过渡区的行为因器件而异。":"经过收发器转换后，对应逻辑侧的"+(v<0?"高":"低")+"电平。"];
  },
  "RS-232（Recommended Standard 232，推荐标准 232）规定单端接口。数据线相对信号地为负时表示逻辑 1，为正时表示逻辑 0，接收端要满足图示门限。空闲线路通常为负。",
@@ -136,7 +136,7 @@ add("rs485","RS-485","RS-485 怎样抵消共模干扰？","给两条线叠加相
  (v,d,state)=>{
   if(state>1)return [flow(["节点 A","双绞线","节点 B"],1),["驱动数",state===2?0:2,"总线",state===2?"空闲":"争用风险","判决","待确认"],state===2?"没有驱动时，要看偏置网络和接收器的失效保护。":"两端同时驱动可能发生冲突。先让发送方释放总线，再允许对端应答。"];
   const a=v+d/2,b=v-d/2;
-  return [svg(128,[a,b].map((u,i)=>{const y=103-(u+1)*11;return line("M150 "+y+"H450",i?blue:mint,4)+txt(i?518:80,y+6,(i?"U₋ ":"U₊ ")+round(u,3)+" V",i?blue:mint)}).join(""),"正、负输入端电位，纵向距离代表差分幅度"),
+  return [svg(128,[a,b].map((u,i)=>{const y=103-(u+1)*11;return line("M150 "+y+"H450",i?violet:cyan,4)+txt(i?518:80,y+6,(i?"U₋ ":"U₊ ")+round(u,3)+" V",i?violet:cyan)}).join(""),"正、负输入端电位，纵向距离代表差分幅度"),
   ["发送节点",state?"B":"A","两端之差",d+" V","接收逻辑",d>=.2?"1":d<=-.2?"0":"未保证"],"这里按接收器正输入减负输入计算。两线一起平移，差值不变。器件仍有共模输入范围限制。"];
  },
  "RS-485（Recommended Standard 485，推荐标准 485）定义差分电气接口。图中以传统 ±200 mV 门限为例。不同厂家的端子命名可能相反，接线应对照收发器真值表。",
@@ -167,7 +167,7 @@ add("one-wire","1-Wire","1-Wire 一根数据线怎样写 0 和 1？","拖动拉�
  [range("低电平持续时间",6,1,65," μs"),pick("预期写入",["写 1","写 0"])],
  (n,w)=>{
   const x=52+7*n,ok=w?n>=60:n<15;
-  return [svg(142,'<rect x="157" y="12" width="315" height="88" fill="#76c5ff22"/>'+txt(315,40,"器件采样窗口",blue)+line("M20 55H52V89H"+x+"V55H570",mint,3)+[0,15,60,70].map(t=>txt(52+t*7,127,t+" μs")).join(""),"单总线 70 微秒写时隙示意"),["拉低",n+" μs","释放后",70-n+" μs","时序",ok?"满足":"需调整"],w?"写 0 时，保持低电平覆盖整个采样窗口。":"写 1 时，在窗口开始前释放，让上拉电阻把线路拉高。还要为上升时间留余量。"];
+  return [svg(142,'<rect x="157" y="12" width="315" height="88" fill="#ba9fff22"/>'+txt(315,40,"器件采样窗口",violet)+line("M20 55H52V89H"+x+"V55H570",cyan,3)+[0,15,60,70].map(t=>txt(52+t*7,127,t+" μs")).join(""),"单总线 70 微秒写时隙示意"),["拉低",n+" μs","释放后",70-n+" μs","时序",ok?"满足":"需调整"],w?"写 0 时，保持低电平覆盖整个采样窗口。":"写 1 时，在窗口开始前释放，让上拉电阻把线路拉高。还要为上升时间留余量。"];
  },
  "以 DS18B20 温度传感器的标准速率为例，1-Wire（单总线）使用一根开漏数据线和参考地。主机先拉低至少 480 μs 复位，释放后检查器件的存在脉冲，再选择器件、发送命令。",
  "每个写时隙先拉低，器件在起点后约 15～60 μs 内采样。图中固定一个 70 μs 时隙，忽略线路上升时间。多器件共线时还需按唯一地址选择，寄生供电模式下转换期间可能需要强上拉。");
@@ -255,17 +255,17 @@ function amplifier(mode,v,r,f,rail){
   const resistor=(x,y)=>line("M"+x+" "+y+"v-10h72v20h-72z");
   let g=line("M264 70L414 155L264 240Z M205 120H264 M205 190H264 M414 155H560",pale,3)
     +txt(283,127,"−",pale,26)+txt(283,198,"+",pale,26)
-    +dot(465,155)+dot(560,155,limit?amber:mint)+txt(530,128,"输出",mint)+txt(530,190,volts(out),limit?amber:mint)
-    +line("M205 120V36H"+(buffer?"465V155":"299 M371 36H465V155"),mint)+dot(205,120);
+    +dot(465,155)+dot(560,155,limit?amber:cyan)+txt(530,128,"输出",cyan)+txt(530,190,volts(out),limit?amber:cyan)
+    +line("M205 120V36H"+(buffer?"465V155":"299 M371 36H465V155"),cyan)+dot(205,120);
   if(!buffer){
-    g+=resistor(299,36)+txt(335,20,"Rf · "+f+" kΩ",mint,17)
+    g+=resistor(299,36)+txt(335,20,"Rf · "+f+" kΩ",cyan,17)
       +line("M205 120H160 M88 120H42")+resistor(88,120)+txt(124,96,(inv?"Ri":"Rg")+" · "+r+" kΩ",pale,17);
   }
   const y=inv?120:190;
-  g+=dot(42,y,blue)+txt(46,y-20,"输入",blue)+txt(81,y+37,volts(v),blue);
-  g+=inv?line("M205 190H182")+ground(182,190):line("M42 190H205",blue)+(buffer?"":ground(42,120));
+  g+=dot(42,y,violet)+txt(46,y-20,"输入",violet)+txt(81,y+37,volts(v),violet);
+  g+=inv?line("M205 190H182")+ground(182,190):line("M42 190H205",violet)+(buffer?"":ground(42,120));
   const formula=buffer?"Aᵥ = 1":inv?"Aᵥ = −Rf / Ri":"Aᵥ = 1 + Rf / Rg";
-  g+=txt(316,273,formula,mint,21);
+  g+=txt(316,273,formula,cyan,21);
   return [svg(289,g,["同相放大器","反相放大器","电压跟随器"][mode]+"，输出 "+volts(out)),
     ["闭环增益",round(gain,3)+" 倍","理想输出",volts(ideal),"限幅后",volts(out)],
     "图中省略电源引脚。"+(limit?"理想输出超出 ±"+rail+" V，模型已限幅，虚短条件失效。降低输入幅值或提高供电电压再试。":"按理想轨到轨模型计算，输入幅值上限约 "+volts(rail/Math.abs(gain))+"。实际器件还受共模范围和负载限制。")];
@@ -353,7 +353,7 @@ function drawing(){
     let p="M28 "+(44+35*i);
     const values=i===0?[0,1,0,1,0,1,0,1,0,1,0,1,0,1,0]:i===1?[1,1,0,0,0,0,1,1,1,1,0,0,1,1,0]:[0,0,1,1,0,0,0,0,1,1,0,0,1,1,1];
     for(let j=0;j<15;j++)p+="V"+(44+i*35-values[j]*20)+"h16";
-    body+=line(p,[mint,blue,"#a2acff"][i],2.8);
+    body+=line(p,[cyan,violet,"#7a9cff"][i],2.8);
   }
   return '<svg class="logic-art" viewBox="0 0 296 140" aria-hidden="true">'+body+'</svg>';
 }

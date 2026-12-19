@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" sizes="64x64" href="./vc-icon.png?v=3350c54">
+<link rel="icon" type="image/png" sizes="64x64" href="./vc-tab.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="./vc-tab.svg">
+<meta name="theme-color" content="#fafbff">
 <title>Volt Curr Notes</title>
 <meta name="description" content="我的电力电子学习手记。从器件、线束到电能变换、通信协议与无线充电。用波形、计算例题与交互实验读懂电路。">
 <script>
@@ -12,6 +14,7 @@
   const getMode=()=>{try{return localStorage.getItem("volt-mode")==="dark"}catch{return false}};
   function apply(dark){
     root.dataset.theme=dark?"dark":"light";
+    document.querySelector('meta[name="theme-color"]').content=dark?"#0e1020":"#fafbff";
     document.querySelector(".theme")?.setAttribute("aria-pressed",String(dark));
   }
   apply(getMode());
@@ -25,29 +28,37 @@
   window.addEventListener("storage",e=>{if(e.key==="volt-mode")apply(getMode())});
 })();
 </script>
-<link href="./volt.css?v=3" rel="stylesheet">
-<link href="./workbench.css?v=2" rel="stylesheet">
-<link href="./studio.css?v=3" rel="stylesheet">
+<link href="./volt.css?v=vc4" rel="stylesheet">
+<link href="./workbench.css?v=vc4" rel="stylesheet">
+<link href="./studio.css?v=vc4" rel="stylesheet">
 <style>
-.hero{background:var(--night);color:#f6faff;position:relative;overflow:hidden}
-.hero{background:radial-gradient(ellipse 36% 80% at 72% 52%,#103344 0%,#0b1b30 51%,transparent 100%),var(--night)}
-.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#80ccef45 .9px,transparent 1px);background-position:center;background-size:22px 22px;mask-image:radial-gradient(ellipse 40% 60% at 75% 52%,#000 24%,transparent 100%)}
+.hero{
+  --violet-halo:#b5a1ff4f;--blue-halo:#74d8ff52;
+  --vx:63%;--vy:35%;--cx:84%;--cy:65%;--halo-w:31%;--halo-h:80%;
+  position:relative;overflow:hidden;color:var(--ink);border-bottom:1px solid var(--line);
+  background:radial-gradient(ellipse var(--halo-w) var(--halo-h) at var(--vx) var(--vy),var(--violet-halo),transparent),
+    radial-gradient(ellipse var(--halo-w) var(--halo-h) at var(--cx) var(--cy),var(--blue-halo),transparent),var(--mast)
+}
+[data-theme=dark] .hero{--violet-halo:#6838dc45;--blue-halo:#007bbe42}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--muted) .8px,transparent 1px);opacity:.25;background-position:center;background-size:22px 22px;mask-image:radial-gradient(ellipse 40% 60% at 75% 52%,#000 24%,transparent 100%)}
 .cover{position:relative;min-height:clamp(450px,39vw,545px);display:grid;grid-template-columns:46% 54%;align-items:center}
 .intro{padding:54px 0 72px;z-index:1}
-.byline,.eyebrow{display:flex;gap:12px;align-items:center;font:600 12px/1.4 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--mint)}
+.byline,.eyebrow{display:flex;gap:12px;align-items:center;font:600 12px/1.4 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
 .intro h1{font:700 min(5.65vw,78px)/1.12 Arial,sans-serif;margin:18px 0 12px;letter-spacing:-.045em}
-.intro p{text-wrap:balance;font-size:clamp(17px,1.34vw,20px);color:#b6c5d6;line-height:1.85}
+.byline svg,.secondary svg{color:var(--sky)}
+.intro .primary{box-shadow:0 5px 16px #6540e622}
+.intro p{text-wrap:balance;font-size:clamp(17px,1.34vw,20px);color:var(--muted);line-height:1.85}
 .actions{gap:15px;margin-top:34px}
-.coil{display:block;position:relative;margin:12px -4% 20px 0;color:#d9eaf2;isolation:isolate}
+.coil{display:block;position:relative;margin:12px -4% 20px 0;color:var(--ink);isolation:isolate}
 #coil{display:block;width:100%;height:auto;aspect-ratio:660/500;transition:transform .6s cubic-bezier(.2,.75,.3,1)}
 .coil:hover #coil,.coil:focus-visible #coil{transform:rotate(-4deg) scale(1.03)}
-.coil .cross{position:absolute;left:12%;top:19%;width:12px;height:12px;color:#6e96af}
+.coil .cross{position:absolute;left:12%;top:19%;width:12px;height:12px;color:var(--sky)}
 .cross:after,.cross:before{content:"";position:absolute;background:currentColor;inset:5px 0 auto;height:1px}
 .cross:after{transform:rotate(90deg)}
 .coil .cross:nth-child(2){left:88%;top:72%}
-.caption{position:absolute;bottom:9%;right:4%;display:flex;align-items:center;gap:6px;color:#a9c4d6;font-size:13px}
-.caption:before{content:"";width:clamp(30px,5vw,74px);height:24px;transform:skewX(40deg);border:solid #76e3db80;border-width:0 0 1px 1px;margin:-24px 8px 0 0}
-.coil:hover .caption{color:var(--mint)}
+.caption{position:absolute;bottom:9%;right:4%;display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+.caption:before{content:"";width:clamp(30px,5vw,74px);height:24px;transform:skewX(40deg);border:solid var(--sky);border-width:0 0 1px 1px;margin:-24px 8px 0 0}
+.coil:hover .caption{color:var(--accent)}
 .notes{padding-block:clamp(42px,4vw,64px) clamp(52px,6vw,88px)}
 .heading,.heading>div,.views,.entry,.icon,.meta{display:flex;align-items:center}
 .heading{justify-content:space-between;margin-bottom:25px}
@@ -57,18 +68,21 @@
 .views{background:var(--hover);border:1px solid var(--line);border-radius:13px;padding:3px}
 .views button{width:46px;height:38px;display:grid;place-items:center;border-radius:10px;color:var(--muted);position:relative}
 .views button:after{position:absolute;content:"";inset:-3px 0}
-.views [aria-pressed=true]{background:var(--panel);color:var(--accent);box-shadow:0 1px 5px #0b28401a}
+.views [aria-pressed=true]{background:var(--panel);color:var(--accent);box-shadow:0 1px 5px #21195815}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
-.entry{gap:18px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:18px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.entry{gap:18px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s,box-shadow .2s}
 .icon{width:54px;height:54px;justify-content:center;flex:none;border-radius:16px;background:var(--soft);color:var(--accent)}
+.grid>.entry:nth-child(even) .icon{background:var(--sky-soft);color:var(--sky)}
+.grid>.entry:nth-child(even):hover{border-color:var(--sky)}
+.grid>.entry:nth-child(even):hover .meta{color:var(--sky)}
 .entry strong{font-size:20px;letter-spacing:-.025em;line-height:1.4}
 .entry p,.result p{font-size:14px;color:var(--muted);margin-top:5px}
 .meta{margin-left:auto;gap:15px;font-size:13px;white-space:nowrap;color:var(--muted)}
-.entry:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 9px 24px #192c4110}
+.entry:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 9px 24px #2a236217}
 .entry:hover .meta{color:var(--accent)}
 .grid:not(.list) .entry:last-child:nth-child(odd){grid-column:1/-1}
 .grid.list{display:block;border-top:1px solid var(--line)}
-.list .entry{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:18px 8px;background:none}
+.list .entry{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:18px 8px;background:none;box-shadow:none}
 .list .entry:hover{transform:none;box-shadow:none;background:var(--hover)}
 .list .copy{display:flex;align-items:center;gap:20px}
 .list .copy p{margin:0}
@@ -113,7 +127,7 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
   .intro p{font-size:16px;text-wrap:balance}.intro .actions a{padding:0 15px;gap:7px}
 }
 @media(max-width:690px){
-  .hero{background:radial-gradient(ellipse 75% 42% at 50% 74%,#103344,#0b1b30 57%,transparent 100%),var(--night)}
+  .hero{--vx:30%;--vy:69%;--cx:70%;--cy:78%;--halo-w:64%;--halo-h:37%}
   .hero:before{mask-image:radial-gradient(ellipse 60% 40% at 50% 74%,#000 24%,transparent 100%)}
   .cover{display:block;text-align:center}.intro{padding:40px 0 0}
   .actions,.byline{justify-content:center}
@@ -134,11 +148,11 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
 }
 @media(max-width:390px){.entry{gap:9px}.entry strong{font-size:16px}.icon{width:38px;height:38px}}
 </style>
-<link href="./protocols.css?v=2" rel="stylesheet">
+<link href="./protocols.css?v=vc4" rel="stylesheet">
 </head>
 <body id="home">
 <a class="skip" href="#main">跳至正文</a><header><nav class="wrap">
-<a href="#home" class="brand" aria-label="Volt Curr Notes 首页"><img class="mark" src="./vc-heart.png?v=6a379ea" alt="" width="54" height="44">Volt Curr Notes</a>
+<a href="#home" class="brand" aria-label="Volt Curr Notes 首页"><img class="mark" src="./vc-mark.svg" alt="" width="48" height="28">Volt Curr Notes</a>
 <div class="links"><a href="#home">首页</a><a href="#notes">学习笔记</a><a href="./pid.html">PID</a><a href="./fsbb.html">FSBB</a><a href="./serial.html">串口助手</a></div>
 <div class="utilities"><button class="find" aria-label="搜索笔记" aria-keyshortcuts="/" title="搜索笔记 (/)"><svg class="" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><kbd aria-hidden="true">/</kbd></button><button class="round theme" aria-label="切换夜间模式" aria-pressed="false" title="切换夜间模式"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button></div>
 </nav></header>
@@ -175,26 +189,26 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
 <div class="portals">
 <a class="portal" href="./pid.html"><div><strong>PID 闭环调节</strong><small>调节增益，对比阶跃响应</small><em>开始调参　↗</em></div>
 <svg viewBox="0 0 222 134" aria-hidden="true" fill="none" stroke-linecap="round">
-<path stroke="#94cbee35" d="M8 12V122H216M8 88H216M8 22H216M60 12V122M112 12V122M164 12V122"/>
-<path stroke="#ffce83" stroke-dasharray="5 6" d="M8 54H216"/>
-<path d="M8 122C30 122 30 14 58 14S92 76 119 76S144 41 168 41S193 62 216 62" stroke="#79b4ff" stroke-width="2"/>
-<path d="M8 122C42 122 38 41 86 41S118 55 162 55L216 54" stroke="#71f1cf" stroke-width="3"/>
-<circle cx="86" cy="41" r="4.5" fill="#71f1cf"/></svg></a>
+<path stroke="#b6c2ff40" d="M8 12V122H216M8 88H216M8 22H216M60 12V122M112 12V122M164 12V122"/>
+<path stroke="var(--reference)" stroke-dasharray="5 6" d="M8 54H216"/>
+<path d="M8 122C30 122 30 14 58 14S92 76 119 76S144 41 168 41S193 62 216 62" stroke="var(--voltage)" stroke-width="2"/>
+<path d="M8 122C42 122 38 41 86 41S118 55 162 55L216 54" stroke="var(--current)" stroke-width="3"/>
+<circle cx="86" cy="41" r="4.5" fill="var(--current)"/></svg></a>
 <a class="portal" href="./fsbb.html"><div><strong>FSBB 升降压</strong><small>跟踪开关状态与电流路径</small><em>查看换流　↗</em></div>
 <svg viewBox="0 0 222 134" aria-hidden="true" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-<path stroke="#7192b1" d="M10 10H44V29M44 47V88L34 103M44 106V124H178V106M178 88V47M178 29V10H212"/>
-<path stroke="#71f1cf" d="M10 10H44V67H71c0-23 20-23 20 0c0-23 20-23 20 0c0-23 20-23 20 0c0-23 20-23 20 0H178V10H212"/>
-<path stroke="#80bfff" d="M10 124H44M178 124H212M178 88L168 103"/>
-<g fill="#71f1cf"><circle cx="44" cy="67" r="4"/><circle cx="178" cy="67" r="4"/><circle cx="44" cy="29" r="4"/><circle cx="44" cy="47" r="4"/><circle cx="178" cy="29" r="4"/><circle cx="178" cy="47" r="4"/></g>
-<path stroke="#71f1cf" d="M90 30h42l-8 -6m8 6-8 6"/></svg></a>
+<path stroke="#929cca" d="M10 10H44V29M44 47V88L34 103M44 106V124H178V106M178 88V47M178 29V10H212"/>
+<path stroke="var(--current)" d="M10 10H44V67H71c0-23 20-23 20 0c0-23 20-23 20 0c0-23 20-23 20 0c0-23 20-23 20 0H178V10H212"/>
+<path stroke="var(--voltage)" d="M10 124H44M178 124H212M178 88L168 103"/>
+<g fill="var(--current)"><circle cx="44" cy="67" r="4"/><circle cx="178" cy="67" r="4"/><circle cx="44" cy="29" r="4"/><circle cx="44" cy="47" r="4"/><circle cx="178" cy="29" r="4"/><circle cx="178" cy="47" r="4"/></g>
+<path stroke="var(--current)" d="M90 30h42l-8 -6m8 6-8 6"/></svg></a>
 </div></section>
 </div><article id="reader" hidden></article></main>
 <footer><div class="wrap">© VitaminWcf<a href="#home">回到顶部 ↑</a></div></footer>
 <dialog aria-labelledby="dialogTitle"><div class="line"><strong id="dialogTitle">搜索笔记</strong><button class="close round" aria-label="关闭"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><input type="search" name="q" id="search" autocomplete="off" aria-label="搜索笔记" placeholder="搜索标题或公式，如「谐振」…"><div id="results"></div></dialog>
 <script src="./power.js?v=1"></script>
 <script src="./circuits.js?v=3"></script>
-<script src="./workbench.js?v=3"></script>
-<script src="./protocols.js?v=2"></script>
+<script src="./workbench.js?v=vc4"></script>
+<script src="./protocols.js?v=vc4"></script>
 <script>
 const $ = selector => document.querySelector(selector);
 const pi = Math.PI;
@@ -835,7 +849,12 @@ addEventListener("scroll",highlight,{passive:true});
 
 route();
 // Oblique projection of the winding and field lines. Units are in a 660 × 500 plane.
-function drawCoil(ctx) {
+function drawCoil(ctx,dark) {
+  ctx.clearRect(0,0,660,500);
+  const wire=ctx.createLinearGradient(124,130,535,348);
+  wire.addColorStop(0,dark?"#c1a0ff":"#7436dc");
+  wire.addColorStop(.44,dark?"#929fff":"#5154e3");
+  wire.addColorStop(1,dark?"#45e7ff":"#008cbd");
   const {cos,sin,PI}=Math, tau=2*PI;
   function point(t,u,r=76) {
     const a=174+r*cos(u), x=a*cos(t), y=a*sin(t), z=r*sin(u);
@@ -855,27 +874,28 @@ function drawCoil(ctx) {
   const loop=(u,r)=>Array.from({length:201},(_,i)=>point(i*tau/200,u,r));
   const turns=Array.from({length:110},(_,i)=>i*tau/110).sort((a,b)=>sin(a)-sin(b));
   ctx.lineJoin="round";
-  for(let i=0;i<18;i++) line(loop(i*tau/18,94+8*cos(i*4)),"#59bfff",.72,.19);
-  for(let i=0;i<16;i++) line(loop(i*tau/16,74),"#3be1f8",10,.025);
+  for(let i=0;i<18;i++) line(loop(i*tau/18,94+8*cos(i*4)),wire,.8,dark ? .25:.19);
+  for(let i=0;i<16;i++) line(loop(i*tau/16,74),wire,10,dark ? .029:.016);
   for(const t of turns){
     const path=ring(t,76);
     const light=.5+.5*cos(t+.3);
-    const col="rgb(81,"+Math.round(174+81*light)+","+Math.round(255-37*light)+")";
-    ctx.fillStyle="#031328";
-    ctx.globalAlpha=.082;
+    ctx.fillStyle=dark?"#0b0d21":"#f8faff";
+    ctx.globalAlpha=dark ? .1:.15;
     ctx.beginPath();
     for(const p of path) ctx.lineTo(...p);
     ctx.fill();
-    line(path,col,6,.055);
-    line(path,col,1.35,.88);
-    line(ring(t+.016,73),col,.7,.44);
+    line(path,wire,5,dark ? .06:.035);
+    line(path,wire,1.55,.65+.33*light);
+    line(ring(t+.016,73),wire,.8,.28+.24*light);
   }
-  for(let i=0;i<16;i++) line(loop(i*tau/16,77),"#acfaff",.7,.28);
+  for(let i=0;i<16;i++) line(loop(i*tau/16,77),dark?"#e6f4ff":wire,.8,dark ? .29:.16);
   ctx.globalAlpha=1;
 }
 const winding=$("#coil").getContext("2d");
 winding.scale(2,2);
-drawCoil(winding);
+const repaintCoil=()=>drawCoil(winding,document.documentElement.dataset.theme==="dark");
+repaintCoil();
+new MutationObserver(repaintCoil).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 </script>
 </body>
 </html>

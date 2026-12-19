@@ -58,13 +58,13 @@
       }
       for(let t=0;t<=10;t+=2)svg+=line(x(t/10),15,x(t/10),H-30)+txt(x(t/10),H-9,t===10?"10 s":t);
       const trace=(pts,c)=>'<polyline class="'+c+'" points="'+pts.map((p,j)=>fix(x(j/1000),1)+','+fix(y(p.y),1)).join(" ")+'"/>';
-      svg+='<rect x="'+left+'" y="'+y(model.ref*1.02)+'" width="'+(right-left)+'" height="'+(y(model.ref*.98)-y(model.ref*1.02))+'" fill="#70efd020"/>';
+      svg+='<rect x="'+left+'" y="'+y(model.ref*1.02)+'" width="'+(right-left)+'" height="'+(y(model.ref*.98)-y(model.ref*1.02))+'" fill="#65ddff22"/>';
       if(model.disturb)svg+=line(x(.5),10,x(.5),H-30,"event")+txt(x(.5)+6,14,"扰动","start");
       if(baseline)svg+=trace(baseline.points,"comparison");
       svg+=line(left,y(model.ref),right,y(model.ref),"target")+trace(model.points,"actual");
     }else{
       const t=x(model.duty);
-      svg+='<rect x="'+left+'" y="4" width="'+(t-left)+'" height="155" fill="#71f1cf09"/>';
+      svg+='<rect x="'+left+'" y="4" width="'+(t-left)+'" height="155" fill="#65ddff0b"/>';
       for(const a of [left,t,right])svg+=line(a,4,a,H-29);
       for(let n=1;n<=4;n++){
         const y=n*26-3;
@@ -100,7 +100,7 @@
         $("#circuit").innerHTML=circuits.bridge(state);
         phase=state.up;
         $("#explanation").textContent="A = "+state.a+" V，B = "+state.b+" V。"+(state.on.includes(3)?
-          "电感从输入储能，蓝色回路由输出电容独立供电。":state.on.includes(2)?
+          "电感从输入储能，紫色回路由输出电容独立供电。":state.on.includes(2)?
           "输入断开，电感经 Q2、Q4 向输出放能。":state.up?
           "输入经 Q1、Q4 给负载供电，同时为电感储能。":
           "输入与电感共同经 Q1、Q4 向输出供电。");

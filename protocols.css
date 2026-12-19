@@ -1,15 +1,15 @@
 /* The last row pairs the bus and coil experiments. */
 .grid:not(.list) .wireless-feature{
   grid-column:auto;grid-template-columns:minmax(0,1fr);gap:0;align-content:space-between;
-  padding:0 clamp(16px,2.1vw,26px);border:1px solid #22394c;
-  background:radial-gradient(ellipse 55% 105% at 24% 90%,#113d52,transparent),#0b1a2c;
+  padding:0 clamp(16px,2.1vw,26px);border:1px solid #343953;
+  background:radial-gradient(ellipse 55% 105% at 24% 90%,#332962,transparent),#12162c;
 }
 .grid:not(.list) .wireless-feature.bus-feature{
-  background:radial-gradient(ellipse 55% 105% at 24% 90%,#163953,transparent),#0b1a2c;
+  background:radial-gradient(ellipse 55% 105% at 24% 90%,#153653,transparent),#12162c;
 }
 .grid:not(.list) .wireless-feature .entry{padding:21px 0 14px}
 .grid:not(.list) .wireless-feature .entry strong:after{content:none}
-.grid:not(.list) .wireless-feature .meta{display:flex;color:#b9cada}
+.grid:not(.list) .wireless-feature .meta{display:flex;color:#c4cae6}
 .grid:not(.list) .wireless-feature .feature-link{
   grid-column:1;min-height:110px;gap:4px;padding:4px 0 10px;border-top:1px solid #ccefff1a;
 }
@@ -19,34 +19,34 @@
 #reader .bus-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:5px;background:var(--hover);border-radius:17px}
 #reader .bus-tabs a{display:grid;place-items:center;padding:8px 1px;font-size:14px;min-height:42px;border-radius:12px;color:var(--muted);white-space:nowrap}
 #reader .bus-tabs a:hover,#reader .bus-tabs a[aria-current]{background:var(--panel);color:var(--accent);text-decoration:none}
-#reader .bus-tabs a[aria-current]{font-weight:650;box-shadow:0 2px 6px #081e3310}
+#reader .bus-tabs a[aria-current]{font-weight:650;box-shadow:0 2px 6px #24194412}
 #reader .bus-lead{color:var(--muted);font-size:16px;line-height:1.75;margin:-4px 0 20px}
 .protocol-lab{
-  color-scheme:dark;background:radial-gradient(ellipse at top left,#12384b,transparent 80%),#0b192b;
-  border:1px solid #244259;padding:clamp(16px,3vw,28px);border-radius:22px;margin:18px 0 28px;
-  color:#f4fbff;--accent:var(--mint);font-variant-numeric:tabular-nums;
+  color-scheme:dark;background:var(--scope);
+  border:1px solid #313654;padding:clamp(16px,3vw,28px);border-radius:22px;margin:18px 0 28px;
+  color:#f4fbff;--accent:var(--current);font-variant-numeric:tabular-nums;
 }
 .bus-head,.bus-bars>div,.bus-flow{display:flex;align-items:center;gap:10px}
-.bus-head{justify-content:space-between;color:var(--mint);font-size:17px}
+.bus-head{justify-content:space-between;color:var(--current);font-size:17px}
 .bus-head button{font-size:14px;border:1px solid #bfd9fb3d;border-radius:20px;color:#cae3f4;padding:5px 15px}
 .bus-plot{margin:22px 0 26px;display:grid;align-items:center;min-height:96px}
 .bus-plot svg{width:100%;max-height:320px;overflow:visible;font-family:var(--mono),sans-serif}
 .bus-flow{justify-content:center;flex-wrap:wrap}
 .bus-flow span{padding:9px 13px;background:#88cfff12;border-radius:10px;border:1px solid #9fc8f02b;font-size:15px}
-.bus-flow .lit{background:#71f1cf20;color:var(--mint);border-color:#71f1cf80}
+.bus-flow .lit{background:#65ddff20;color:var(--current);border-color:#65ddff80}
 .bus-bars{display:grid;gap:16px;font-size:14px;color:#c2d9eb}
 .bus-bars span{width:4.3em}.bus-bars strong{min-width:7em;text-align:right;font-weight:500}
 .bus-bars i{flex:1;background:#bddbff20;border-radius:8px}
-.bus-bars b{display:block;height:9px;border-radius:8px;background:var(--mint)}
-.bus-bars>div:nth-child(2) b{background:#76c5ff}
+.bus-bars b{display:block;height:9px;border-radius:8px;background:var(--current)}
+.bus-bars>div:nth-child(2) b{background:var(--voltage)}
 .bus-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:12px 24px}
-.bus-controls label{display:grid;grid-template-columns:1fr auto;align-content:end;gap:6px;align-items:center;color:#c1d6e8;font-size:14px;min-width:0}
-.bus-controls small{color:var(--mint);font-size:14px}
-.bus-controls :is(input,select){grid-column:1/-1;margin:0;width:100%;height:40px;cursor:pointer;accent-color:var(--mint)}
-.bus-controls select{border-radius:11px;padding:0 10px;background:#1b3349;border:1px solid #42617a;color:#fff}
+.bus-controls label{display:grid;grid-template-columns:1fr auto;align-content:end;gap:6px;align-items:center;color:#cbd1e9;font-size:14px;min-width:0}
+.bus-controls small{color:var(--current);font-size:14px}
+.bus-controls :is(input,select){grid-column:1/-1;margin:0;width:100%;height:40px;cursor:pointer;accent-color:var(--current)}
+.bus-controls select{border-radius:11px;padding:0 10px;background:#262c49;border:1px solid #555e87;color:#fff}
 .bus-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-block:1px solid #c3dfff28;padding:15px 0;margin-top:20px;color:#bcd3e8;font-size:14px}
 .bus-values b{font-size:clamp(16px,2.4vw,22px);display:block;color:white;letter-spacing:-.025em}
-#reader .bus-readout p{font-size:15px;line-height:1.8;color:#ccdeee;margin:15px 0 0}
+#reader .bus-readout p{font-size:15px;line-height:1.8;color:#cdd5ee;margin:15px 0 0}
 @media(max-width:730px){
   #reader .bus-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
   #reader .bus-tabs a{font-size:13px;min-height:38px;padding:5px 0}
@@ -69,8 +69,13 @@
 
 @media(max-width:500px){.bus-plot{margin-inline:-10px}.bus-plot svg text{font-weight:550}}
 
-.serial-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:17px;padding:4px;gap:3px;border-radius:14px;background:#06152699}
-.serial-modes button{font-size:15px;color:#c1d6e8;min-height:42px;padding:6px 2px;border-radius:10px;line-height:1.45}
-.serial-modes button:hover{color:var(--mint)}
-.serial-modes button[aria-pressed=true]{background:#214455;color:var(--mint);font-weight:600}
+.serial-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:17px;padding:4px;gap:3px;border-radius:14px;background:#090b1d99}
+.serial-modes button{font-size:15px;color:#cbd1e9;min-height:42px;padding:6px 2px;border-radius:10px;line-height:1.45}
+.serial-modes button:hover{color:var(--current)}
+.serial-modes button[aria-pressed=true]{background:#254461;color:var(--current);font-weight:600}
 @media(max-width:500px){.serial-modes button{font-size:clamp(11px,3.2vw,14px);text-wrap:balance}}
+
+.grid:not(.list) .wireless-feature:not(.bus-feature) .icon{color:var(--voltage);background:#ba9fff1a}
+.grid:not(.list) .wireless-feature:not(.bus-feature) .entry:hover,
+.grid:not(.list) .wireless-feature:not(.bus-feature) .feature-link span{color:var(--voltage)}
+.grid:not(.list) .wireless-feature .entry:hover .meta{color:inherit}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 84" role="img" aria-labelledby="name">
+  <title id="name">Volt Curr Notes</title>
+  <style>
+    @media (prefers-color-scheme:dark){
+      #voltage{fill:#a58aff}
+      #current{fill:#48ceff}
+    }
+  </style>
+  <path id="voltage" fill="#6946e9" d="M2 6 L25 6 L42 53 L65 14 C68 9 72 6 79 6 L91 6 L43 78 L32 78 Z"/>
+  <path id="current" fill="#008dd7" d="M58 52 L72 26 C86 -2 121 -8 141 17 L125 28 C119 18 103 14 89 26 C77 36 72 53 82 61 C92 69 110 64 124 51 L135 62 C111 89 66 88 58 52 Z"/>
+</svg>

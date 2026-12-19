@@ -127,10 +127,10 @@ const workbench = (() => {
     }
     return '<svg class="pair" viewBox="0 0 420 230" fill="none" aria-hidden="true">'+
       '<path d="M210 14V216" stroke="#d4fbff" stroke-dasharray="3 6" opacity=".45"/>'+
-      winding(164,"#5ab9ff","tx")+
-      '<g class="flux" stroke="#85e8ee" stroke-width="1.3" stroke-dasharray="4 5">'+
+      winding(164,"var(--voltage)","tx")+
+      '<g class="flux" stroke="#a3c1ff" stroke-width="1.3" stroke-dasharray="4 5">'+
       [28,64,103,141].map(r=>'<ellipse cx="210" cy="115" rx="'+r+'" ry="91"/>').join("")+
-      '</g>'+winding(66,"#71f1cf","rx")+'</svg>';
+      '</g>'+winding(66,"var(--current)","rx")+'</svg>';
   }
   function coupling(panel) {
     panel.className="instrument coupling";
