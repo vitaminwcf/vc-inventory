@@ -109,6 +109,7 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
 }
 @media(max-width:390px){.entry{gap:9px}.entry strong{font-size:16px}.icon{width:38px;height:38px}}
 </style>
+<link href="./wireless.css?v=1" rel="stylesheet">
 <link href="./protocols.css?v=vc8" rel="stylesheet">
 </head>
 <body id="home">
@@ -268,6 +269,7 @@ input[type=range]{width:100%;margin:0;cursor:pointer;min-height:44px}
 <script src="./models.js?v=1"></script>
 <script src="./studio.js?v=vc8"></script>
 <script src="./workbench.js?v=vc8"></script>
+<script src="./wireless.js?v=1"></script>
 <script src="./protocols.js?v=vc8"></script>
 <script>
 const $ = selector => document.querySelector(selector);
@@ -585,6 +587,13 @@ wireless|coupling|线圈隔着空气怎样传能？|从磁通变化到接收端�
 Φ 是每匝共同交链的磁通。线圈位置固定、互感为常数时，互感电动势可写成 −M di₁/dt，符号取决于参考方向。正弦下其有效值为 ωM I₁。
 一个数量级估算
 若 L₁ = L₂ = 100 μH、k = 0.2，则 M = 20 μH。频率 100 kHz、原边电流有效值 2 A 时，副边开路感应电压约 25.13 V。接入负载后要进一步考虑线圈内阻、补偿与反射阻抗。
+错位时，先测哪几个点？
+固定气隙、频率和负载，先记录正对时的互感，再沿两个垂直方向逐点平移接收线圈。每个位置都测一次互感和输出电压，画出两条随偏移量变化的曲线。换成双 D 形线圈后，两条曲线未必重合。
+位置检测和功率传输可以分开。主动信标方案先用辅助线圈发出定位信号，接收阵列根据各通道响应估算偏移，再决定是否调整位置。单看输出电压容易把负载变化误判成错位。
+磁材损耗怎样估算？
+查表时要同时看频率、磁通密度、波形和温度。以 2022 年 5 月版《Mn-Zn 系铁氧体 材质特性》第 4 页的 PC47 为例，在 100 kHz、200 mT 正弦激励下，100 ℃ 时单位体积磁心损耗典型值为 250 kW/m³。若有 10 cm³ 材料均匀工作在这个条件下，则
+=P = 250 × 10³ × 10 × 10⁻⁶ = 2.5 W
+实际磁片边缘和接缝处的磁通分布不同，这个算例只用于估算量级。更换磁材后应重新查对应曲线。
 wireless|impedance|谐振补偿与反射阻抗|副边接上负载，原边为什么有变化？
 有功与无功
 正弦稳态下，视在功率 S = UI，有功功率 P = UI cosφ，无功功率 Q = UI sinφ。补偿可以减小电源端的净电抗，但线圈和电容内部仍可能存在较大的环流和电压。
@@ -593,7 +602,10 @@ wireless|impedance|谐振补偿与反射阻抗|副边接上负载，原边为什
 =Zref = (ωM)²/Z₂　　Zin = Z₁ + Zref
 副边调谐到纯电阻 8 Ω、ωM = 4 Ω 时，反射电阻为 2 Ω。若互感减半且其他量不变，反射电阻降至 0.5 Ω。这说明线圈错位会直接改变逆变器看到的负载。
 功率因数与效率
-输入端电压电流接近同相时，仍有线圈铜损和器件损耗。效率要用实际输出有功功率除以输入有功功率。非正弦情况下，功率因数用 P/(Urms Irms) 计算。
+输入端电压电流接近同相时，仍有线圈铜损和器件损耗。效率要用实际输出有功功率除以输入有功功率。非正弦情况下，功率因数用电压与电流的有效值 RMS（Root Mean Square）计算，即 P/(U<sub>rms</sub> I<sub>rms</sub>)。
+为什么扫频会遇到多个同相点？
+零相位角 ZPA（Zero Phase Angle）表示输入基波电压与电流同相。耦合与负载变化后，同相点可能从一个分裂成多个，这称为频率分岔。只跟踪相位过零，有可能落到另一个工作点。
+扫频时同时记录输入相角、负载功率和线圈电流，再比较各交点。功率峰值、最高效率点和输入同相点不一定重合。
 wireless|compensation|SS、SP、PS、PP 怎样区分？|先读补偿位置，再分析输入与输出。
 两个字母分别表示原边和副边
 S（Series）代表串联，P（Parallel）代表并联。串联补偿在目标频率附近抵消串联电抗；并联补偿需要分析节点导纳和实际并联支路。
@@ -601,6 +613,14 @@ SS 与 SP
 SS（Series–Series）两侧均串联，适合先用回路方程求解。若两侧完全调谐、忽略损耗且互感固定，电压源驱动时副边电流幅值约为 U₁/(ωM)。SP（Series–Parallel）的副边电容与交流负载并联，在相应调谐条件下可取得近似恒压特性。
 PS 与 PP
 PS（Parallel–Series）原边并联、副边串联。PP（Parallel–Parallel）两侧并联。分析原边并联网络时先明确供电源及馈电阻抗，再考虑支路环流。四种结构的表现都会受频率、负载和互感影响，不能只凭缩写推断恒压或恒流。
+副边并联时，反射阻抗变了什么？
+设 R 是交流等效负载，忽略损耗，取 C₂ = 1/(ω²L₂)。副边串联时，反射阻抗是纯电阻 (ωM)²/R。副边并联时，先把 C₂ 与 R 并联，再与线圈阻抗相加，代入反射阻抗公式得到
+=Zref = (M/L₂)² R − jωM²/L₂
+这时原边要补偿的有效电感是 L₁ − M²/L₂。SP 若在设计互感 M₀ 下抵消这部分电抗，原边电流为 U₁ / [(M₀/L₂)² R]。副边负载电流为原边线圈电流的 M₀/L₂ 倍，于是 U₂ = U₁ L₂/M₀。
+原边并联时怎样选电容？
+将原边线圈和反射阻抗合并为 a + jb。并联电容在导纳中贡献 jωC₁。要求输入同相，就令总导纳虚部为零。
+=−b/(a² + b²) + ωC₁ = 0<br>C₁ = b / [ω(a² + b²)]
+反射电阻随 R 改变，因此 PS 和 PP 在不同负载下需要的同相补偿值也会变化。可以回到<a href="#note-topologies">拓扑对比</a>，分别观察两种电路的发射线圈电流。
 wireless|lcc|LCC-S 与双边 LCC|从一次侧线圈电流理解输出特性。
 原边 LCC 如何控制电流？
 LCC（Inductor–Capacitor–Capacitor）指一只电感和两只电容组成的补偿网络。常用原边由串联补偿电感 Lf、并联电容 Cp 和线圈支路串联电容 Cs 构成。令 ω²Lf Cp = 1，且 1/(ωCs) = ω(L₁ − Lf)，要求 L₁ 大于 Lf。以下均用理想无损基波模型，U₁ 为逆变器输出基波有效值。
@@ -618,8 +638,19 @@ wireless|feedback|全桥、整流与闭环调节|从发射端方波到接收端�
 若接收端交流频率为 100 kHz，全波整流每秒有 20 万次充电机会。假设电容在两次充电之间以 1 A 恒流放电，电容为 47 μF，忽略 ESR（Equivalent Series Resistance，等效串联电阻）且充电时间很短。
 =ΔU ≈ I / (2fC) ≈ 0.106 V
 这是电容输入型整流的粗估。实际导通角、源阻抗和电容纹波电流会改变结果。判断 Buck 能否稳压要看母线谷值。
+同步整流的开关时刻
+主动整流器用受控开关减小导通压降。开通太晚，电流先走体二极管，额外产生损耗。关断太晚，电流可能从输出端倒灌回谐振腔。对照电流过零点、驱动信号与器件两端电压，能区分这两种延迟。
+前后级各自稳定，串起来为何还会振荡？
+后级 Buck 若在控制带宽内近似维持输出功率 P，忽略损耗时，母线电流 I = P/U。母线电压下降，后级反而会吸取更多电流。在线性化工作点附近有
+=dI/dU = −P/U²　　增量输入电阻 = −U²/P
+例如 12 V 母线带 24 W 负载，静态比值 U/I 为 6 Ω，增量输入电阻却约为 −6 Ω。判断稳定性还要比较前级输出阻抗和后级输入阻抗的频率响应，并检查母线电容、控制带宽及相位裕度。
 反馈怎样跨过气隙？
-接收端测量电压、电流，向发射端反馈需求。负载调制通过改变副边等效阻抗，让原边检测到对应变化。发射端可据此调整移相角或工作频率，调节时还要考虑失谐、开关损耗与通信抗干扰。`;
+接收端测量电压、电流，向发射端反馈需求。负载调制通过改变副边等效阻抗，让原边检测到对应变化。发射端可据此调整移相角或工作频率，调节时还要考虑失谐、开关损耗与通信抗干扰。
+容易混淆的 LCC 与 LLC
+无线补偿中的 LCC（Inductor–Capacitor–Capacitor）由一只补偿电感和两只电容构成。LLC（Inductor–Inductor–Capacitor）谐振变换器通常用谐振电感、励磁电感和谐振电容描述。两者的电路与控制对象不同。
+看控制论文时，先找控制器实际测量的量。峰值电流控制观察谐振电流的峰值，电荷控制可以利用电容电压变化估算电荷增量 Δq = CΔu。若想借用这些思路，先检查无线系统的互感变化如何影响采样量和传递函数。
+稳态增益能预测响应速度吗？
+同样的稳态输出电压，负载突变时的跌落和恢复时间可能不同。<a href="https://ieeexplore.ieee.org/abstract/document/162656/">谐波平衡法</a>和<a href="https://vtechworks.lib.vt.edu/items/2dc32138-e24c-46d1-80f8-9d1412530955">扩展描述函数法</a> EDF（Extended Describing Function）可以围绕周期工作点分析小扰动。对比页只计算稳态基波，不给出环路带宽或动态稳定性结论。`;
 const sections = [
   ["devices","元器件基础","阻容感、运放、功率器件与贴片焊接"],
   ["wiring","线材与接口","线束压降、滑环与接口排查"],
@@ -627,7 +658,7 @@ const sections = [
   ["inverter","DC-AC逆变电路","单相全桥、方波输出与 SPWM 调制"],
   ["dc","DC-DC斩波电路","伏秒平衡、安秒平衡与六种电路"],
   ["ac-ac","AC-AC变流电路","交流调压、交流调功与交交变频"],
-  ["wireless","无线充电","互感测量、LCC-S 调谐与载波通信"],
+  ["wireless","无线充电","六种拓扑对比、互感测量与载波通信"],
   ["protocols","通信协议","串口时序、总线仲裁与网络传输"]
 ];
 // Stable keys keep article links intact when topics are renamed or reordered.
@@ -699,7 +730,8 @@ function exercise(key,container=article){
   container.append(panel);
 }
 // Follow the calculation from measured inductance to power transfer.
-const wirelessOrder=["coupling","mutual","impedance","compensation","lcc","tuning","feedback","carrier"];
+if(typeof wirelessLab!=="undefined")addNote("wireless","topologies","拓扑对比","SS、SP、PS、PP、LCC-S 与 LCC-LCC 的电路及输出特性。",wirelessLab.notes);
+const wirelessOrder=["coupling","mutual","impedance","topologies","compensation","lcc","tuning","feedback","carrier"];
 const orderOf=note=>wirelessOrder.indexOf(note.id.slice(5));
 byTopic.get("wireless").notes.sort((a,b)=>orderOf(a)-orderOf(b));
 const topics=Array.from(byTopic.values());
@@ -765,9 +797,11 @@ function readTopic(topic){
   if(topic.key==="protocols")return protocolLab.read(article,topic.notes[0]);
   if(topic.key==="dc" && typeof circuits!=="undefined")return readCircuit(topic.notes.find(n=>n.id==="note-volt-second"));
   article.innerHTML='<a class="back" href="#notes">← 全部主题</a><h1>'+topic.group+'</h1>';
-  exercise(topic.key);
+  const comparison=topic.notes.some(note=>note.id==="note-topologies");
+  if(comparison)article.insertAdjacentHTML("beforeend",wirelessLab.entry);
+  else exercise(topic.key);
 
-  topic.notes.forEach((note,i)=>{
+  topic.notes.filter(note=>note.id!=="note-topologies").forEach((note,i)=>{
     const link=listLink(note);
     link.dataset.ordinal=String(i+1).padStart(2,"0");
     article.append(link);
@@ -781,8 +815,8 @@ const paths={
   bridge:["commutation","feedback"],spwm:["gate"],buck:["commutation","diodes"],
   fsbb:["commutation","bootstrap"],energy:["buffer"],"cc-cv":["buffer","feedback"],
   bootstrap:["gate","fsbb"],commutation:["gate","buffer"],buffer:["energy","cc-cv"],
-  coupling:["bridge","litz"],mutual:["tuning","inductor"],impedance:["carrier"],
-  compensation:["tuning"],lcc:["mutual","bridge"],tuning:["mutual","lcc"],
+  coupling:["topologies","bridge","litz"],mutual:["topologies","tuning","inductor"],impedance:["carrier"],
+  topologies:["lcc","tuning","impedance"],compensation:["topologies","tuning"],lcc:["topologies","mutual","bridge"],tuning:["topologies","mutual","lcc"],
   feedback:["buck","cc-cv"],carrier:["impedance","slip"]
 };
 function readNote(note){
@@ -794,10 +828,17 @@ function readNote(note){
   const back=dc?{id:"note-fsbb",group:"FSBB 四开关升降压"}:topic;
   article.innerHTML='<a class="back" href="#'+back.id+'">← '+back.group+'</a><h1>'+note.title+'</h1>'+
     '<p class="lead">'+note.intro+'</p>'+
+    (note.id==="note-topologies"?wirelessLab.render():"")+
     (note.id==="note-opamp"?protocolLab.panel(protocolLab.opamp):"")+
     (note.id==="note-inductor"?'<img class="photo" src="coil.jpg" alt="铜线绕制的环形电感">':"")+
     note.body.replaceAll("h3>","h2>")+'<a class="next" href="#'+(next||back).id+'">'+
     (next?"下一篇 · "+next.title+" →":dc?"返回 FSBB 电路 →":"返回"+topic.group+"目录")+'</a>';
+  if(note.id==="note-topologies")wirelessLab.bind(article);
+  if(note.id==="note-impedance"){
+    const box=document.createElement("div");
+    exercise("wireless",box);
+    article.querySelector(".lead").after(box);
+  }
   if(note.id==="note-opamp")protocolLab.bind(article,protocolLab.opamp);
   if(typeof workbench!=="undefined") workbench.mount(note,article);
   if(typeof circuits!=="undefined")circuits.mount(article,note.id);
@@ -836,6 +877,7 @@ function searchNotes(){
   }
   for(const note of chapters){
     const text=normalizeTerm(note.group+note.title+note.intro+note.body.replace(/<[^>]+>/g,"")+
+      (note.id==="note-topologies"?" 交互演示 拓扑比较 补偿电路 串串 串并 并串 并并 双边LCC 选型 调谐":"")+
       (note.id==="note-fsbb"?" 交互演示 调参 开关信号 四开关升降压 拓扑 电感电流":""));
     if(words.every(word=>text.includes(word))) list.append(listLink(note,true));
   }
